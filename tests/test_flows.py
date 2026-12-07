@@ -420,7 +420,7 @@ class StaffAccessTests(BaseTest):
     @override_settings(STAFF_TWO_FACTOR_REQUIRED=True)
     def test_the_sign_in_page_explains_the_next_step_when_the_code_is_switched_on(self):
         page = self.client.get("/staff/login")
-        self.assertContains(page, "We will email you a code to confirm it is you.")
+        self.assertContains(page, "The first time on a device, we email you a code to confirm it is you.")
         self.assertContains(page, '<span class="ihb__label">Continue</span>')
 
     def test_administrators_page_has_no_two_factor_column_while_it_is_off(self):
@@ -563,6 +563,35 @@ class StaffAccessTests(BaseTest):
         self.assertEqual(self.client.get("/staff/").status_code, 302)
         self.client.post("/staff/2fa", {"code": second})
         self.assertEqual(self.client.get("/staff/").status_code, 200)
+
+    def sign_in_to_staff(self, email, password="Staff-pass-2026"):
+        """Password sign-in, then the page it sends to: the code page (200) or straight in (302)."""
+        self.client.post("/staff/logout")
+        self.client.post("/staff/login", {"email": email, "password": password})
+        return self.client.get("/staff/2fa")
+
+    @override_settings(STAFF_TWO_FACTOR_REQUIRED=True)
+    def test_a_device_that_passed_the_code_is_not_asked_again_until_the_password_changes(self):
+        user = self.sign_in_up_to_the_code()
+        self.client.post("/staff/2fa", {"code": self.emailed_code(), "remember": "on"})
+        mail.outbox.clear()
+        self.assertRedirects(self.sign_in_to_staff(user.email), "/staff/", fetch_redirect_response=False)
+        self.assertEqual(self.client.get("/staff/").status_code, 200)
+        self.assertEqual(mail.outbox, [])
+
+        User.objects.create_user(email="two@example.com", password="Staff-pass-2026", is_staff=True, staff_role="ops")
+        self.assertEqual(self.sign_in_to_staff("two@example.com").status_code, 200)  # trust is per person
+
+        user.set_password("Another-pass-2026")
+        user.save()
+        self.assertEqual(self.sign_in_to_staff(user.email, "Another-pass-2026").status_code, 200)
+        self.assertEqual(self.client.get("/staff/").status_code, 302)
+
+    @override_settings(STAFF_TWO_FACTOR_REQUIRED=True)
+    def test_unticking_remember_keeps_asking_on_that_device(self):
+        user = self.sign_in_up_to_the_code()
+        self.client.post("/staff/2fa", {"code": self.emailed_code()})
+        self.assertEqual(self.sign_in_to_staff(user.email).status_code, 200)
 
     @override_settings(STAFF_TWO_FACTOR_REQUIRED=True)
     def test_staff_who_sign_in_through_the_ordinary_form_get_the_code_too(self):

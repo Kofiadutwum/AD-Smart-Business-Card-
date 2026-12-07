@@ -61,7 +61,7 @@
   /* --- signing in ---------------------------------------------------------------------- */
   document.querySelectorAll("[data-passkey-signin]").forEach(function (box) {
     var busy = false;
-    function signIn() {
+    function signIn(tap) {
       if (busy) return;
       busy = true;
       say(box, "");
@@ -95,6 +95,12 @@
         busy = false;
         if (error && error.forget) remember(null);
         failed(box, error);
+        if (error && !error.fromServer) { // the device's prompt gave no answer: tell the server why
+          post(box.getAttribute("data-report"), {
+            name: error.name, message: error.message, tapped: !!tap,
+            standalone: window.matchMedia("(display-mode: standalone)").matches
+          }).catch(function () {});
+        }
       });
     }
     box.hidden = false;

@@ -1,5 +1,5 @@
 """Staff sign-in (SEC-03, Figure 8A): email and password, plus a 6-digit code emailed to the staff member when
-STAFF_TWO_FACTOR_REQUIRED is on."""
+STAFF_TWO_FACTOR_REQUIRED is on. The owner chose to have each device asked for the code once, not at every sign-in."""
 
 import time
 
@@ -8,6 +8,7 @@ from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
 from django.views.decorators.http import require_POST
 
 from apps.accounts.models import OneTimeCode, User
@@ -18,6 +19,24 @@ from apps.core.utils import clear_rate_limit, client_ip, rate_limited, safe_next
 from ..forms import StaffCodeForm, StaffLoginForm
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
+DEVICE_SALT = "staff-device"
+DEVICE_COOKIE_SECONDS = 400 * 24 * 60 * 60  # the longest browsers keep a cookie; every use renews it
+
+
+def _device_trusted(request, user):
+    """This device passed the code before. The kept hash changes with the password, so a new password ends it."""
+    kept = request.get_signed_cookie(
+        f"staff_device_{user.pk}", default="", salt=DEVICE_SALT, max_age=DEVICE_COOKIE_SECONDS,
+    )
+    return bool(kept) and constant_time_compare(kept, user.get_session_auth_hash())
+
+
+def _trust_device(response, user):
+    response.set_signed_cookie(
+        f"staff_device_{user.pk}", user.get_session_auth_hash(), salt=DEVICE_SALT, max_age=DEVICE_COOKIE_SECONDS,
+        httponly=True, secure=settings.SESSION_COOKIE_SECURE, samesite="Lax",
+    )
+    return response
 
 
 def _start_staff_session(request, user, two_factor_passed):
@@ -69,6 +88,9 @@ def two_factor(request):
         return redirect(next_url)
     if request.session.get("staff_2fa") == user.pk:
         return redirect(next_url)
+    if _device_trusted(request, user):
+        _start_staff_session(request, user, two_factor_passed=True)
+        return _trust_device(redirect(next_url), user)
 
     form = StaffCodeForm(request.POST or None)
     if request.method == "POST" and request.POST.get("action") == "resend":
@@ -89,7 +111,8 @@ def two_factor(request):
             if ok:
                 clear_rate_limit(f"staff-code:{user.pk}")
                 _start_staff_session(request, user, two_factor_passed=True)
-                return redirect(next_url)
+                response = redirect(next_url)
+                return _trust_device(response, user) if form.cleaned_data["remember"] else response
             messages.error(request, "That code is not right, or it has run out. You can ask for a new one below.")
     elif request.method == "GET":
         issue_staff_code(user)  # one email per minute at most, so a page refresh does not spam the inbox

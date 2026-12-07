@@ -24,6 +24,7 @@ urlpatterns = [
     path("google/callback", views.google_callback, name="google_callback"),
     path("passkey/sign-in/start", passkeys.sign_in_start, name="passkey_sign_in_start"),
     path("passkey/sign-in", passkeys.sign_in, name="passkey_sign_in"),
+    path("passkey/sign-in/failed", passkeys.sign_in_failed, name="passkey_sign_in_failed"),
     path("passkey/add/start", passkeys.add_start, name="passkey_add_start"),
     path("passkey/add", passkeys.add, name="passkey_add"),
     path("passkey/<int:pk>/remove", passkeys.remove, name="passkey_remove"),

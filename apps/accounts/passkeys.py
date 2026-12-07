@@ -148,6 +148,19 @@ def sign_in(request):
     return JsonResponse({"redirect": target or reverse("dashboard:home")})
 
 
+@require_POST
+def sign_in_failed(request):
+    """The browser says why the device's prompt gave no answer; the server cannot see that any other way."""
+    if not rate_limited(f"passkey-failed:{client_ip(request)}", 20, 15 * 60):
+        data = _body(request)
+        log.warning(
+            "Passkey prompt failed (%s, %s): %r %r %r",
+            "button" if data.get("tapped") else "on open", "app" if data.get("standalone") else "browser",
+            str(data.get("name"))[:60], str(data.get("message"))[:200], request.META.get("HTTP_USER_AGENT", "")[:200],
+        )
+    return HttpResponse(status=204)
+
+
 # --------------------------------------------------------------------------
 # Turning it on and off for a device
 # --------------------------------------------------------------------------

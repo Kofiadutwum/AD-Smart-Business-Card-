@@ -85,6 +85,15 @@ class PasskeyTests(BaseTest):
         for url in ("/auth/login", "/staff/login"):
             self.assertContains(self.client.get(url), "data-passkey-signin")
 
+    def test_a_prompt_that_fails_is_written_to_the_log_on_one_line(self):
+        with self.assertLogs("apps.accounts.passkeys", "WARNING") as logs:
+            response = self.post_json(
+                "/auth/passkey/sign-in/failed", {"name": "NotAllowedError", "message": "denied\nfake line", "tapped": True},
+            )
+        self.assertEqual(response.status_code, 204)
+        self.assertIn("NotAllowedError", logs.output[0])
+        self.assertNotIn("\n", logs.output[0])
+
     def test_the_dashboard_offers_to_turn_it_on(self):
         user = self.make_user()
         self.make_card(user)

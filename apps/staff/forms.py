@@ -33,6 +33,10 @@ class StaffCodeForm(forms.Form):
         widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "one-time-code", "maxlength": 6}),
         error_messages={"invalid": "Enter the 6 digits from the email."},
     )
+    remember = forms.BooleanField(
+        label="Do not ask for a code on this device again", required=False, initial=True,
+        help_text="Untick this on a phone or computer that is not yours.",
+    )
 
 
 class ReasonForm(forms.Form):
