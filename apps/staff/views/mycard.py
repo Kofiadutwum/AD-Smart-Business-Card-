@@ -8,6 +8,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from apps.accounts.models import User
 from apps.billing.services import plan_for_limits
 from apps.cards import services
 from apps.cards.colors import palette
@@ -121,20 +122,39 @@ def _card_screen(request, card, company):
         link.save()
         messages.success(request, f"{link.label} added.")
         return redirect(request.path), None
-    eff = card.effective()
     return None, {
         "card": card, "form": form, "phones": phones, "link_form": link_form, "links": card.social_links.all(),
-        "company": company,
-        "preview": {"card": card, "eff": eff, "pal": palette(eff["accent"], eff["card_colour"]), "card_url": card.public_url(),
-                    "vcf_url": "#", "demo": True},
+        "company": company, "preview": _preview(card),
     }
+
+
+def _preview(card):
+    eff = card.effective()
+    return {"card": card, "eff": eff, "pal": palette(eff["accent"], eff["card_colour"]), "card_url": card.public_url(),
+            "vcf_url": "#", "demo": True}
+
+
+def _share(card):
+    """What staff/_card_share.html needs: the link to send, the QR code and whether people can open it."""
+    return {"link_url": card.public_url("link"), "qr_svg": services.qr_svg(card.public_url("qr"), scale=8),
+            "is_live": card.is_live}
 
 
 @staff_required()
 def my_card(request):
     card = services.ensure_staff_card(request.user)
     response, context = _card_screen(request, card, company=False)
-    return response or render(request, "staff/my_card.html", context)
+    return response or render(request, "staff/my_card.html", {**context, "share": _share(card)})
+
+
+@staff_required("manage_admins")
+def member_card(request, pk):
+    """The main admin looks at a colleague's card and shares it. Only the colleague edits it."""
+    member = get_object_or_404(User, pk=pk, is_staff=True)
+    card = services.ensure_staff_card(member)
+    return render(request, "staff/member_card.html", {
+        "member": member, "card": card, "preview": _preview(card), "share": _share(card),
+    })
 
 
 @staff_required("landing")

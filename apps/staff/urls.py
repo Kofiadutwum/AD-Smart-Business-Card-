@@ -77,5 +77,6 @@ urlpatterns = [
     path("settings/pricing/", admin.pricing, name="pricing"),
     path("admins/", admin.admins, name="admins"),
     path("admins/<int:pk>/", admin.admin_update, name="admin_update"),
+    path("admins/<int:pk>/card/", mycard.member_card, name="admin_card"),
     path("audit/", admin.audit, name="audit"),
 ]

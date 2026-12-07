@@ -8,11 +8,14 @@
     <h1>My card</h1>
     <p>Your own card: free and live while you are on the team.</p>
   </div>
-  <a class="btn" href="{% url 'cards:public' card.slug %}" target="_blank" rel="noopener">{% icon "external-link" 16 %}Open public card</a>
+  <div class="cluster">
+    <a class="btn" href="#share">{% icon "share-2" 16 %}Share and QR code</a>
+    <a class="btn" href="{% url 'cards:public' card.slug %}" target="_blank" rel="noopener">{% icon "external-link" 16 %}Open public card</a>
+  </div>
 </div>
 
 <div class="editor mt-6">
-  <div>{% include "staff/_card_forms.html" %}</div>
+  <div>{% include "staff/_card_forms.html" %}{% include "staff/_card_share.html" %}</div>
   <aside class="editor__preview" aria-label="Preview">
     <p class="label" style="margin-bottom: var(--space-3)">Preview</p>
     <div class="phone" data-preview>

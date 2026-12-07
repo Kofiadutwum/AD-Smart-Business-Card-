@@ -9,10 +9,11 @@
       <tbody>
         {% for m in staff %}
           <tr>
-            <td><strong>{{ m.full_name|default:m.email }}</strong><br><span class="muted text-xs">{{ m.email }}</span></td>
+            <td><a href="{% url 'staff:admin_card' m.pk %}"><strong>{{ m.full_name|default:m.email }}</strong></a><br><span class="muted text-xs">{{ m.email }}</span></td>
             <td>{{ m.role_label }}{% if m.is_superuser %} <span class="badge badge--plain">Superuser</span>{% endif %}</td>
             <td>{% if m.is_active %}Active{% else %}<span class="badge">Deactivated</span>{% endif %}</td>
             <td>
+              <a class="btn btn--sm" href="{% url 'staff:admin_card' m.pk %}" aria-label="Card of {{ m.email }}">{% icon "id-card" 16 %}Card</a>
               {% if m != user %}
               <details><summary class="btn btn--sm">Manage</summary>
                 <div class="stack mt-2" style="--stack: var(--space-2)">

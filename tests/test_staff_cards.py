@@ -71,6 +71,32 @@ class StaffCardTests(BusinessBase):
         self.client.post(f"/staff/card-links/{link.pk}/delete/")
         self.assertFalse(card.social_links.exists())
 
+    def test_the_super_admin_opens_a_colleagues_card_to_share_it_and_get_its_qr_code(self):
+        member = self.staff()
+        card = Card.objects.get(owner=member)
+        self.client.force_login(self.boss())
+        self.assertContains(self.client.get("/staff/admins/"), f'href="/staff/admins/{member.pk}/card/"')
+        page = self.client.get(f"/staff/admins/{member.pk}/card/")
+        self.assertContains(page, card.public_url("link"))
+        for fmt in ("png", "svg"):
+            self.assertContains(page, f"/c/{card.slug}/qr.{fmt}?download=1")
+        self.assertNotContains(page, 'name="full_name"')  # view and share only, no editing
+
+    def test_only_the_super_admin_opens_a_colleagues_card_and_never_a_customers(self):
+        member = self.staff("ops")
+        self.client.force_login(self.staff("support"))
+        self.assertEqual(self.client.get(f"/staff/admins/{member.pk}/card/").status_code, 403)
+        self.client.force_login(self.boss())
+        self.assertEqual(self.client.get(f"/staff/admins/{self.make_user().pk}/card/").status_code, 404)
+
+    def test_my_card_offers_the_link_and_the_qr_code(self):
+        member = self.staff()
+        self.client.force_login(member)
+        page = self.client.get("/staff/my-card/")
+        card = Card.objects.get(owner=member)
+        self.assertContains(page, card.public_url("link"))
+        self.assertContains(page, f"/c/{card.slug}/qr.png?download=1")
+
     def test_customers_cannot_open_the_staff_card_pages(self):
         self.client.force_login(self.make_user())
         self.assertEqual(self.client.get("/staff/my-card/").status_code, 404)

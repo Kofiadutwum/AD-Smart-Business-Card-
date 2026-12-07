@@ -1,0 +1,28 @@
+{% extends "staff/_shell.html" %}
+{% load static %}
+{% block title %}{{ card.full_name }} · {{ SITE_NAME }}{% endblock %}
+{% block staff_css %}<link rel="stylesheet" href="{% static 'css/card.css' %}{{ ASSET_Q }}">{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div>
+    <h1>{{ member.full_name|default:member.email }}</h1>
+    <p>{{ member.role_label }}. Only they can change what is on the card.</p>
+  </div>
+  <div class="cluster">
+    <a class="btn" href="{% url 'staff:admins' %}">{% icon "arrow-left" 16 %}Administrators</a>
+    <a class="btn" href="{% url 'cards:public' card.slug %}" target="_blank" rel="noopener">{% icon "external-link" 16 %}Open public card</a>
+  </div>
+</div>
+
+<div class="editor mt-6">
+  <div>{% include "staff/_card_share.html" %}</div>
+  <aside class="editor__preview" aria-label="Preview">
+    <p class="label" style="margin-bottom: var(--space-3)">Their card</p>
+    <div class="phone">
+      <div class="phone__screen">
+        {% include "cards/_card.html" with card=preview.card eff=preview.eff pal=preview.pal card_url=preview.card_url vcf_url=preview.vcf_url demo=True lead_form=None qr_svg=None %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<section class="panel mt-6" id="share" aria-labelledby="share-title">
+  <h2 id="share-title" style="font-size: var(--text-lg)">Share this card</h2>
+  {% if not share.is_live %}<div class="alert alert--warning mt-4">{% icon "triangle-alert" 18 %}<span><strong>This card is not live.</strong> People who open the link will see a “not active” page.</span></div>{% endif %}
+  <div class="kbd-copy mt-4">
+    <input id="share-link" value="{{ share.link_url }}" readonly aria-label="Card link">
+    <button type="button" data-copy="#share-link">{% icon "copy" 16 %}<span data-copy-label>Copy</span></button>
+  </div>
+  <div class="cluster mt-4">
+    <a class="btn" href="https://wa.me/?text={{ share.link_url|urlencode }}" target="_blank" rel="noopener">{% brand_icon "whatsapp" 18 %}WhatsApp</a>
+    <a class="btn" href="sms:?&body={{ share.link_url|urlencode }}">{% icon "message-circle" 18 %}SMS</a>
+    <a class="btn" href="mailto:?subject={{ card.full_name|urlencode }}&amp;body={{ share.link_url|urlencode }}">{% icon "mail" 18 %}Email</a>
+    <button type="button" class="btn" data-share="{{ share.link_url }}" data-share-title="{{ card.full_name }}">{% icon "share-2" 18 %}More…</button>
+  </div>
+  <hr>
+  <div class="center">
+    <h3>QR code</h3>
+    <div class="qr-box mt-4">{{ share.qr_svg|safe }}</div>
+    <div class="cluster mt-4" style="justify-content:center">
+      <a class="btn" href="{% url 'cards:qr' card.slug 'png' %}?download=1&amp;scale=20">{% icon "download" 18 %}PNG</a>
+      <a class="btn" href="{% url 'cards:qr' card.slug 'svg' %}?download=1">{% icon "download" 18 %}SVG for print</a>
+    </div>
+  </div>
+</section>
