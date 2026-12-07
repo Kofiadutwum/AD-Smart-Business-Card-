@@ -339,7 +339,7 @@ class PremadeBatchForm(forms.Form):
     term = forms.ChoiceField(
         label="What the card includes",
         choices=[
-            ("year", "A plan: a year of it, or paid once in Ghana"),
+            ("year", "Buyer picks Basic or Professional: paid once in Ghana, a year outside Ghana"),
             ("basic3", "Basic for 3 years, then it renews as normal"),
             ("cardonly", "The card only: the buyer pays for a plan online to switch it on"),
             ("payupdate", "Pay when updating: live at once, the buyer pays only to change their details"),
