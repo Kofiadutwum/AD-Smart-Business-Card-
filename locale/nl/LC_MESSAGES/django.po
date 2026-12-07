@@ -9,35 +9,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:17 apps/dashboard/forms.py:50
+#: apps/accounts/forms.py:18 apps/dashboard/forms.py:50
 msgid "Full name"
 msgstr "Volledige naam"
 
-#: apps/accounts/forms.py:18 apps/accounts/forms.py:60 apps/accounts/forms.py:66 apps/cards/models.py:46 apps/dashboard/forms.py:55 templates/dashboard/settings.html:16
+#: apps/accounts/forms.py:19 apps/accounts/forms.py:61 apps/accounts/forms.py:67 apps/cards/models.py:46 apps/dashboard/forms.py:55 templates/dashboard/settings.html:16
 msgid "Email address"
 msgstr "E-mailadres"
 
-#: apps/accounts/forms.py:20 apps/accounts/forms.py:170
+#: apps/accounts/forms.py:21 apps/accounts/forms.py:171
 msgid "Mobile number"
 msgstr "Mobiel nummer"
 
-#: apps/accounts/forms.py:21
+#: apps/accounts/forms.py:22
 msgid "We use it only to reach you about orders and delivery."
 msgstr "We gebruiken het alleen om contact met je op te nemen over bestellingen en bezorging."
 
-#: apps/accounts/forms.py:25 apps/accounts/forms.py:61 templates/dashboard/settings.html:21
+#: apps/accounts/forms.py:26 apps/accounts/forms.py:62 templates/dashboard/settings.html:21
 msgid "Password"
 msgstr "Wachtwoord"
 
-#: apps/accounts/forms.py:27
+#: apps/accounts/forms.py:28
 msgid "At least 8 characters. Avoid common words and all-number passwords."
 msgstr "Minstens 8 tekens. Vermijd veelvoorkomende woorden en wachtwoorden met alleen cijfers."
 
-#: apps/accounts/forms.py:30
+#: apps/accounts/forms.py:31
 msgid "I accept the Terms of Service and Privacy Policy"
 msgstr "Ik ga akkoord met de Servicevoorwaarden en het Privacybeleid"
 
-#: apps/accounts/forms.py:31
+#: apps/accounts/forms.py:32
 msgid "You need to accept the terms to create an account."
 msgstr "Je moet de voorwaarden accepteren om een account aan te maken."
 
@@ -45,45 +45,37 @@ msgstr "Je moet de voorwaarden accepteren om een account aan te maken."
 msgid "That email already has an account. Sign in instead."
 msgstr "Dit e-mailadres heeft al een account. Log in."
 
-#: apps/accounts/forms.py:44
-msgid "That number is linked to another account. Sign in or recover that account."
-msgstr "Dit nummer is gekoppeld aan een ander account. Log in of herstel dat account."
-
-#: apps/accounts/forms.py:62
+#: apps/accounts/forms.py:63
 msgid "Keep me signed in"
 msgstr "Ingelogd blijven"
 
-#: apps/accounts/forms.py:71
+#: apps/accounts/forms.py:72
 msgid "6-digit code"
 msgstr "Code van 6 cijfers"
 
-#: apps/accounts/forms.py:73
+#: apps/accounts/forms.py:74
 msgid "Enter the 6 digits from the email."
 msgstr "Voer de 6 cijfers uit de e-mail in."
 
-#: apps/accounts/forms.py:76 apps/accounts/forms.py:118
+#: apps/accounts/forms.py:77 apps/accounts/forms.py:119
 msgid "New password"
 msgstr "Nieuw wachtwoord"
 
-#: apps/accounts/forms.py:78 apps/accounts/forms.py:120
+#: apps/accounts/forms.py:79 apps/accounts/forms.py:121
 msgid "Confirm new password"
 msgstr "Bevestig nieuw wachtwoord"
 
-#: apps/accounts/forms.py:84 apps/accounts/forms.py:136
+#: apps/accounts/forms.py:85 apps/accounts/forms.py:137
 msgid "The two passwords do not match."
 msgstr "De twee wachtwoorden komen niet overeen."
 
-#: apps/accounts/forms.py:116 apps/accounts/forms.py:148
+#: apps/accounts/forms.py:117 apps/accounts/forms.py:149
 msgid "Current password"
 msgstr "Huidig wachtwoord"
 
-#: apps/accounts/forms.py:130 apps/accounts/forms.py:165
+#: apps/accounts/forms.py:131 apps/accounts/forms.py:166
 msgid "That is not your current password."
 msgstr "Dat is je huidige wachtwoord niet."
-
-#: apps/accounts/forms.py:184
-msgid "That number is linked to another account."
-msgstr "Dit nummer is gekoppeld aan een ander account."
 
 #: apps/accounts/services.py:122
 #, python-format
@@ -737,7 +729,7 @@ msgstr "%(price)s per stuk"
 msgid "%(price)s per person a year"
 msgstr "%(price)s per persoon per jaar"
 
-#: apps/accounts/forms.py:176 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
+#: apps/accounts/forms.py:177 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
 msgid "Your name"
 msgstr "Je naam"
 
@@ -4271,11 +4263,11 @@ msgstr "© %(current_year)s AD Graphics. Alle rechten voorbehouden."
 msgid "Prices in Ghana cedis. Payments by Paystack."
 msgstr "Prijzen in Ghanese cedi. Betalingen via Paystack."
 
-#: apps/accounts/forms.py:177
+#: apps/accounts/forms.py:178
 msgid "Company name for receipts"
 msgstr "Bedrijfsnaam voor kwitanties"
 
-#: apps/accounts/forms.py:178
+#: apps/accounts/forms.py:179
 msgid "Company address for receipts"
 msgstr "Bedrijfsadres voor kwitanties"
 
@@ -5230,11 +5222,11 @@ msgstr "Heb je dit niet aangevraagd? Beantwoord dan deze e-mail of stuur ons met
 msgid "Lost access to that email too? <a href=\"%(url_1)s\">Contact support</a> and we will help you get back in."
 msgstr "Ook geen toegang meer tot dat e-mailadres? <a href=\"%(url_1)s\">Neem contact op met support</a> en we helpen je weer binnen te komen."
 
-#: apps/accounts/forms.py:97
+#: apps/accounts/forms.py:98
 msgid "Phone number on your account"
 msgstr "Telefoonnummer van je account"
 
-#: apps/accounts/forms.py:101
+#: apps/accounts/forms.py:102
 msgid "One-time password from support"
 msgstr "Eenmalig wachtwoord van support"
 
@@ -5283,7 +5275,7 @@ msgstr "Ons supportteam heeft je een eenmalig wachtwoord gegeven. Vul het in met
 msgid "They gave you a one-time password by phone. Enter it with your phone number at %(link)s to choose a new password. It works once, within %(hours)s hours."
 msgstr "Ze hebben je telefonisch een eenmalig wachtwoord gegeven. Vul het in met je telefoonnummer op %(link)s om een nieuw wachtwoord te kiezen. Het werkt maar één keer, binnen %(hours)s uur."
 
-#: apps/accounts/forms.py:146
+#: apps/accounts/forms.py:147
 msgid "New email address"
 msgstr "Nieuw e-mailadres"
 
@@ -6055,7 +6047,7 @@ msgstr "Inloggen met Face ID en vingerafdruk is nu niet beschikbaar. Gebruik je 
 msgid "Too many attempts. Wait 15 minutes, or use your password."
 msgstr "Te veel pogingen. Wacht 15 minuten of gebruik je wachtwoord."
 
-#: apps/accounts/passkeys.py:115 apps/accounts/passkeys.py:190
+#: apps/accounts/passkeys.py:115 apps/accounts/passkeys.py:203
 msgid "That took too long. Try again."
 msgstr "Dat duurde te lang. Probeer het opnieuw."
 
@@ -6063,27 +6055,27 @@ msgstr "Dat duurde te lang. Probeer het opnieuw."
 msgid "Face ID and fingerprint sign-in was turned off for this device. Use your password."
 msgstr "Inloggen met Face ID en vingerafdruk is op dit apparaat uitgezet. Gebruik je wachtwoord."
 
-#: apps/accounts/passkeys.py:130 apps/accounts/passkeys.py:135 templates/components/passkey_signin.html:4
+#: apps/accounts/passkeys.py:130 apps/accounts/passkeys.py:135 templates/components/passkey_signin.html:5
 msgid "That did not work. Try again, or use your password."
 msgstr "Dat werkte niet. Probeer het opnieuw of gebruik je wachtwoord."
 
-#: apps/accounts/passkeys.py:159 apps/accounts/passkeys.py:184
+#: apps/accounts/passkeys.py:172 apps/accounts/passkeys.py:197
 msgid "Sign in again first."
 msgstr "Log eerst opnieuw in."
 
-#: apps/accounts/passkeys.py:201 templates/components/passkey_offer.html:4 templates/components/passkeys.html:4
+#: apps/accounts/passkeys.py:214 templates/components/passkey_offer.html:4 templates/components/passkeys.html:4
 msgid "That did not work. Try again."
 msgstr "Dat werkte niet. Probeer het opnieuw."
 
-#: apps/accounts/passkeys.py:204
+#: apps/accounts/passkeys.py:217
 msgid "This device cannot be added. Try again."
 msgstr "Dit apparaat kan niet worden toegevoegd. Probeer het opnieuw."
 
-#: apps/accounts/passkeys.py:211
+#: apps/accounts/passkeys.py:224
 msgid "Face ID and fingerprint sign-in is on for this device."
 msgstr "Inloggen met Face ID en vingerafdruk staat aan op dit apparaat."
 
-#: apps/accounts/passkeys.py:221
+#: apps/accounts/passkeys.py:234
 #, python-format
 msgid "%(device)s no longer signs you in with Face ID or fingerprint."
 msgstr "%(device)s logt je niet meer in met Face ID of vingerafdruk."
@@ -6158,7 +6150,7 @@ msgstr "Deze kaart wordt geleverd met een jaar van het abonnement dat je kiest, 
 msgid "Face ID and fingerprint sign-in is already on for this device."
 msgstr "Inloggen met Face ID en vingerafdruk staat al aan op dit apparaat."
 
-#: templates/components/passkey_offer.html:8 templates/components/passkey_signin.html:5
+#: templates/components/passkey_offer.html:8 templates/components/passkey_signin.html:6
 msgid "Sign in with Face ID or fingerprint"
 msgstr "Inloggen met Face ID of vingerafdruk"
 
@@ -6213,6 +6205,21 @@ msgstr "Een hand met een gedrukte kaart met een QR-code"
 #: templates/cards/claim_pin.html:12
 msgid "Your card is ready and its plan is already paid for, once and for good. Enter the PIN printed on the back of the card to begin."
 msgstr "Je kaart is klaar en het abonnement is al betaald, eenmalig en voorgoed. Voer de pincode in die op de achterkant van de kaart staat om te beginnen."
+
+#: apps/accounts/forms.py:14
+#, python-format
+msgid "That number is already on %(limit)s accounts, the most allowed. Use a different number."
+msgstr "Dat nummer staat al op %(limit)s accounts, het toegestane maximum. Gebruik een ander nummer."
+
+#: templates/components/field.html:14 templates/components/field.html:14
+msgid "Show password"
+msgstr "Wachtwoord tonen"
+
+#~ msgid "That number is linked to another account. Sign in or recover that account."
+#~ msgstr "Dit nummer is gekoppeld aan een ander account. Log in of herstel dat account."
+
+#~ msgid "That number is linked to another account."
+#~ msgstr "Dit nummer is gekoppeld aan een ander account."
 
 #~ msgid "A hand holding an AD Graphics business card showing the AD logo, Kofi Adutwum’s name, WhatsApp, Instagram, phone and email"
 #~ msgstr "Een hand die een AD Graphics-visitekaartje vasthoudt met het AD-logo, de naam van Kofi Adutwum, WhatsApp, Instagram, telefoon en e-mail"

@@ -13,6 +13,7 @@ from django.core.management import call_command
 from django.test import override_settings
 from django.utils import timezone
 
+from apps.accounts.forms import AccountForm
 from apps.accounts.models import OneTimeCode, User
 from apps.billing import services as billing
 from apps.billing.models import Payment, Subscription
@@ -36,6 +37,28 @@ class AccountFlowTests(BaseTest):
         self.assertEqual(user.cards.get().slug, "efua-owusu")
         self.assertEqual(self.client.get("/dashboard/").status_code, 200)
         self.assertEqual([m.subject for m in mail.outbox], ["Welcome to AD Smart Business Cards"])
+
+    def test_one_mobile_number_serves_five_accounts_and_no_more(self):
+        for n in range(4):
+            self.make_user(email=f"family{n}@example.com", phone="+233244123456")
+
+        def register(email):
+            self.client.logout()
+            return self.client.post("/auth/register", {
+                "full_name": "Efua Owusu", "email": email, "phone": "024 412 3456",
+                "password": "Card-maker-2026", "accept_terms": "on",
+            })
+
+        self.assertEqual(register("fifth@example.com").status_code, 302)
+        self.assertContains(register("sixth@example.com"), "already on 5 accounts")
+        self.assertEqual(User.objects.filter(phone="+233244123456").count(), 5)
+        # One of the five may still save their own details with that number.
+        fifth = User.objects.get(email="fifth@example.com")
+        self.assertTrue(AccountForm({"full_name": "Efua", "phone": "0244123456"}, instance=fifth).is_valid())
+
+    def test_password_boxes_have_a_show_password_button(self):
+        for url in ("/auth/login", "/auth/register", "/staff/login"):
+            self.assertContains(self.client.get(url), 'aria-label="Show password"')
 
     def test_old_confirmation_links_land_on_the_dashboard(self):
         for path in ("/auth/verify", "/auth/verify/some-old-token"):

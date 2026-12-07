@@ -60,7 +60,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     password = models.CharField("password", max_length=255)
     email = models.EmailField(unique=True)
     full_name = models.CharField(max_length=120, blank=True)
-    phone = models.CharField(max_length=20, unique=True, null=True, blank=True)
+    phone = models.CharField(max_length=20, db_index=True, null=True, blank=True)  # shared: see phone_is_full
     google_sub = models.CharField(max_length=255, unique=True, null=True, blank=True)
 
     # Email confirmation was removed (the form checks the address as it is typed). These two are kept as history
@@ -111,6 +111,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.email
 
     # --- identity -----------------------------------------------------------
+
+    ACCOUNTS_PER_PHONE = 5  # the owner's limit on how many accounts may use one mobile number
+
+    @classmethod
+    def phone_is_full(cls, phone, exclude_pk=None):
+        return cls.objects.filter(phone=phone).exclude(pk=exclude_pk).count() >= cls.ACCOUNTS_PER_PHONE
 
     @property
     def display_name(self):

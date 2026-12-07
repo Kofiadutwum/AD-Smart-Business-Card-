@@ -280,12 +280,12 @@ def one_time_password(request):
             messages.error(request, _("Too many attempts. Wait 15 minutes, or ask support for a new one-time password."))
             status = 429
         else:
-            user = User.objects.filter(phone=phone, is_staff=False, is_active=True).first()
-            usable = bool(
-                user and user.password_temp_until and user.password_temp_until > timezone.now()
-                and user.check_password(form.cleaned_data["code"])
+            # Several accounts may share a number: the one-time password says which of them this is.
+            waiting = User.objects.filter(
+                phone=phone, is_staff=False, is_active=True, password_temp_until__gt=timezone.now(),
             )
-            if not usable:
+            user = next((u for u in waiting if u.check_password(form.cleaned_data["code"])), None)
+            if user is None:
                 messages.error(request, _("That phone number and one-time password do not match, or the password has expired. Ask support for a new one."))
                 status = 400
             elif user.is_suspended:

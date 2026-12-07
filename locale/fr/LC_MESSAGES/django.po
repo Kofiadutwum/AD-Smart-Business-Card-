@@ -9,35 +9,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/accounts/forms.py:17 apps/dashboard/forms.py:50
+#: apps/accounts/forms.py:18 apps/dashboard/forms.py:50
 msgid "Full name"
 msgstr "Nom complet"
 
-#: apps/accounts/forms.py:18 apps/accounts/forms.py:60 apps/accounts/forms.py:66 apps/cards/models.py:46 apps/dashboard/forms.py:55 templates/dashboard/settings.html:16
+#: apps/accounts/forms.py:19 apps/accounts/forms.py:61 apps/accounts/forms.py:67 apps/cards/models.py:46 apps/dashboard/forms.py:55 templates/dashboard/settings.html:16
 msgid "Email address"
 msgstr "Adresse e-mail"
 
-#: apps/accounts/forms.py:20 apps/accounts/forms.py:170
+#: apps/accounts/forms.py:21 apps/accounts/forms.py:171
 msgid "Mobile number"
 msgstr "Numéro de mobile"
 
-#: apps/accounts/forms.py:21
+#: apps/accounts/forms.py:22
 msgid "We use it only to reach you about orders and delivery."
 msgstr "Nous l’utilisons uniquement pour vous contacter au sujet des commandes et de la livraison."
 
-#: apps/accounts/forms.py:25 apps/accounts/forms.py:61 templates/dashboard/settings.html:21
+#: apps/accounts/forms.py:26 apps/accounts/forms.py:62 templates/dashboard/settings.html:21
 msgid "Password"
 msgstr "Mot de passe"
 
-#: apps/accounts/forms.py:27
+#: apps/accounts/forms.py:28
 msgid "At least 8 characters. Avoid common words and all-number passwords."
 msgstr "Au moins 8 caractères. Évitez les mots courants et les mots de passe composés uniquement de chiffres."
 
-#: apps/accounts/forms.py:30
+#: apps/accounts/forms.py:31
 msgid "I accept the Terms of Service and Privacy Policy"
 msgstr "J’accepte les conditions d’utilisation et la politique de confidentialité"
 
-#: apps/accounts/forms.py:31
+#: apps/accounts/forms.py:32
 msgid "You need to accept the terms to create an account."
 msgstr "Vous devez accepter les conditions pour créer un compte."
 
@@ -45,45 +45,37 @@ msgstr "Vous devez accepter les conditions pour créer un compte."
 msgid "That email already has an account. Sign in instead."
 msgstr "Cette adresse e-mail a déjà un compte. Connectez-vous plutôt."
 
-#: apps/accounts/forms.py:44
-msgid "That number is linked to another account. Sign in or recover that account."
-msgstr "Ce numéro est lié à un autre compte. Connectez-vous ou récupérez ce compte."
-
-#: apps/accounts/forms.py:62
+#: apps/accounts/forms.py:63
 msgid "Keep me signed in"
 msgstr "Rester connecté"
 
-#: apps/accounts/forms.py:71
+#: apps/accounts/forms.py:72
 msgid "6-digit code"
 msgstr "Code à 6 chiffres"
 
-#: apps/accounts/forms.py:73
+#: apps/accounts/forms.py:74
 msgid "Enter the 6 digits from the email."
 msgstr "Saisissez les 6 chiffres reçus par e-mail."
 
-#: apps/accounts/forms.py:76 apps/accounts/forms.py:118
+#: apps/accounts/forms.py:77 apps/accounts/forms.py:119
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: apps/accounts/forms.py:78 apps/accounts/forms.py:120
+#: apps/accounts/forms.py:79 apps/accounts/forms.py:121
 msgid "Confirm new password"
 msgstr "Confirmer le nouveau mot de passe"
 
-#: apps/accounts/forms.py:84 apps/accounts/forms.py:136
+#: apps/accounts/forms.py:85 apps/accounts/forms.py:137
 msgid "The two passwords do not match."
 msgstr "Les deux mots de passe ne correspondent pas."
 
-#: apps/accounts/forms.py:116 apps/accounts/forms.py:148
+#: apps/accounts/forms.py:117 apps/accounts/forms.py:149
 msgid "Current password"
 msgstr "Mot de passe actuel"
 
-#: apps/accounts/forms.py:130 apps/accounts/forms.py:165
+#: apps/accounts/forms.py:131 apps/accounts/forms.py:166
 msgid "That is not your current password."
 msgstr "Ce n’est pas votre mot de passe actuel."
-
-#: apps/accounts/forms.py:184
-msgid "That number is linked to another account."
-msgstr "Ce numéro est lié à un autre compte."
 
 #: apps/accounts/services.py:122
 #, python-format
@@ -737,7 +729,7 @@ msgstr "%(price)s chacune"
 msgid "%(price)s per person a year"
 msgstr "%(price)s par personne et par an"
 
-#: apps/accounts/forms.py:176 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
+#: apps/accounts/forms.py:177 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
 msgid "Your name"
 msgstr "Votre nom"
 
@@ -4271,11 +4263,11 @@ msgstr "© %(current_year)s AD Graphics. Tous droits réservés."
 msgid "Prices in Ghana cedis. Payments by Paystack."
 msgstr "Prix en cedis ghanéens. Paiements par Paystack."
 
-#: apps/accounts/forms.py:177
+#: apps/accounts/forms.py:178
 msgid "Company name for receipts"
 msgstr "Nom de l’entreprise pour les reçus"
 
-#: apps/accounts/forms.py:178
+#: apps/accounts/forms.py:179
 msgid "Company address for receipts"
 msgstr "Adresse de l’entreprise pour les reçus"
 
@@ -5230,11 +5222,11 @@ msgstr "Si vous n’avez rien demandé, répondez à cet e-mail ou écrivez-nous
 msgid "Lost access to that email too? <a href=\"%(url_1)s\">Contact support</a> and we will help you get back in."
 msgstr "Vous n’avez plus accès à cet e-mail non plus ? <a href=\"%(url_1)s\">Contactez l’assistance</a> et nous vous aiderons à récupérer votre compte."
 
-#: apps/accounts/forms.py:97
+#: apps/accounts/forms.py:98
 msgid "Phone number on your account"
 msgstr "Numéro de téléphone de votre compte"
 
-#: apps/accounts/forms.py:101
+#: apps/accounts/forms.py:102
 msgid "One-time password from support"
 msgstr "Mot de passe à usage unique de l’assistance"
 
@@ -5283,7 +5275,7 @@ msgstr "Notre équipe d’assistance vous a donné un mot de passe à usage uniq
 msgid "They gave you a one-time password by phone. Enter it with your phone number at %(link)s to choose a new password. It works once, within %(hours)s hours."
 msgstr "Elle vous a donné un mot de passe à usage unique par téléphone. Saisissez-le avec votre numéro de téléphone sur %(link)s pour choisir un nouveau mot de passe. Il ne fonctionne qu’une seule fois, dans un délai de %(hours)s heures."
 
-#: apps/accounts/forms.py:146
+#: apps/accounts/forms.py:147
 msgid "New email address"
 msgstr "Nouvelle adresse e-mail"
 
@@ -6055,7 +6047,7 @@ msgstr "La connexion par Face ID et empreinte digitale n’est pas disponible po
 msgid "Too many attempts. Wait 15 minutes, or use your password."
 msgstr "Trop de tentatives. Attendez 15 minutes ou utilisez votre mot de passe."
 
-#: apps/accounts/passkeys.py:115 apps/accounts/passkeys.py:190
+#: apps/accounts/passkeys.py:115 apps/accounts/passkeys.py:203
 msgid "That took too long. Try again."
 msgstr "Cela a pris trop de temps. Réessayez."
 
@@ -6063,27 +6055,27 @@ msgstr "Cela a pris trop de temps. Réessayez."
 msgid "Face ID and fingerprint sign-in was turned off for this device. Use your password."
 msgstr "La connexion par Face ID et empreinte digitale a été désactivée sur cet appareil. Utilisez votre mot de passe."
 
-#: apps/accounts/passkeys.py:130 apps/accounts/passkeys.py:135 templates/components/passkey_signin.html:4
+#: apps/accounts/passkeys.py:130 apps/accounts/passkeys.py:135 templates/components/passkey_signin.html:5
 msgid "That did not work. Try again, or use your password."
 msgstr "Cela n’a pas fonctionné. Réessayez ou utilisez votre mot de passe."
 
-#: apps/accounts/passkeys.py:159 apps/accounts/passkeys.py:184
+#: apps/accounts/passkeys.py:172 apps/accounts/passkeys.py:197
 msgid "Sign in again first."
 msgstr "Reconnectez-vous d’abord."
 
-#: apps/accounts/passkeys.py:201 templates/components/passkey_offer.html:4 templates/components/passkeys.html:4
+#: apps/accounts/passkeys.py:214 templates/components/passkey_offer.html:4 templates/components/passkeys.html:4
 msgid "That did not work. Try again."
 msgstr "Cela n’a pas fonctionné. Réessayez."
 
-#: apps/accounts/passkeys.py:204
+#: apps/accounts/passkeys.py:217
 msgid "This device cannot be added. Try again."
 msgstr "Cet appareil ne peut pas être ajouté. Réessayez."
 
-#: apps/accounts/passkeys.py:211
+#: apps/accounts/passkeys.py:224
 msgid "Face ID and fingerprint sign-in is on for this device."
 msgstr "La connexion par Face ID et empreinte digitale est activée sur cet appareil."
 
-#: apps/accounts/passkeys.py:221
+#: apps/accounts/passkeys.py:234
 #, python-format
 msgid "%(device)s no longer signs you in with Face ID or fingerprint."
 msgstr "%(device)s ne vous connecte plus avec Face ID ou l’empreinte digitale."
@@ -6158,7 +6150,7 @@ msgstr "Cette carte est fournie avec une année de la formule que vous choisisse
 msgid "Face ID and fingerprint sign-in is already on for this device."
 msgstr "La connexion par Face ID et empreinte digitale est déjà activée sur cet appareil."
 
-#: templates/components/passkey_offer.html:8 templates/components/passkey_signin.html:5
+#: templates/components/passkey_offer.html:8 templates/components/passkey_signin.html:6
 msgid "Sign in with Face ID or fingerprint"
 msgstr "Se connecter avec Face ID ou l’empreinte digitale"
 
@@ -6213,6 +6205,21 @@ msgstr "Une main tenant une carte imprimée avec un code QR"
 #: templates/cards/claim_pin.html:12
 msgid "Your card is ready and its plan is already paid for, once and for good. Enter the PIN printed on the back of the card to begin."
 msgstr "Votre carte est prête et sa formule est déjà payée, une fois pour toutes. Saisissez le code PIN imprimé au dos de la carte pour commencer."
+
+#: apps/accounts/forms.py:14
+#, python-format
+msgid "That number is already on %(limit)s accounts, the most allowed. Use a different number."
+msgstr "Ce numéro est déjà utilisé par %(limit)s comptes, le maximum autorisé. Utilisez un autre numéro."
+
+#: templates/components/field.html:14 templates/components/field.html:14
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+#~ msgid "That number is linked to another account. Sign in or recover that account."
+#~ msgstr "Ce numéro est lié à un autre compte. Connectez-vous ou récupérez ce compte."
+
+#~ msgid "That number is linked to another account."
+#~ msgstr "Ce numéro est lié à un autre compte."
 
 #~ msgid "A hand holding an AD Graphics business card showing the AD logo, Kofi Adutwum’s name, WhatsApp, Instagram, phone and email"
 #~ msgstr "Une main tenant une carte de visite AD Graphics avec le logo AD, le nom de Kofi Adutwum, WhatsApp, Instagram, le téléphone et l’e-mail"

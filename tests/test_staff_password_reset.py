@@ -64,6 +64,15 @@ class StaffPasswordResetTests(BaseTest):
         self.assertTrue(self.customer.check_password("My-own-pass-2026"))
         self.assertFalse(self.customer.check_password(code))
 
+    def test_on_a_shared_number_the_one_time_password_picks_its_own_account(self):
+        other = self.make_user(email="sister@example.com", phone="+233244000111")
+        code = self.reset().context["temporary"]
+        self.assertRedirects(self.use(code), "/dashboard/", fetch_redirect_response=False)
+        self.customer.refresh_from_db()
+        other.refresh_from_db()
+        self.assertTrue(self.customer.check_password("My-own-pass-2026"))
+        self.assertTrue(other.check_password("Str0ng-pass-123"))
+
     def test_the_password_can_be_typed_in_lower_case_and_without_the_dash(self):
         code = self.reset().context["temporary"]
         response = self.use(code.replace("-", "").lower(), phone="+233 24 400 0111")

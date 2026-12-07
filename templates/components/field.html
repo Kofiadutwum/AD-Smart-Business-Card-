@@ -10,7 +10,11 @@
 {% else %}
   <div class="field{% if field.errors %} field--error{% endif %}">
     <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required" aria-hidden="true">*</span>{% endif %}</label>
-    {{ field }}
+    {% if kind == "passwordinput" %}
+      <div class="reveal">{{ field }}<button type="button" class="reveal__btn" aria-controls="{{ field.id_for_label }}" aria-pressed="false" aria-label="{% trans 'Show password' %}" title="{% trans 'Show password' %}" data-reveal hidden>{% icon "eye" 20 %}{% icon "eye-off" 20 %}</button></div>
+    {% else %}
+      {{ field }}
+    {% endif %}
     {% if field.help_text %}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
     {% for error in field.errors %}<p class="field-error" id="{{ field.id_for_label }}-error">{% icon "circle-x" 16 %}{{ error }}</p>{% endfor %}
   </div>

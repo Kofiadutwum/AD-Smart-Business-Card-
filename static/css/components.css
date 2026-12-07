@@ -332,6 +332,27 @@
 .field--error textarea {
   border-color: var(--danger) !important;
 }
+.reveal { position: relative; }
+.field .reveal input { padding-right: 3rem !important; }
+.reveal input::-ms-reveal { display: none; } /* Edge draws its own eye */
+.reveal__btn {
+  position: absolute;
+  top: 50%;
+  right: 0.1875rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.reveal__btn[hidden], .reveal__btn .icon + .icon, .reveal__btn[aria-pressed="true"] .icon:first-child { display: none; }
+.reveal__btn[aria-pressed="true"] { color: var(--ink); }
+.reveal__btn[aria-pressed="true"] .icon + .icon { display: block; }
 .field-help {
   font-size: var(--text-sm);
   color: var(--muted);

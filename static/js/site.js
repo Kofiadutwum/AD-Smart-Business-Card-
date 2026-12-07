@@ -109,6 +109,22 @@
     arm();
   });
 
+  /* --- show or hide a password (components/field.html) ------------------------ */
+  document.querySelectorAll("[data-reveal]").forEach(function (button) {
+    var input = document.getElementById(button.getAttribute("aria-controls"));
+    if (!input) return;
+    function show(on) {
+      input.type = on ? "text" : "password";
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    input.setAttribute("autocapitalize", "off"); // shown as text, a phone keyboard must not "correct" it
+    input.setAttribute("spellcheck", "false");
+    button.hidden = false; // hidden until here, so there is no dead button without scripts
+    button.addEventListener("click", function () { show(input.type === "password"); });
+    // Back to dots as the form goes, so the browser still offers to save it as a password.
+    if (input.form) input.form.addEventListener("submit", function () { show(false); });
+  });
+
   /* --- copy to clipboard ------------------------------------------------------ */
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-copy]");

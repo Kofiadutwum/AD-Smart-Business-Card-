@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy as _
 
 # The email box asks /auth/check-email as the customer types (static/js/email-check.js).
 EMAIL_CHECK_ATTRS = {"autocomplete": "email", "data-email-check": reverse_lazy("accounts:check_email")}
+PHONE_FULL = _("That number is already on %(limit)s accounts, the most allowed. Use a different number.")
 
 
 class RegisterForm(forms.Form):
@@ -40,8 +41,8 @@ class RegisterForm(forms.Form):
 
     def clean_phone(self):
         phone = normalise_phone(self.cleaned_data["phone"])
-        if User.objects.filter(phone=phone).exists():
-            raise ValidationError(_("That number is linked to another account. Sign in or recover that account."))
+        if User.phone_is_full(phone):
+            raise ValidationError(PHONE_FULL % {"limit": User.ACCOUNTS_PER_PHONE})
         return phone
 
     def clean(self):
@@ -180,6 +181,6 @@ class AccountForm(forms.ModelForm):
 
     def clean_phone(self):
         phone = normalise_phone(self.cleaned_data["phone"])
-        if User.objects.filter(phone=phone).exclude(pk=self.instance.pk).exists():
-            raise ValidationError(_("That number is linked to another account."))
+        if User.phone_is_full(phone, exclude_pk=self.instance.pk):
+            raise ValidationError(PHONE_FULL % {"limit": User.ACCOUNTS_PER_PHONE})
         return phone
