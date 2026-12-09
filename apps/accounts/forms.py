@@ -169,7 +169,7 @@ class EmailChangeForm(forms.Form):
 
 
 class AccountForm(forms.ModelForm):
-    phone = forms.CharField(label=_("Mobile number"), widget=forms.TextInput(attrs={"inputmode": "tel"}))
+    phone = forms.CharField(label=_("Mobile number"), widget=PhoneInput())
 
     class Meta:
         model = User

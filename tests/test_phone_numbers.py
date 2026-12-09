@@ -34,10 +34,11 @@ class PhoneNumberTests(SimpleTestCase):
         self.assertIn('inputmode="tel"', str(PhoneForm()["number"]))  # still a plain phone box without the script
 
     def test_sign_up_and_checkout_phone_boxes_ask_for_the_country_list(self):
-        from apps.accounts.forms import RegisterForm
+        from apps.accounts.forms import AccountForm, RegisterForm
         from apps.nfc.forms import NFCOrderForm
 
-        for field in (RegisterForm.base_fields["phone"], NFCOrderForm.base_fields["phone"], NFCOrderForm.base_fields["recipient_phone"]):
+        for field in (RegisterForm.base_fields["phone"], AccountForm.base_fields["phone"],
+                      NFCOrderForm.base_fields["phone"], NFCOrderForm.base_fields["recipient_phone"]):
             self.assertIn("data-phone-country", field.widget.render("phone", ""))
         self.assertIn('autocomplete="tel"', RegisterForm.base_fields["phone"].widget.render("phone", ""))
 
