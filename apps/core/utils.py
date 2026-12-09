@@ -101,13 +101,17 @@ def percent_of(minor, percent):
 # --------------------------------------------------------------------------
 
 GH_LOCAL = re.compile(r"^0\d{9}$")
+# US, Canada and the Caribbean (Jamaica is 876) typed without the +1: ten digits, or eleven with the 1.
+# Ghana never clashes: its local numbers start with 0 and are checked first.
+NORTH_AMERICA = re.compile(r"^1?[2-9]\d{2}[2-9]\d{6}$")
 
 
 def normalise_phone(raw):
     """Return an E.164 number or raise ValidationError.
 
     Ghanaian formats (024 412 3456, 233244123456, +233 24 412 3456) become
-    +233244123456. Other countries must be written with their + prefix.
+    +233244123456, and North American ones (876 555 1234, 1 876 555 1234) become +18765551234.
+    Any other country must be written with its + prefix.
     """
     if not raw:
         raise ValidationError(_("Enter a phone number."))
@@ -122,7 +126,9 @@ def normalise_phone(raw):
         if len(digits) != 12:
             raise ValidationError(_("A Ghanaian number has 10 digits, for example 024 412 3456."))
         return "+" + digits
-    if plus and 8 <= len(digits) <= 15:
+    if not plus and NORTH_AMERICA.match(digits):
+        return "+1" + digits[-10:]
+    if plus and 7 <= len(digits) <= 15:
         return "+" + digits
     raise ValidationError(
         _("Enter a Ghanaian number such as 024 412 3456, or an international number starting with +.")
@@ -130,10 +136,12 @@ def normalise_phone(raw):
 
 
 def display_phone(e164):
-    """+233244123456 -> '+233 24 412 3456'. Other numbers are left alone."""
+    """+233244123456 -> '+233 24 412 3456', +18765551234 -> '+1 876 555 1234'. Other numbers are left alone."""
     if e164 and e164.startswith("+233") and len(e164) == 13:
         rest = e164[4:]
         return f"+233 {rest[:2]} {rest[2:5]} {rest[5:]}"
+    if e164 and e164.startswith("+1") and len(e164) == 12:
+        return f"+1 {e164[2:5]} {e164[5:8]} {e164[8:]}"
     return e164 or ""
 
 
