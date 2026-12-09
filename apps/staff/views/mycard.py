@@ -13,7 +13,7 @@ from apps.billing.services import plan_for_limits
 from apps.cards import services
 from apps.cards.colors import palette
 from apps.cards.models import MAX_SERVICES, BusinessProduct, BusinessService, Card, CardPhone, SocialLink
-from apps.core.fields import PictureField
+from apps.core.fields import PhoneInput, PictureField
 from apps.core.utils import normalise_phone, process_image
 from apps.dashboard.forms import BusinessPageForm, PhoneForm, ProductForm, ServiceForm, SocialLinkForm
 
@@ -41,7 +41,7 @@ class StaffCardForm(forms.ModelForm):
         }
         widgets = {
             "bio": forms.Textarea(attrs={"rows": 3, "maxlength": 300}),
-            "whatsapp": forms.TextInput(attrs={"inputmode": "tel", "placeholder": "024 412 3456"}),
+            "whatsapp": PhoneInput(),
         }
 
     def __init__(self, *args, company=False, **kwargs):

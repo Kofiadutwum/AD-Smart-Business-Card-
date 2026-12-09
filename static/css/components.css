@@ -308,6 +308,20 @@
   min-height: 6.5rem;
   resize: vertical;
 }
+/* a country list beside a phone box (static/js/phone-country.js) */
+.phone-country {
+  display: flex;
+  gap: var(--space-2);
+}
+.phone-country select {
+  flex: 0 1 9.5rem;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.phone-country input:not([type="hidden"]) {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .field select {
   appearance: none;
   padding-right: 2.5rem;

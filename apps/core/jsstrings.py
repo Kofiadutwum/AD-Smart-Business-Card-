@@ -30,6 +30,7 @@ STRINGS = {
     "free": _("Free"),
     "delivery": _("Delivery"),
     "shipping_delivery": _("Shipping and delivery"),
+    "country": _("Country"),
 }
 
 

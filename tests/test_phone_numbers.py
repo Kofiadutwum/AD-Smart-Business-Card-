@@ -24,6 +24,15 @@ class PhoneNumberTests(SimpleTestCase):
             with self.assertRaises(ValidationError, msg=text):
                 normalise_phone(text)
 
+    def test_the_card_phone_and_whatsapp_boxes_ask_for_the_country_list(self):
+        from apps.dashboard.forms import CardForm, PhoneForm
+        from apps.staff.views.mycard import StaffCardForm
+
+        for field in (PhoneForm()["number"], CardForm.base_fields["whatsapp"].widget.render("whatsapp", ""),
+                      StaffCardForm.base_fields["whatsapp"].widget.render("whatsapp", "")):
+            self.assertIn("data-phone-country", str(field))
+        self.assertIn('inputmode="tel"', str(PhoneForm()["number"]))  # still a plain phone box without the script
+
     def test_a_north_american_number_is_shown_in_groups_like_a_ghanaian_one(self):
         self.assertEqual(display_phone("+18765551234"), "+1 876 555 1234")
         self.assertEqual(display_phone("+233244123456"), "+233 24 412 3456")

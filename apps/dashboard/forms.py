@@ -13,6 +13,7 @@ from apps.cards.models import (
     BusinessReview, BusinessService, Card, CardPhone, ProductCategory, ProductPhoto, SocialLink, accent_choices,
 )
 from apps.core.fields import PictureField
+from apps.core.fields import PhoneInput
 from apps.core.utils import PICTURE_ACCEPT, normalise_phone, process_image
 from django.utils.translation import gettext_lazy as _
 
@@ -77,7 +78,7 @@ class CardForm(forms.ModelForm):
             "icon_layout": forms.RadioSelect,
             "latitude": forms.HiddenInput,
             "longitude": forms.HiddenInput,
-            "whatsapp": forms.TextInput(attrs={"inputmode": "tel", "placeholder": "024 412 3456"}),
+            "whatsapp": PhoneInput(),
             "website": forms.URLInput(attrs={"placeholder": "https://"}),
             "ghana_post_gps": forms.TextInput(attrs={"placeholder": "GA-123-4567", "autocapitalize": "characters"}),
         }
@@ -196,7 +197,7 @@ class PhoneForm(forms.ModelForm):
         fields = ["number", "label"]
         labels = {"number": _("Phone number"), "label": _("Label")}
         widgets = {
-            "number": forms.TextInput(attrs={"inputmode": "tel", "placeholder": "024 412 3456"}),
+            "number": PhoneInput(),
             "label": forms.TextInput(attrs={"placeholder": _("MTN, Telecel, Office…")}),
         }
 
