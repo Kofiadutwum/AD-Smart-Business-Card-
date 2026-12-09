@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth import password_validation
 from django.core.exceptions import ValidationError
 
+from apps.core.fields import PhoneInput
 from apps.core.utils import normalise_phone
 from django.urls import reverse_lazy
 
@@ -20,7 +21,7 @@ class RegisterForm(forms.Form):
     phone = forms.CharField(
         label=_("Mobile number"),
         help_text=_("We use it only to reach you about orders and delivery."),
-        widget=forms.TextInput(attrs={"autocomplete": "tel", "inputmode": "tel", "placeholder": "024 412 3456"}),
+        widget=PhoneInput(attrs={"autocomplete": "tel"}),
     )
     password = forms.CharField(
         label=_("Password"),

@@ -33,6 +33,14 @@ class PhoneNumberTests(SimpleTestCase):
             self.assertIn("data-phone-country", str(field))
         self.assertIn('inputmode="tel"', str(PhoneForm()["number"]))  # still a plain phone box without the script
 
+    def test_sign_up_and_checkout_phone_boxes_ask_for_the_country_list(self):
+        from apps.accounts.forms import RegisterForm
+        from apps.nfc.forms import NFCOrderForm
+
+        for field in (RegisterForm.base_fields["phone"], NFCOrderForm.base_fields["phone"], NFCOrderForm.base_fields["recipient_phone"]):
+            self.assertIn("data-phone-country", field.widget.render("phone", ""))
+        self.assertIn('autocomplete="tel"', RegisterForm.base_fields["phone"].widget.render("phone", ""))
+
     def test_a_north_american_number_is_shown_in_groups_like_a_ghanaian_one(self):
         self.assertEqual(display_phone("+18765551234"), "+1 876 555 1234")
         self.assertEqual(display_phone("+233244123456"), "+233 24 412 3456")

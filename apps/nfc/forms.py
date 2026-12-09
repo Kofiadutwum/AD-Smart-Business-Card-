@@ -5,6 +5,7 @@ from django_countries import countries
 from apps.billing.models import Plan
 from apps.billing.fx import latest_rate
 from apps.core.currency import format_money_local
+from apps.core.fields import PhoneInput
 from apps.core.utils import normalise_phone, validate_design_file
 
 from .models import DeliveryZone
@@ -26,7 +27,7 @@ class NFCOrderForm(forms.Form):
     business_name = forms.CharField(label=_("Business name"), max_length=160, required=False)
     position = forms.CharField(label=_("Position / job title"), max_length=120, required=False)
     email = forms.EmailField(label=_("Email on the card"))
-    phone = forms.CharField(label=_("Phone on the card"), max_length=32)
+    phone = forms.CharField(label=_("Phone on the card"), max_length=32, widget=PhoneInput())
     website = forms.CharField(label=_("Website"), max_length=255, required=False)
     logo = forms.FileField(
         label=_("Logo"), required=False,
@@ -48,7 +49,7 @@ class NFCOrderForm(forms.Form):
     )
     recipient_name = forms.CharField(label=_("Recipient’s name"), max_length=120, required=False)
     recipient_phone = forms.CharField(
-        label=_("Recipient’s phone"), max_length=32, required=False,
+        label=_("Recipient’s phone"), max_length=32, required=False, widget=PhoneInput(),
         help_text=_("Outside Ghana, include the country code, for example +44 7700 900123."),
     )
     delivery_country = forms.ChoiceField(label=_("Country"), required=False, choices=[])
