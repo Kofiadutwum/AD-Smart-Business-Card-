@@ -22,7 +22,6 @@ urlpatterns = [
     path("sitemap.xml", views.sitemap_xml, name="sitemap"),
     path("demo/kofi-adutwum.vcf", views.demo_vcf, name="demo_vcf"),
     path("demo/business", views.demo_business_page, name="demo_business"),
-    path("demo/shop-redesign", views.demo_shop_redesign_page, name="demo_shop_redesign"),
     path("terms", views.legal, {"page": "terms"}, name="terms"),
     path("privacy", views.legal, {"page": "privacy"}, name="privacy"),
     path("refunds", views.legal, {"page": "refunds"}, name="refunds"),

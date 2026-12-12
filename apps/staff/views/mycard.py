@@ -12,10 +12,16 @@ from apps.accounts.models import User
 from apps.billing.services import plan_for_limits
 from apps.cards import services
 from apps.cards.colors import palette
-from apps.cards.models import MAX_SERVICES, BusinessProduct, BusinessService, Card, CardPhone, SocialLink
+from apps.cards.models import (
+    MAX_PICTURES, MAX_SERVICES, MAX_TEAM, BusinessPicture, BusinessProduct, BusinessService, BusinessTeamMember, Card,
+    CardPhone, SocialLink,
+)
 from apps.core.fields import PhoneInput, PictureField
 from apps.core.utils import normalise_phone, process_image
-from apps.dashboard.forms import BusinessPageForm, PhoneForm, ProductForm, ServiceForm, SocialLinkForm
+from apps.dashboard.forms import (
+    BusinessPageForm, PhoneForm, PictureForm, ProductForm, ServiceForm, SocialLinkForm, TeamMemberForm,
+)
+from apps.dashboard.views import BUSINESS_PICTURE, BUSINESS_RELATION
 
 from ..permissions import can, staff_required
 
@@ -82,7 +88,7 @@ class LandingPageForm(BusinessPageForm):
     """The company's business page is always on, so there is no switch."""
 
     class Meta(BusinessPageForm.Meta):
-        fields = ["tagline", "about", "hours"]
+        fields = ["tagline", "about", "hours", "cover", "leader_name", "leader_title", "leader_bio", "leader_photo"]
 
 
 def _phones(card, data=None):
@@ -164,9 +170,13 @@ def landing(request):
         raise Http404
     page = card.owner.business_page
     if request.method == "POST" and request.POST.get("form") == "page":
-        page_form = LandingPageForm(request.POST, instance=page)
+        old_pictures = {name: getattr(page, name).name for name in ("cover", "leader_photo")}  # the form swaps them before we can look
+        page_form = LandingPageForm(request.POST, request.FILES, instance=page)
         if page_form.is_valid():
             page_form.save()
+            for name, old in old_pictures.items():  # a replaced or removed picture leaves no file behind
+                if old and getattr(page, name).name != old:
+                    page.cover.storage.delete(old)
             messages.success(request, "Business page saved.")
             return redirect("staff:landing")
     else:
@@ -175,14 +185,28 @@ def landing(request):
     if response:
         return response
     context.update(
-        page=page, page_form=page_form, products=page.products.all(), services=page.services.all(),
-        max_products=plan_for_limits(card.owner).max_products, max_services=MAX_SERVICES,
-        page_public_url=page.public_url(),
+        page=page, page_form=page_form, page_public_url=page.public_url(),
+        sections=[
+            (kind, getattr(page, BUSINESS_RELATION[kind]).all(), _landing_limit(card.owner, kind))
+            for kind in LANDING_ITEMS
+        ],
     )
     return render(request, "staff/landing.html", context)
 
 
-LANDING_ITEMS = {"products": (BusinessProduct, ProductForm), "services": (BusinessService, ServiceForm)}
+LANDING_ITEMS = {
+    "products": (BusinessProduct, ProductForm),
+    "gallery": (BusinessPicture, PictureForm),
+    "team": (BusinessTeamMember, TeamMemberForm),
+    "services": (BusinessService, ServiceForm),
+}
+
+
+def _landing_limit(owner, kind):
+    """How many of this kind the company page may hold; None means no limit."""
+    return {
+        "products": plan_for_limits(owner).max_products, "gallery": MAX_PICTURES, "team": MAX_TEAM, "services": MAX_SERVICES,
+    }[kind]
 
 
 def _company_page():
@@ -199,24 +223,28 @@ def landing_item(request, kind, pk=None):
     page = _company_page()
     model, form_class = LANDING_ITEMS[kind]
     item = get_object_or_404(model, pk=pk, page=page) if pk else None
-    limit = plan_for_limits(page.owner).max_products if kind == "products" else MAX_SERVICES
-    if item is None and limit is not None and getattr(page, kind).count() >= limit:  # no limit = unlimited
+    limit = _landing_limit(page.owner, kind)
+    related = getattr(page, BUSINESS_RELATION[kind])
+    if item is None and limit is not None and related.count() >= limit:  # no limit = unlimited
         messages.warning(request, f"You have used all {limit} places here. Remove one to add another.")
         return redirect("staff:landing")
-    old_picture = item.image.name if kind == "products" and item else ""  # the form swaps it before we can look
+    picture = BUSINESS_PICTURE.get(kind)  # the field that holds this kind's picture, if it has one
+    old_picture = getattr(item, picture).name if picture and item else ""  # the form swaps it before we can look
     form = form_class(request.POST or None, request.FILES or None, instance=item)
     if request.method == "POST" and form.is_valid():
         saved = form.save(commit=False)
         saved.page = page
         if item is None:
-            saved.position = getattr(page, kind).count()
+            saved.position = related.count()
         saved.save()
-        if old_picture and saved.image.name != old_picture:
-            saved.image.storage.delete(old_picture)
+        if old_picture and getattr(saved, picture).name != old_picture:
+            getattr(saved, picture).storage.delete(old_picture)
+        if kind == "products":
+            form.save_more(saved)  # the extra pictures chosen in this Save
         messages.success(request, "Saved.")
         return redirect("staff:landing")
-    title = ("Edit " if item else "Add a ") + kind[:-1]
-    return render(request, "staff/landing_item.html", {"form": form, "title": title})
+    title = ("Edit " if item else "Add a ") + {"gallery": "gallery picture", "team": "team member"}.get(kind, kind[:-1])
+    return render(request, "staff/landing_item.html", {"form": form, "title": title, "kind": kind, "item": item})
 
 
 @staff_required("landing")
@@ -226,7 +254,10 @@ def landing_item_delete(request, kind, pk):
         raise Http404
     item = get_object_or_404(LANDING_ITEMS[kind][0], pk=pk, page=_company_page())
     if kind == "products":
-        item.image.delete(save=False)
+        for photo in item.photos.all():
+            photo.image.delete(save=False)
+    if kind in BUSINESS_PICTURE:
+        getattr(item, BUSINESS_PICTURE[kind]).delete(save=False)  # the file goes with the row
     item.delete()
     messages.info(request, "Removed.")
     return redirect("staff:landing")

@@ -612,7 +612,7 @@ msgstr "Fraude o estafa"
 msgid "Offensive content"
 msgstr "Contenido ofensivo"
 
-#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:119 templates/marketing/shops.html:36
+#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:118 templates/marketing/shops.html:36
 msgid "Other"
 msgstr "Otro"
 
@@ -1882,7 +1882,7 @@ msgstr "Datos de contacto"
 msgid "About %(first)s"
 msgstr "Sobre %(first)s"
 
-#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:266
+#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:265
 msgid "Social media"
 msgstr "Redes sociales"
 
@@ -1891,7 +1891,7 @@ msgstr "Redes sociales"
 msgid "Share your details with %(first)s"
 msgstr "Comparte tus datos con %(first)s"
 
-#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:283
+#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:282
 msgid "Leave empty"
 msgstr "Dejar vacío"
 
@@ -1907,11 +1907,11 @@ msgstr "Mostrar código QR"
 msgid "Let someone scan this to open the card."
 msgstr "Deja que alguien lo escanee para abrir la tarjeta."
 
-#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:295
+#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:294
 msgid "Powered by AD Smart"
 msgstr "Con tecnología de AD Smart"
 
-#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:298 templates/cards/report.html:7
+#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:297 templates/cards/report.html:7
 msgid "Report this card"
 msgstr "Denunciar esta tarjeta"
 
@@ -2232,15 +2232,15 @@ msgstr "Enlace"
 msgid "Actions"
 msgstr "Acciones"
 
-#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:46 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "On"
 msgstr "Activada"
 
-#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:46 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "Off"
 msgstr "Desactivada"
 
-#: templates/dashboard/business.html:88 templates/dashboard/cards.html:25
+#: templates/dashboard/business.html:87 templates/dashboard/cards.html:25
 msgid "Edit"
 msgstr "Editar"
 
@@ -3104,7 +3104,7 @@ msgstr "Políticas"
 msgid "Last updated 25 September 2026."
 msgstr "Última actualización: 25 de septiembre de 2026."
 
-#: templates/cards/business.html:95 templates/cards/business_v2.html:147 templates/cards/business_v2.html:256 templates/marketing/_lightbox.html:5
+#: templates/cards/business.html:95 templates/cards/business_v2.html:146 templates/cards/business_v2.html:255 templates/marketing/_lightbox.html:5
 msgid "Close"
 msgstr "Cerrar"
 
@@ -3450,7 +3450,7 @@ msgstr "Tus opciones"
 msgid "You can edit or hide any detail on your card, download your contacts, and ask us to delete your account from Settings. We remove personal data within 30 days, except records we must keep for accounting."
 msgstr "Puedes editar u ocultar cualquier dato de tu tarjeta, descargar tus contactos y pedirnos que eliminemos tu cuenta desde Ajustes. Eliminamos los datos personales en un plazo de 30 días, salvo los registros que debemos conservar por motivos contables."
 
-#: templates/cards/business.html:121 templates/cards/business_v2.html:223 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
+#: templates/cards/business.html:121 templates/cards/business_v2.html:222 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
 msgid "Contact"
 msgstr "Contacto"
 
@@ -3907,7 +3907,7 @@ msgstr "<strong>Envío fuera de Ghana.</strong> La tarifa cubre el envío intern
 msgid "5. Your digital card plan"
 msgstr "5. Tu plan de tarjeta digital"
 
-#: templates/cards/business.html:207 templates/cards/business_v2.html:307 templates/nfc/order.html:111
+#: templates/cards/business.html:207 templates/cards/business_v2.html:306 templates/nfc/order.html:111
 msgid "Your order"
 msgstr "Tu pedido"
 
@@ -3941,7 +3941,7 @@ msgstr "Aceptar"
 msgid "Language"
 msgstr "Idioma"
 
-#: templates/dashboard/business.html:41 templates/dashboard/business_item.html:35 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
+#: templates/dashboard/business.html:40 templates/dashboard/business_item.html:35 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
 msgid "Save"
 msgstr "Guardar"
 
@@ -3957,7 +3957,7 @@ msgstr "Moneda"
 msgid "Digital and NFC business cards by AD Graphics. Designed, printed, encoded and tested in Ghana."
 msgstr "Tarjetas de presentación digitales y NFC de AD Graphics. Diseñadas, impresas, codificadas y probadas en Ghana."
 
-#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126 templates/partials/site_footer.html:13
+#: apps/dashboard/forms.py:362 templates/partials/site_footer.html:13
 msgid "Product"
 msgstr "Producto"
 
@@ -4657,7 +4657,7 @@ msgstr "M Y"
 msgid "Digital business cards you share by link, QR code or NFC tap. Recipients save you to their phone in one tap, and you can update your details any time."
 msgstr "Tarjetas de presentación digitales que compartes con un enlace, un código QR o un toque NFC. La gente te guarda en su teléfono con un toque y puedes actualizar tus datos cuando quieras."
 
-#: apps/marketing/views.py:176 templates/base.html:38
+#: apps/marketing/views.py:169 templates/base.html:38
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr "Comparte tus datos de contacto con un enlace, un código QR o un toque NFC."
 
@@ -4853,7 +4853,7 @@ msgstr "Eslogan"
 msgid "About your business"
 msgstr "Acerca de tu negocio"
 
-#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:227
+#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:226
 msgid "Opening hours"
 msgstr "Horario de atención"
 
@@ -4869,7 +4869,7 @@ msgstr "Una frase corta debajo del nombre de tu negocio."
 msgid "One line for each day or group of days, for example Mon–Fri 8am–6pm."
 msgstr "Una línea por cada día o grupo de días, por ejemplo lun–vie 8:00–18:00."
 
-#: apps/dashboard/forms.py:352 apps/dashboard/forms.py:392 templates/dashboard/business.html:79
+#: apps/dashboard/forms.py:352 apps/dashboard/forms.py:392 templates/dashboard/business.html:78
 msgid "Picture"
 msgstr "Imagen"
 
@@ -4893,7 +4893,7 @@ msgstr "Servicio"
 msgid "Stars (optional)"
 msgstr "Estrellas (opcional)"
 
-#: apps/dashboard/forms.py:457 apps/marketing/demo.py:189
+#: apps/dashboard/forms.py:457
 msgid "Customer name"
 msgstr "Nombre del cliente"
 
@@ -4950,35 +4950,35 @@ msgstr "Eliminado."
 msgid "Explore Business"
 msgstr "Explorar el negocio"
 
-#: templates/cards/business.html:27 templates/cards/business_v2.html:20
+#: templates/cards/business.html:27 templates/cards/business_v2.html:19
 msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
 msgstr "Solo tú puedes ver esta página. Actívala en tu panel para mostrarla a todos."
 
-#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:40 templates/cards/business_v2.html:280
+#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:39 templates/cards/business_v2.html:279
 msgid "Send an enquiry"
 msgstr "Enviar una consulta"
 
-#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:42 templates/cards/business_v2.html:292
+#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:41 templates/cards/business_v2.html:291
 msgid "Contact card"
 msgstr "Tarjeta de contacto"
 
-#: templates/cards/business.html:48 templates/cards/business_v2.html:33
+#: templates/cards/business.html:48 templates/cards/business_v2.html:32
 msgid "Share this page"
 msgstr "Compartir esta página"
 
-#: templates/cards/business.html:115 templates/cards/business_v2.html:217
+#: templates/cards/business.html:115 templates/cards/business_v2.html:216
 msgid "About us"
 msgstr "Quiénes somos"
 
-#: templates/cards/business.html:58 templates/cards/business_v2.html:108 templates/cards/business_v2.html:245 templates/dashboard/business.html:62
+#: templates/cards/business.html:58 templates/cards/business_v2.html:107 templates/cards/business_v2.html:244 templates/dashboard/business.html:61
 msgid "Products"
 msgstr "Productos"
 
-#: templates/cards/business.html:134 templates/cards/business_v2.html:169 templates/dashboard/business.html:62
+#: templates/cards/business.html:134 templates/cards/business_v2.html:168 templates/dashboard/business.html:61
 msgid "Services"
 msgstr "Servicios"
 
-#: templates/cards/business.html:148 templates/cards/business_v2.html:193
+#: templates/cards/business.html:148 templates/cards/business_v2.html:192
 msgid "What customers say"
 msgstr "Lo que dicen los clientes"
 
@@ -4987,7 +4987,7 @@ msgstr "Lo que dicen los clientes"
 msgid "%(rating)s out of 5 stars"
 msgstr "%(rating)s de 5 estrellas"
 
-#: templates/cards/business.html:183 templates/cards/business_v2.html:286
+#: templates/cards/business.html:183 templates/cards/business_v2.html:285
 msgid "Send enquiry"
 msgstr "Enviar consulta"
 
@@ -5020,42 +5020,42 @@ msgstr "Las páginas del negocio vienen con Professional y Business"
 msgid "Page details"
 msgstr "Detalles de la página"
 
-#: templates/dashboard/business.html:45
+#: templates/dashboard/business.html:44
 msgid "Your page link"
 msgstr "El enlace de tu página"
 
-#: templates/dashboard/business.html:55
+#: templates/dashboard/business.html:54
 msgid "Your page uses the logo from your card, or your photo if you have no logo. Change it under Edit card."
 msgstr "Tu página usa el logotipo de tu tarjeta, o tu foto si no tienes logotipo. Cámbialo en «Editar tarjeta»."
 
-#: templates/dashboard/business.html:62
+#: templates/dashboard/business.html:61
 msgid "Customer reviews"
 msgstr "Opiniones de clientes"
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:62
 #, python-format
 msgid "%(used)s of %(limit)s used"
 msgstr "%(used)s de %(limit)s usados"
 
-#: templates/dashboard/business.html:69
+#: templates/dashboard/business.html:68
 #, python-format
 msgid "Your plan shows the first %(limit)s products on your page."
 msgstr "Tu plan muestra los primeros %(limit)s productos en tu página."
 
-#: templates/dashboard/business.html:89
+#: templates/dashboard/business.html:88
 msgid "Remove this?"
 msgstr "¿Eliminar esto?"
 
-#: templates/components/passkeys.html:14 templates/dashboard/business.html:89 templates/dashboard/business_item.html:19 templates/dashboard/business_item.html:25
+#: templates/components/passkeys.html:14 templates/dashboard/business.html:88 templates/dashboard/business_item.html:19 templates/dashboard/business_item.html:25
 msgid "Remove"
 msgstr "Eliminar"
 
-#: templates/dashboard/business.html:97
+#: templates/dashboard/business.html:96
 #, python-format
 msgid "You have used all %(limit)s places here. Remove one to add another."
 msgstr "Has usado los %(limit)s espacios disponibles. Elimina uno para añadir otro."
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:304 templates/dashboard/business.html:99
+#: templates/cards/business.html:204 templates/cards/business_v2.html:303 templates/dashboard/business.html:98
 msgid "Add"
 msgstr "Añadir"
 
@@ -5559,37 +5559,37 @@ msgstr "Categoría"
 msgid "Where shoppers find it in the marketplace."
 msgstr "Dónde lo encuentran los compradores en el mercado."
 
-#: templates/dashboard/business.html:49
+#: templates/dashboard/business.html:48
 msgid "Our team has hidden your shop from the marketplace. Contact support if you think this is a mistake."
 msgstr "Nuestro equipo ha ocultado tu tienda del mercado. Contacta con soporte si crees que es un error."
 
-#: templates/dashboard/business.html:50
+#: templates/dashboard/business.html:49
 msgid "Listed in the marketplace"
 msgstr "Publicada en el mercado"
 
-#: templates/dashboard/business.html:50
+#: templates/dashboard/business.html:49
 msgid "View the marketplace"
 msgstr "Ver el mercado"
 
-#: templates/dashboard/business.html:51
+#: templates/dashboard/business.html:50
 msgid "Your shop joins the marketplace as soon as your page is on."
 msgstr "Tu tienda entra en el mercado en cuanto tu página esté activada."
 
-#: templates/dashboard/business.html:52
+#: templates/dashboard/business.html:51
 msgid "Not in the marketplace"
 msgstr "No está en el mercado"
 
-#: templates/dashboard/business.html:54
+#: templates/dashboard/business.html:53
 #, python-format
 msgid "Last 30 days: %(views)s page visits, %(products)s products opened, %(buys)s WhatsApp buy taps, %(enquiries)s enquiries."
 msgstr "Últimos 30 días: %(views)s visitas a la página, %(products)s productos abiertos, %(buys)s toques en Comprar, %(enquiries)s consultas."
 
-#: templates/dashboard/business.html:83
+#: templates/dashboard/business.html:82
 #, python-format
 msgid "%(views)s opened, %(buys)s WhatsApp taps in 30 days"
 msgstr "%(views)s aperturas, %(buys)s toques en WhatsApp en 30 días"
 
-#: templates/dashboard/business.html:83
+#: templates/dashboard/business.html:82
 msgid "Hidden by our team"
 msgstr "Ocultado por nuestro equipo"
 
@@ -5642,7 +5642,7 @@ msgstr "Buscar"
 msgid "AD Smart does not take payment or deliver. You deal with the seller directly, so check the product and agree the price before you pay."
 msgstr "AD Smart no cobra ni entrega. Tratas directamente con el vendedor, así que comprueba el producto y acuerda el precio antes de pagar."
 
-#: templates/cards/business.html:65 templates/cards/business_v2.html:117 templates/marketing/shops.html:29 templates/marketing/shops.html:31
+#: templates/cards/business.html:65 templates/cards/business_v2.html:116 templates/marketing/shops.html:29 templates/marketing/shops.html:31
 msgid "Categories"
 msgstr "Categorías"
 
@@ -5678,7 +5678,7 @@ msgstr "Los negocios con un plan Professional o Business aparecen aquí en cuant
 msgid "Pages"
 msgstr "Páginas"
 
-#: templates/cards/business_v2.html:173 templates/marketing/shops.html:94
+#: templates/cards/business_v2.html:172 templates/marketing/shops.html:94
 msgid "Previous"
 msgstr "Anterior"
 
@@ -5687,7 +5687,7 @@ msgstr "Anterior"
 msgid "Page %(number)s of %(total)s"
 msgstr "Página %(number)s de %(total)s"
 
-#: templates/cards/business_v2.html:183 templates/marketing/shops.html:96
+#: templates/cards/business_v2.html:182 templates/marketing/shops.html:96
 msgid "Next"
 msgstr "Siguiente"
 
@@ -5695,7 +5695,7 @@ msgstr "Siguiente"
 msgid "Shops"
 msgstr "Tiendas"
 
-#: templates/cards/business.html:85 templates/cards/business_v2.html:137 templates/marketing/shops.html:65
+#: templates/cards/business.html:85 templates/cards/business_v2.html:136 templates/marketing/shops.html:65
 msgid "Buy"
 msgstr "Comprar"
 
@@ -5704,31 +5704,31 @@ msgstr "Comprar"
 msgid "Hi %(shop)s, I would like to order:"
 msgstr "Hola %(shop)s, quisiera pedir:"
 
-#: templates/cards/business.html:59 templates/cards/business_v2.html:111
+#: templates/cards/business.html:59 templates/cards/business_v2.html:110
 msgid "Search this shop"
 msgstr "Buscar en esta tienda"
 
-#: templates/cards/business.html:66 templates/cards/business_v2.html:118 templates/cards/business_v2.html:244
+#: templates/cards/business.html:66 templates/cards/business_v2.html:117 templates/cards/business_v2.html:243
 msgid "All"
 msgstr "Todo"
 
-#: templates/cards/business.html:92 templates/cards/business_v2.html:144
+#: templates/cards/business.html:92 templates/cards/business_v2.html:143
 msgid "No products match your search."
 msgstr "Ningún producto coincide con tu búsqueda."
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:304
+#: templates/cards/business.html:204 templates/cards/business_v2.html:303
 msgid "One less"
 msgstr "Uno menos"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:304
+#: templates/cards/business.html:204 templates/cards/business_v2.html:303
 msgid "One more"
 msgstr "Uno más"
 
-#: templates/cards/business.html:208 templates/cards/business_v2.html:308
+#: templates/cards/business.html:208 templates/cards/business_v2.html:307
 msgid "Clear"
 msgstr "Vaciar"
 
-#: templates/cards/business.html:209 templates/cards/business_v2.html:309
+#: templates/cards/business.html:209 templates/cards/business_v2.html:308
 msgid "Send order"
 msgstr "Enviar pedido"
 
@@ -5745,11 +5745,11 @@ msgstr "Un producto puede tener hasta 5 fotos. Los compradores ven las demás co
 msgid "A product can have %(max)d pictures. You can add %(room)d more here."
 msgstr "Un producto puede tener %(max)d fotos. Aquí puedes añadir %(room)d más."
 
-#: templates/cards/business.html:99 templates/cards/business_v2.html:151 templates/cards/business_v2.html:258
+#: templates/cards/business.html:99 templates/cards/business_v2.html:150 templates/cards/business_v2.html:257
 msgid "Previous picture"
 msgstr "Foto anterior"
 
-#: templates/cards/business.html:100 templates/cards/business_v2.html:152 templates/cards/business_v2.html:260
+#: templates/cards/business.html:100 templates/cards/business_v2.html:151 templates/cards/business_v2.html:259
 msgid "Next picture"
 msgstr "Foto siguiente"
 
@@ -5826,7 +5826,7 @@ msgstr "%(name)s (productos ilimitados)"
 msgid "Show up to 50 products on Professional and any number on Business, with your services, customer reviews and an enquiry form. An “Explore Business” button appears on your card."
 msgstr "Muestra hasta 50 productos con Professional y todos los que quieras con Business, junto con tus servicios, opiniones de clientes y un formulario de consulta. Aparece un botón «Explorar el negocio» en tu tarjeta."
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:62
 #, python-format
 msgid "%(used)s added, no limit"
 msgstr "%(used)s añadidos, sin límite"
@@ -5908,7 +5908,7 @@ msgstr "JPG, PNG, HEIC, WebP y más, hasta 10 MB. La redimensionamos para que ca
 msgid "JPG, PNG, HEIC, WebP and more. This one is the cover."
 msgstr "JPG, PNG, HEIC, WebP y más. Esta es la portada."
 
-#: templates/dashboard/business.html:65
+#: templates/dashboard/business.html:64
 msgid "Each product can have up to 5 pictures."
 msgstr "Cada producto puede tener hasta 5 fotos."
 
@@ -6243,7 +6243,7 @@ msgstr "Usar toda la imagen"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: apps/dashboard/forms.py:262 templates/dashboard/business.html:31
+#: apps/dashboard/forms.py:262
 msgid "Cover picture"
 msgstr "Imagen de portada"
 
@@ -6295,7 +6295,7 @@ msgstr "Esto es un"
 msgid "Shown under the picture when it is opened."
 msgstr "Se muestra debajo de la imagen cuando se abre."
 
-#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126
+#: apps/dashboard/forms.py:362
 msgid "Event"
 msgstr "Evento"
 
@@ -6315,177 +6315,147 @@ msgstr "Añadir un miembro del equipo"
 msgid "Edit team member"
 msgstr "Editar miembro del equipo"
 
-#: apps/marketing/demo.py:119
-msgid "A card in the hand"
-msgstr "Una tarjeta en la mano"
-
-#: apps/marketing/demo.py:120
-msgid "Scan to open the card"
-msgstr "Escanea para abrir la tarjeta"
-
-#: apps/marketing/demo.py:121
-msgid "A card on a phone"
-msgstr "Una tarjeta en un teléfono"
-
-#: apps/marketing/demo.py:122
-msgid "The page on a phone"
-msgstr "La página en un teléfono"
-
-#: apps/marketing/demo.py:130
-msgid "Printed business cards"
-msgstr "Tarjetas de visita impresas"
-
-#: apps/marketing/demo.py:131
-msgid "Roll-up banner"
-msgstr "Roll-up"
-
-#: apps/marketing/demo.py:132
-msgid "Branded mugs"
-msgstr "Tazas personalizadas"
-
-#: apps/marketing/demo.py:133
-msgid "Logo and brand identity"
-msgstr "Logotipo e identidad de marca"
-
-#: apps/marketing/demo.py:134
-msgid "Flyer design"
-msgstr "Diseño de folletos"
-
-#: apps/marketing/demo.py:135
-msgid "NFC business card"
-msgstr "Tarjeta de visita NFC"
-
-#: apps/marketing/demo.py:136
-msgid "Social media pack"
-msgstr "Paquete para redes sociales"
-
-#: apps/marketing/demo.py:137
-msgid "Printed T-shirts"
-msgstr "Camisetas estampadas"
-
-#: apps/marketing/demo.py:142
-msgid "A short line about this product."
-msgstr "Una línea breve sobre este producto."
-
-#: apps/marketing/demo.py:153
-msgid "Print"
-msgstr "Impresión"
-
-#: apps/marketing/demo.py:153
-msgid "Design"
-msgstr "Diseño"
-
-#: apps/marketing/demo.py:156
-msgid "A few lines from the founder about the business and what it stands for."
-msgstr "Unas líneas del fundador sobre el negocio y lo que representa."
-
-#: apps/marketing/demo.py:159
-msgid "Team member"
-msgstr "Miembro del equipo"
-
-#: apps/marketing/demo.py:159
-msgid "Role"
-msgstr "Función"
-
-#: apps/marketing/demo.py:159
-msgid "One line about them or their work."
-msgstr "Una línea sobre esta persona o su trabajo."
-
-#: apps/marketing/demo.py:164
-msgid "Branding for events"
-msgstr "Imagen de marca para eventos"
-
-#: apps/marketing/demo.py:164
-msgid "Banners, programmes and badges for your day."
-msgstr "Pancartas, programas y acreditaciones para tu gran día."
-
-#: apps/marketing/demo.py:165
-msgid "Delivery across Ghana"
-msgstr "Entrega en todo Ghana"
-
-#: apps/marketing/demo.py:165
-msgid "Your order brought to your door."
-msgstr "Tu pedido, directo a tu puerta."
-
-#: apps/marketing/demo.py:179
-msgid "A short comment from a customer goes here."
-msgstr "Aquí va un breve comentario de un cliente."
-
-#: apps/marketing/demo.py:180
-msgid "A longer comment from a customer goes here. It can run to two or three lines, so the card grows a little taller."
-msgstr "Aquí va un comentario más largo de un cliente. Puede ocupar dos o tres líneas, así que la tarjeta crece un poco."
-
-#: apps/marketing/demo.py:181
-msgid "One line from a customer."
-msgstr "Una línea de un cliente."
-
-#: apps/marketing/demo.py:182
-msgid "A comment from a customer goes here, about what they bought or how it was to deal with the shop."
-msgstr "Aquí va un comentario de un cliente sobre lo que compró o cómo fue tratar con la tienda."
-
-#: apps/marketing/demo.py:183
-msgid "Short comment."
-msgstr "Comentario breve."
-
-#: apps/marketing/demo.py:184
-msgid "A medium comment from a customer goes here, about a product or the service they got."
-msgstr "Aquí va un comentario de longitud media de un cliente sobre un producto o el servicio recibido."
-
-#: templates/cards/business_v2.html:19
-msgid "Design review: sample pictures, names and prices. Nothing here is saved."
-msgstr "Revisión de diseño: imágenes, nombres y precios de ejemplo. Nada de esto se guarda."
-
-#: templates/cards/business_v2.html:51 templates/cards/business_v2.html:256 templates/dashboard/business.html:62
+#: templates/cards/business_v2.html:50 templates/cards/business_v2.html:255 templates/dashboard/business.html:61
 msgid "Gallery"
 msgstr "Galería"
 
-#: templates/cards/business_v2.html:54
+#: templates/cards/business_v2.html:53
 msgid "Open the picture"
 msgstr "Abrir la imagen"
 
-#: templates/cards/business_v2.html:62
+#: templates/cards/business_v2.html:61
 msgid "See every picture"
 msgstr "Ver todas las imágenes"
 
-#: templates/cards/business_v2.html:71
+#: templates/cards/business_v2.html:70
 msgid "Leadership"
 msgstr "Liderazgo"
 
-#: templates/cards/business_v2.html:71
+#: templates/cards/business_v2.html:70
 msgid "Our team"
 msgstr "Nuestro equipo"
 
-#: templates/cards/business_v2.html:239
+#: templates/cards/business_v2.html:238
 msgid "Every picture"
 msgstr "Todas las imágenes"
 
-#: templates/cards/business_v2.html:243
+#: templates/cards/business_v2.html:242
 msgid "Show"
 msgstr "Mostrar"
 
-#: templates/cards/business_v2.html:246
+#: templates/cards/business_v2.html:245
 msgid "Events"
 msgstr "Eventos"
 
-#: templates/dashboard/business.html:34
+#: templates/dashboard/business.html:33
 msgid "Leader"
 msgstr "Líder"
 
-#: templates/dashboard/business.html:35
+#: templates/dashboard/business.html:34
 msgid "The person who leads the business, shown large above your team."
 msgstr "La persona que dirige el negocio, que se muestra en grande sobre tu equipo."
 
-#: templates/dashboard/business.html:62
+#: templates/dashboard/business.html:61
 msgid "Team"
 msgstr "Equipo"
 
-#: templates/dashboard/business.html:66
+#: templates/dashboard/business.html:65
 msgid "Pictures of your products and events. They run along a line at the top of your page and fill a grid at the bottom."
 msgstr "Imágenes de tus productos y eventos. Se desplazan en una línea en la parte superior de tu página y llenan una cuadrícula en la parte inferior."
 
-#: templates/dashboard/business.html:67
+#: templates/dashboard/business.html:66
 msgid "The people who work with you, shown in a row under the leader."
 msgstr "Las personas que trabajan contigo, mostradas en una fila bajo el líder."
+
+#~ msgid "A card in the hand"
+#~ msgstr "Una tarjeta en la mano"
+
+#~ msgid "Scan to open the card"
+#~ msgstr "Escanea para abrir la tarjeta"
+
+#~ msgid "A card on a phone"
+#~ msgstr "Una tarjeta en un teléfono"
+
+#~ msgid "The page on a phone"
+#~ msgstr "La página en un teléfono"
+
+#~ msgid "Printed business cards"
+#~ msgstr "Tarjetas de visita impresas"
+
+#~ msgid "Roll-up banner"
+#~ msgstr "Roll-up"
+
+#~ msgid "Branded mugs"
+#~ msgstr "Tazas personalizadas"
+
+#~ msgid "Logo and brand identity"
+#~ msgstr "Logotipo e identidad de marca"
+
+#~ msgid "Flyer design"
+#~ msgstr "Diseño de folletos"
+
+#~ msgid "NFC business card"
+#~ msgstr "Tarjeta de visita NFC"
+
+#~ msgid "Social media pack"
+#~ msgstr "Paquete para redes sociales"
+
+#~ msgid "Printed T-shirts"
+#~ msgstr "Camisetas estampadas"
+
+#~ msgid "A short line about this product."
+#~ msgstr "Una línea breve sobre este producto."
+
+#~ msgid "Print"
+#~ msgstr "Impresión"
+
+#~ msgid "Design"
+#~ msgstr "Diseño"
+
+#~ msgid "A few lines from the founder about the business and what it stands for."
+#~ msgstr "Unas líneas del fundador sobre el negocio y lo que representa."
+
+#~ msgid "Team member"
+#~ msgstr "Miembro del equipo"
+
+#~ msgid "Role"
+#~ msgstr "Función"
+
+#~ msgid "One line about them or their work."
+#~ msgstr "Una línea sobre esta persona o su trabajo."
+
+#~ msgid "Branding for events"
+#~ msgstr "Imagen de marca para eventos"
+
+#~ msgid "Banners, programmes and badges for your day."
+#~ msgstr "Pancartas, programas y acreditaciones para tu gran día."
+
+#~ msgid "Delivery across Ghana"
+#~ msgstr "Entrega en todo Ghana"
+
+#~ msgid "Your order brought to your door."
+#~ msgstr "Tu pedido, directo a tu puerta."
+
+#~ msgid "A short comment from a customer goes here."
+#~ msgstr "Aquí va un breve comentario de un cliente."
+
+#~ msgid "A longer comment from a customer goes here. It can run to two or three lines, so the card grows a little taller."
+#~ msgstr "Aquí va un comentario más largo de un cliente. Puede ocupar dos o tres líneas, así que la tarjeta crece un poco."
+
+#~ msgid "One line from a customer."
+#~ msgstr "Una línea de un cliente."
+
+#~ msgid "A comment from a customer goes here, about what they bought or how it was to deal with the shop."
+#~ msgstr "Aquí va un comentario de un cliente sobre lo que compró o cómo fue tratar con la tienda."
+
+#~ msgid "Short comment."
+#~ msgstr "Comentario breve."
+
+#~ msgid "A medium comment from a customer goes here, about a product or the service they got."
+#~ msgstr "Aquí va un comentario de longitud media de un cliente sobre un producto o el servicio recibido."
+
+#~ msgid "Design review: sample pictures, names and prices. Nothing here is saved."
+#~ msgstr "Revisión de diseño: imágenes, nombres y precios de ejemplo. Nada de esto se guarda."
 
 #~ msgid "That number is linked to another account. Sign in or recover that account."
 #~ msgstr "Ese número está vinculado a otra cuenta. Inicia sesión o recupera esa cuenta."

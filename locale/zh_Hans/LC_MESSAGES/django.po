@@ -609,7 +609,7 @@ msgstr "欺诈或骗局"
 msgid "Offensive content"
 msgstr "冒犯性内容"
 
-#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:119 templates/marketing/shops.html:36
+#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:118 templates/marketing/shops.html:36
 msgid "Other"
 msgstr "其他"
 
@@ -1873,7 +1873,7 @@ msgstr "联系方式"
 msgid "About %(first)s"
 msgstr "关于 %(first)s"
 
-#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:266
+#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:265
 msgid "Social media"
 msgstr "社交媒体"
 
@@ -1882,7 +1882,7 @@ msgstr "社交媒体"
 msgid "Share your details with %(first)s"
 msgstr "与 %(first)s 分享您的联系方式"
 
-#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:283
+#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:282
 msgid "Leave empty"
 msgstr "请留空"
 
@@ -1898,11 +1898,11 @@ msgstr "显示二维码"
 msgid "Let someone scan this to open the card."
 msgstr "让对方扫描此码即可打开名片。"
 
-#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:295
+#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:294
 msgid "Powered by AD Smart"
 msgstr "由 AD Smart 提供技术支持"
 
-#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:298 templates/cards/report.html:7
+#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:297 templates/cards/report.html:7
 msgid "Report this card"
 msgstr "举报这张名片"
 
@@ -2223,15 +2223,15 @@ msgstr "链接"
 msgid "Actions"
 msgstr "操作"
 
-#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:46 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "On"
 msgstr "开"
 
-#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:46 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "Off"
 msgstr "关"
 
-#: templates/dashboard/business.html:88 templates/dashboard/cards.html:25
+#: templates/dashboard/business.html:87 templates/dashboard/cards.html:25
 msgid "Edit"
 msgstr "编辑"
 
@@ -3090,7 +3090,7 @@ msgstr "政策"
 msgid "Last updated 25 September 2026."
 msgstr "最后更新于 2026 年 9 月 25 日。"
 
-#: templates/cards/business.html:95 templates/cards/business_v2.html:147 templates/cards/business_v2.html:256 templates/marketing/_lightbox.html:5
+#: templates/cards/business.html:95 templates/cards/business_v2.html:146 templates/cards/business_v2.html:255 templates/marketing/_lightbox.html:5
 msgid "Close"
 msgstr "关闭"
 
@@ -3436,7 +3436,7 @@ msgstr "您的选择"
 msgid "You can edit or hide any detail on your card, download your contacts, and ask us to delete your account from Settings. We remove personal data within 30 days, except records we must keep for accounting."
 msgstr "您可以编辑或隐藏名片上的任何信息、下载联系人，并在“设置”中申请删除账户。我们会在 30 天内删除个人数据，但因会计需要必须保留的记录除外。"
 
-#: templates/cards/business.html:121 templates/cards/business_v2.html:223 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
+#: templates/cards/business.html:121 templates/cards/business_v2.html:222 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
 msgid "Contact"
 msgstr "联系我们"
 
@@ -3893,7 +3893,7 @@ msgstr "<strong>加纳以外地区邮寄。</strong>该费用包含国际运输�
 msgid "5. Your digital card plan"
 msgstr "5. 您的电子名片套餐"
 
-#: templates/cards/business.html:207 templates/cards/business_v2.html:307 templates/nfc/order.html:111
+#: templates/cards/business.html:207 templates/cards/business_v2.html:306 templates/nfc/order.html:111
 msgid "Your order"
 msgstr "您的订单"
 
@@ -3927,7 +3927,7 @@ msgstr "好的"
 msgid "Language"
 msgstr "语言"
 
-#: templates/dashboard/business.html:41 templates/dashboard/business_item.html:35 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
+#: templates/dashboard/business.html:40 templates/dashboard/business_item.html:35 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
 msgid "Save"
 msgstr "保存"
 
@@ -3943,7 +3943,7 @@ msgstr "货币"
 msgid "Digital and NFC business cards by AD Graphics. Designed, printed, encoded and tested in Ghana."
 msgstr "AD Graphics 出品的电子名片与 NFC 名片，在加纳设计、印刷、写入芯片并测试。"
 
-#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126 templates/partials/site_footer.html:13
+#: apps/dashboard/forms.py:362 templates/partials/site_footer.html:13
 msgid "Product"
 msgstr "产品"
 
@@ -4632,7 +4632,7 @@ msgstr "Y年n月"
 msgid "Digital business cards you share by link, QR code or NFC tap. Recipients save you to their phone in one tap, and you can update your details any time."
 msgstr "通过链接、二维码或 NFC 轻触分享的电子名片。对方一键即可存入手机，您也可以随时更新资料。"
 
-#: apps/marketing/views.py:176 templates/base.html:38
+#: apps/marketing/views.py:169 templates/base.html:38
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr "通过链接、二维码或 NFC 轻触分享您的联系方式。"
 
@@ -4828,7 +4828,7 @@ msgstr "宣传语"
 msgid "About your business"
 msgstr "关于您的业务"
 
-#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:227
+#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:226
 msgid "Opening hours"
 msgstr "营业时间"
 
@@ -4844,7 +4844,7 @@ msgstr "显示在业务名称下方的一句简短介绍。"
 msgid "One line for each day or group of days, for example Mon–Fri 8am–6pm."
 msgstr "每天或每组日期写一行，例如：周一至周五 8:00–18:00。"
 
-#: apps/dashboard/forms.py:352 apps/dashboard/forms.py:392 templates/dashboard/business.html:79
+#: apps/dashboard/forms.py:352 apps/dashboard/forms.py:392 templates/dashboard/business.html:78
 msgid "Picture"
 msgstr "图片"
 
@@ -4868,7 +4868,7 @@ msgstr "服务"
 msgid "Stars (optional)"
 msgstr "星级（选填）"
 
-#: apps/dashboard/forms.py:457 apps/marketing/demo.py:189
+#: apps/dashboard/forms.py:457
 msgid "Customer name"
 msgstr "客户姓名"
 
@@ -4925,35 +4925,35 @@ msgstr "已删除。"
 msgid "Explore Business"
 msgstr "了解业务"
 
-#: templates/cards/business.html:27 templates/cards/business_v2.html:20
+#: templates/cards/business.html:27 templates/cards/business_v2.html:19
 msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
 msgstr "只有您能看到此页面。请在控制台中开启，让所有人都能看到。"
 
-#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:40 templates/cards/business_v2.html:280
+#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:39 templates/cards/business_v2.html:279
 msgid "Send an enquiry"
 msgstr "发送咨询"
 
-#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:42 templates/cards/business_v2.html:292
+#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:41 templates/cards/business_v2.html:291
 msgid "Contact card"
 msgstr "联系名片"
 
-#: templates/cards/business.html:48 templates/cards/business_v2.html:33
+#: templates/cards/business.html:48 templates/cards/business_v2.html:32
 msgid "Share this page"
 msgstr "分享此页面"
 
-#: templates/cards/business.html:115 templates/cards/business_v2.html:217
+#: templates/cards/business.html:115 templates/cards/business_v2.html:216
 msgid "About us"
 msgstr "关于我们"
 
-#: templates/cards/business.html:58 templates/cards/business_v2.html:108 templates/cards/business_v2.html:245 templates/dashboard/business.html:62
+#: templates/cards/business.html:58 templates/cards/business_v2.html:107 templates/cards/business_v2.html:244 templates/dashboard/business.html:61
 msgid "Products"
 msgstr "产品"
 
-#: templates/cards/business.html:134 templates/cards/business_v2.html:169 templates/dashboard/business.html:62
+#: templates/cards/business.html:134 templates/cards/business_v2.html:168 templates/dashboard/business.html:61
 msgid "Services"
 msgstr "服务"
 
-#: templates/cards/business.html:148 templates/cards/business_v2.html:193
+#: templates/cards/business.html:148 templates/cards/business_v2.html:192
 msgid "What customers say"
 msgstr "客户评价"
 
@@ -4962,7 +4962,7 @@ msgstr "客户评价"
 msgid "%(rating)s out of 5 stars"
 msgstr "5 星中的 %(rating)s 星"
 
-#: templates/cards/business.html:183 templates/cards/business_v2.html:286
+#: templates/cards/business.html:183 templates/cards/business_v2.html:285
 msgid "Send enquiry"
 msgstr "发送咨询"
 
@@ -4995,42 +4995,42 @@ msgstr "Professional 和 Business 套餐包含商家主页"
 msgid "Page details"
 msgstr "页面详情"
 
-#: templates/dashboard/business.html:45
+#: templates/dashboard/business.html:44
 msgid "Your page link"
 msgstr "您的页面链接"
 
-#: templates/dashboard/business.html:55
+#: templates/dashboard/business.html:54
 msgid "Your page uses the logo from your card, or your photo if you have no logo. Change it under Edit card."
 msgstr "您的页面会使用名片上的标志；如果没有标志，则使用您的照片。可在“编辑名片”中更改。"
 
-#: templates/dashboard/business.html:62
+#: templates/dashboard/business.html:61
 msgid "Customer reviews"
 msgstr "客户评价"
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:62
 #, python-format
 msgid "%(used)s of %(limit)s used"
 msgstr "已用 %(used)s / %(limit)s"
 
-#: templates/dashboard/business.html:69
+#: templates/dashboard/business.html:68
 #, python-format
 msgid "Your plan shows the first %(limit)s products on your page."
 msgstr "您的套餐在页面上展示前 %(limit)s 件产品。"
 
-#: templates/dashboard/business.html:89
+#: templates/dashboard/business.html:88
 msgid "Remove this?"
 msgstr "要删除吗？"
 
-#: templates/components/passkeys.html:14 templates/dashboard/business.html:89 templates/dashboard/business_item.html:19 templates/dashboard/business_item.html:25
+#: templates/components/passkeys.html:14 templates/dashboard/business.html:88 templates/dashboard/business_item.html:19 templates/dashboard/business_item.html:25
 msgid "Remove"
 msgstr "删除"
 
-#: templates/dashboard/business.html:97
+#: templates/dashboard/business.html:96
 #, python-format
 msgid "You have used all %(limit)s places here. Remove one to add another."
 msgstr "这里的 %(limit)s 个名额已全部用完。请先删除一个再添加新的。"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:304 templates/dashboard/business.html:99
+#: templates/cards/business.html:204 templates/cards/business_v2.html:303 templates/dashboard/business.html:98
 msgid "Add"
 msgstr "添加"
 
@@ -5534,37 +5534,37 @@ msgstr "分类"
 msgid "Where shoppers find it in the marketplace."
 msgstr "买家在商城中找到它的位置。"
 
-#: templates/dashboard/business.html:49
+#: templates/dashboard/business.html:48
 msgid "Our team has hidden your shop from the marketplace. Contact support if you think this is a mistake."
 msgstr "我们的团队已将您的店铺从商城中隐藏。如果您认为这是误操作，请联系客服。"
 
-#: templates/dashboard/business.html:50
+#: templates/dashboard/business.html:49
 msgid "Listed in the marketplace"
 msgstr "已在商城展示"
 
-#: templates/dashboard/business.html:50
+#: templates/dashboard/business.html:49
 msgid "View the marketplace"
 msgstr "查看商城"
 
-#: templates/dashboard/business.html:51
+#: templates/dashboard/business.html:50
 msgid "Your shop joins the marketplace as soon as your page is on."
 msgstr "您的页面开启后，店铺会立即加入商城。"
 
-#: templates/dashboard/business.html:52
+#: templates/dashboard/business.html:51
 msgid "Not in the marketplace"
 msgstr "未加入商城"
 
-#: templates/dashboard/business.html:54
+#: templates/dashboard/business.html:53
 #, python-format
 msgid "Last 30 days: %(views)s page visits, %(products)s products opened, %(buys)s WhatsApp buy taps, %(enquiries)s enquiries."
 msgstr "最近 30 天：页面访问 %(views)s 次，商品被打开 %(products)s 次，“购买”被点击 %(buys)s 次，咨询 %(enquiries)s 条。"
 
-#: templates/dashboard/business.html:83
+#: templates/dashboard/business.html:82
 #, python-format
 msgid "%(views)s opened, %(buys)s WhatsApp taps in 30 days"
 msgstr "30 天内被打开 %(views)s 次，WhatsApp 点击 %(buys)s 次"
 
-#: templates/dashboard/business.html:83
+#: templates/dashboard/business.html:82
 msgid "Hidden by our team"
 msgstr "已被我们的团队隐藏"
 
@@ -5617,7 +5617,7 @@ msgstr "搜索"
 msgid "AD Smart does not take payment or deliver. You deal with the seller directly, so check the product and agree the price before you pay."
 msgstr "AD Smart 不代收款项，也不负责配送。您直接与卖家交易，请在付款前核实商品并商定价格。"
 
-#: templates/cards/business.html:65 templates/cards/business_v2.html:117 templates/marketing/shops.html:29 templates/marketing/shops.html:31
+#: templates/cards/business.html:65 templates/cards/business_v2.html:116 templates/marketing/shops.html:29 templates/marketing/shops.html:31
 msgid "Categories"
 msgstr "分类"
 
@@ -5653,7 +5653,7 @@ msgstr "使用 Professional 或 Business 套餐的商家，页面开启后会显
 msgid "Pages"
 msgstr "页码"
 
-#: templates/cards/business_v2.html:173 templates/marketing/shops.html:94
+#: templates/cards/business_v2.html:172 templates/marketing/shops.html:94
 msgid "Previous"
 msgstr "上一页"
 
@@ -5662,7 +5662,7 @@ msgstr "上一页"
 msgid "Page %(number)s of %(total)s"
 msgstr "第 %(number)s 页，共 %(total)s 页"
 
-#: templates/cards/business_v2.html:183 templates/marketing/shops.html:96
+#: templates/cards/business_v2.html:182 templates/marketing/shops.html:96
 msgid "Next"
 msgstr "下一页"
 
@@ -5670,7 +5670,7 @@ msgstr "下一页"
 msgid "Shops"
 msgstr "店铺"
 
-#: templates/cards/business.html:85 templates/cards/business_v2.html:137 templates/marketing/shops.html:65
+#: templates/cards/business.html:85 templates/cards/business_v2.html:136 templates/marketing/shops.html:65
 msgid "Buy"
 msgstr "购买"
 
@@ -5679,31 +5679,31 @@ msgstr "购买"
 msgid "Hi %(shop)s, I would like to order:"
 msgstr "您好 %(shop)s，我想订购："
 
-#: templates/cards/business.html:59 templates/cards/business_v2.html:111
+#: templates/cards/business.html:59 templates/cards/business_v2.html:110
 msgid "Search this shop"
 msgstr "在本店中搜索"
 
-#: templates/cards/business.html:66 templates/cards/business_v2.html:118 templates/cards/business_v2.html:244
+#: templates/cards/business.html:66 templates/cards/business_v2.html:117 templates/cards/business_v2.html:243
 msgid "All"
 msgstr "全部"
 
-#: templates/cards/business.html:92 templates/cards/business_v2.html:144
+#: templates/cards/business.html:92 templates/cards/business_v2.html:143
 msgid "No products match your search."
 msgstr "没有符合您搜索的商品。"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:304
+#: templates/cards/business.html:204 templates/cards/business_v2.html:303
 msgid "One less"
 msgstr "减少一件"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:304
+#: templates/cards/business.html:204 templates/cards/business_v2.html:303
 msgid "One more"
 msgstr "增加一件"
 
-#: templates/cards/business.html:208 templates/cards/business_v2.html:308
+#: templates/cards/business.html:208 templates/cards/business_v2.html:307
 msgid "Clear"
 msgstr "清空"
 
-#: templates/cards/business.html:209 templates/cards/business_v2.html:309
+#: templates/cards/business.html:209 templates/cards/business_v2.html:308
 msgid "Send order"
 msgstr "发送订单"
 
@@ -5720,11 +5720,11 @@ msgstr "每件商品最多可有 5 张图片。买家打开商品后可用箭头
 msgid "A product can have %(max)d pictures. You can add %(room)d more here."
 msgstr "每件商品最多可有 %(max)d 张图片。您在这里还可以添加 %(room)d 张。"
 
-#: templates/cards/business.html:99 templates/cards/business_v2.html:151 templates/cards/business_v2.html:258
+#: templates/cards/business.html:99 templates/cards/business_v2.html:150 templates/cards/business_v2.html:257
 msgid "Previous picture"
 msgstr "上一张图片"
 
-#: templates/cards/business.html:100 templates/cards/business_v2.html:152 templates/cards/business_v2.html:260
+#: templates/cards/business.html:100 templates/cards/business_v2.html:151 templates/cards/business_v2.html:259
 msgid "Next picture"
 msgstr "下一张图片"
 
@@ -5801,7 +5801,7 @@ msgstr "%(name)s（产品数量不限）"
 msgid "Show up to 50 products on Professional and any number on Business, with your services, customer reviews and an enquiry form. An “Explore Business” button appears on your card."
 msgstr "Professional 最多展示 50 件产品，Business 不限数量，还可添加服务、客户评价和咨询表单。您的名片上会出现“了解业务”按钮。"
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:62
 #, python-format
 msgid "%(used)s added, no limit"
 msgstr "已添加 %(used)s 件，不限数量"
@@ -5883,7 +5883,7 @@ msgstr "支持 JPG、PNG、HEIC、WebP 等格式，最大 10 MB。我们会调�
 msgid "JPG, PNG, HEIC, WebP and more. This one is the cover."
 msgstr "支持 JPG、PNG、HEIC、WebP 等格式。这张是封面图。"
 
-#: templates/dashboard/business.html:65
+#: templates/dashboard/business.html:64
 msgid "Each product can have up to 5 pictures."
 msgstr "每个商品最多可有 5 张图片。"
 
@@ -6218,7 +6218,7 @@ msgstr "使用整张图片"
 msgid "Cancel"
 msgstr "取消"
 
-#: apps/dashboard/forms.py:262 templates/dashboard/business.html:31
+#: apps/dashboard/forms.py:262
 msgid "Cover picture"
 msgstr "封面图片"
 
@@ -6270,7 +6270,7 @@ msgstr "类型"
 msgid "Shown under the picture when it is opened."
 msgstr "打开图片时显示在图片下方。"
 
-#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126
+#: apps/dashboard/forms.py:362
 msgid "Event"
 msgstr "活动"
 
@@ -6290,177 +6290,147 @@ msgstr "添加团队成员"
 msgid "Edit team member"
 msgstr "编辑团队成员"
 
-#: apps/marketing/demo.py:119
-msgid "A card in the hand"
-msgstr "手中的名片"
-
-#: apps/marketing/demo.py:120
-msgid "Scan to open the card"
-msgstr "扫码打开名片"
-
-#: apps/marketing/demo.py:121
-msgid "A card on a phone"
-msgstr "手机上的名片"
-
-#: apps/marketing/demo.py:122
-msgid "The page on a phone"
-msgstr "手机上的页面"
-
-#: apps/marketing/demo.py:130
-msgid "Printed business cards"
-msgstr "印刷名片"
-
-#: apps/marketing/demo.py:131
-msgid "Roll-up banner"
-msgstr "易拉宝"
-
-#: apps/marketing/demo.py:132
-msgid "Branded mugs"
-msgstr "定制马克杯"
-
-#: apps/marketing/demo.py:133
-msgid "Logo and brand identity"
-msgstr "标志与品牌形象"
-
-#: apps/marketing/demo.py:134
-msgid "Flyer design"
-msgstr "传单设计"
-
-#: apps/marketing/demo.py:135
-msgid "NFC business card"
-msgstr "NFC 名片"
-
-#: apps/marketing/demo.py:136
-msgid "Social media pack"
-msgstr "社交媒体套装"
-
-#: apps/marketing/demo.py:137
-msgid "Printed T-shirts"
-msgstr "印花 T 恤"
-
-#: apps/marketing/demo.py:142
-msgid "A short line about this product."
-msgstr "一句关于此产品的简短介绍。"
-
-#: apps/marketing/demo.py:153
-msgid "Print"
-msgstr "印刷"
-
-#: apps/marketing/demo.py:153
-msgid "Design"
-msgstr "设计"
-
-#: apps/marketing/demo.py:156
-msgid "A few lines from the founder about the business and what it stands for."
-msgstr "创始人写的几句话，介绍业务及其理念。"
-
-#: apps/marketing/demo.py:159
-msgid "Team member"
-msgstr "团队成员"
-
-#: apps/marketing/demo.py:159
-msgid "Role"
-msgstr "职责"
-
-#: apps/marketing/demo.py:159
-msgid "One line about them or their work."
-msgstr "一句关于此人或其工作的介绍。"
-
-#: apps/marketing/demo.py:164
-msgid "Branding for events"
-msgstr "活动品牌设计"
-
-#: apps/marketing/demo.py:164
-msgid "Banners, programmes and badges for your day."
-msgstr "为您的活动准备的横幅、节目单和徽章。"
-
-#: apps/marketing/demo.py:165
-msgid "Delivery across Ghana"
-msgstr "加纳全境配送"
-
-#: apps/marketing/demo.py:165
-msgid "Your order brought to your door."
-msgstr "订单送货上门。"
-
-#: apps/marketing/demo.py:179
-msgid "A short comment from a customer goes here."
-msgstr "此处显示客户的简短评语。"
-
-#: apps/marketing/demo.py:180
-msgid "A longer comment from a customer goes here. It can run to two or three lines, so the card grows a little taller."
-msgstr "此处显示客户较长的评语，可占两到三行，卡片会稍微变高。"
-
-#: apps/marketing/demo.py:181
-msgid "One line from a customer."
-msgstr "客户的一句话。"
-
-#: apps/marketing/demo.py:182
-msgid "A comment from a customer goes here, about what they bought or how it was to deal with the shop."
-msgstr "此处显示客户的评语，内容涉及所购商品或与商店打交道的体验。"
-
-#: apps/marketing/demo.py:183
-msgid "Short comment."
-msgstr "简短评语。"
-
-#: apps/marketing/demo.py:184
-msgid "A medium comment from a customer goes here, about a product or the service they got."
-msgstr "此处显示客户的中等篇幅评语，内容涉及某件产品或所获得的服务。"
-
-#: templates/cards/business_v2.html:19
-msgid "Design review: sample pictures, names and prices. Nothing here is saved."
-msgstr "设计评审：示例图片、名称和价格。此处的内容不会被保存。"
-
-#: templates/cards/business_v2.html:51 templates/cards/business_v2.html:256 templates/dashboard/business.html:62
+#: templates/cards/business_v2.html:50 templates/cards/business_v2.html:255 templates/dashboard/business.html:61
 msgid "Gallery"
 msgstr "图库"
 
-#: templates/cards/business_v2.html:54
+#: templates/cards/business_v2.html:53
 msgid "Open the picture"
 msgstr "打开图片"
 
-#: templates/cards/business_v2.html:62
+#: templates/cards/business_v2.html:61
 msgid "See every picture"
 msgstr "查看所有图片"
 
-#: templates/cards/business_v2.html:71
+#: templates/cards/business_v2.html:70
 msgid "Leadership"
 msgstr "领导团队"
 
-#: templates/cards/business_v2.html:71
+#: templates/cards/business_v2.html:70
 msgid "Our team"
 msgstr "我们的团队"
 
-#: templates/cards/business_v2.html:239
+#: templates/cards/business_v2.html:238
 msgid "Every picture"
 msgstr "所有图片"
 
-#: templates/cards/business_v2.html:243
+#: templates/cards/business_v2.html:242
 msgid "Show"
 msgstr "显示"
 
-#: templates/cards/business_v2.html:246
+#: templates/cards/business_v2.html:245
 msgid "Events"
 msgstr "活动"
 
-#: templates/dashboard/business.html:34
+#: templates/dashboard/business.html:33
 msgid "Leader"
 msgstr "负责人"
 
-#: templates/dashboard/business.html:35
+#: templates/dashboard/business.html:34
 msgid "The person who leads the business, shown large above your team."
 msgstr "负责经营业务的人，会以大图显示在团队上方。"
 
-#: templates/dashboard/business.html:62
+#: templates/dashboard/business.html:61
 msgid "Team"
 msgstr "团队"
 
-#: templates/dashboard/business.html:66
+#: templates/dashboard/business.html:65
 msgid "Pictures of your products and events. They run along a line at the top of your page and fill a grid at the bottom."
 msgstr "您的产品和活动图片。它们在页面顶部沿一条线滚动，并在底部以网格形式展示。"
 
-#: templates/dashboard/business.html:67
+#: templates/dashboard/business.html:66
 msgid "The people who work with you, shown in a row under the leader."
 msgstr "与您共事的人，以一排形式显示在负责人下方。"
+
+#~ msgid "A card in the hand"
+#~ msgstr "手中的名片"
+
+#~ msgid "Scan to open the card"
+#~ msgstr "扫码打开名片"
+
+#~ msgid "A card on a phone"
+#~ msgstr "手机上的名片"
+
+#~ msgid "The page on a phone"
+#~ msgstr "手机上的页面"
+
+#~ msgid "Printed business cards"
+#~ msgstr "印刷名片"
+
+#~ msgid "Roll-up banner"
+#~ msgstr "易拉宝"
+
+#~ msgid "Branded mugs"
+#~ msgstr "定制马克杯"
+
+#~ msgid "Logo and brand identity"
+#~ msgstr "标志与品牌形象"
+
+#~ msgid "Flyer design"
+#~ msgstr "传单设计"
+
+#~ msgid "NFC business card"
+#~ msgstr "NFC 名片"
+
+#~ msgid "Social media pack"
+#~ msgstr "社交媒体套装"
+
+#~ msgid "Printed T-shirts"
+#~ msgstr "印花 T 恤"
+
+#~ msgid "A short line about this product."
+#~ msgstr "一句关于此产品的简短介绍。"
+
+#~ msgid "Print"
+#~ msgstr "印刷"
+
+#~ msgid "Design"
+#~ msgstr "设计"
+
+#~ msgid "A few lines from the founder about the business and what it stands for."
+#~ msgstr "创始人写的几句话，介绍业务及其理念。"
+
+#~ msgid "Team member"
+#~ msgstr "团队成员"
+
+#~ msgid "Role"
+#~ msgstr "职责"
+
+#~ msgid "One line about them or their work."
+#~ msgstr "一句关于此人或其工作的介绍。"
+
+#~ msgid "Branding for events"
+#~ msgstr "活动品牌设计"
+
+#~ msgid "Banners, programmes and badges for your day."
+#~ msgstr "为您的活动准备的横幅、节目单和徽章。"
+
+#~ msgid "Delivery across Ghana"
+#~ msgstr "加纳全境配送"
+
+#~ msgid "Your order brought to your door."
+#~ msgstr "订单送货上门。"
+
+#~ msgid "A short comment from a customer goes here."
+#~ msgstr "此处显示客户的简短评语。"
+
+#~ msgid "A longer comment from a customer goes here. It can run to two or three lines, so the card grows a little taller."
+#~ msgstr "此处显示客户较长的评语，可占两到三行，卡片会稍微变高。"
+
+#~ msgid "One line from a customer."
+#~ msgstr "客户的一句话。"
+
+#~ msgid "A comment from a customer goes here, about what they bought or how it was to deal with the shop."
+#~ msgstr "此处显示客户的评语，内容涉及所购商品或与商店打交道的体验。"
+
+#~ msgid "Short comment."
+#~ msgstr "简短评语。"
+
+#~ msgid "A medium comment from a customer goes here, about a product or the service they got."
+#~ msgstr "此处显示客户的中等篇幅评语，内容涉及某件产品或所获得的服务。"
+
+#~ msgid "Design review: sample pictures, names and prices. Nothing here is saved."
+#~ msgstr "设计评审：示例图片、名称和价格。此处的内容不会被保存。"
 
 #~ msgid "That number is linked to another account. Sign in or recover that account."
 #~ msgstr "该号码已关联到另一个账户。请登录或找回该账户。"

@@ -4,7 +4,7 @@ from django.conf import settings
 from django.test import override_settings
 
 from apps.accounts.models import User
-from apps.cards.models import BusinessProduct, Card, SocialLink
+from apps.cards.models import BusinessPage, BusinessProduct, Card, SocialLink
 from apps.cards.services import ensure_staff_card
 
 from .test_business import BusinessBase, picture
@@ -153,6 +153,40 @@ class StaffCardTests(BusinessBase):
             self.assertContains(self.client.get(url), "Gold cards")
         self.client.post(f"/staff/company-card/products/{product.pk}/delete/")
         self.assertNotContains(self.client.get("/demo/business"), "Gold cards")
+
+    def test_the_company_page_saves_its_cover_leader_gallery_and_team_and_the_shop_shows_them(self):
+        self.client.force_login(self.boss())
+        self.client.get("/staff/company-card/")
+        details = {"form": "page", "tagline": "We print gold cards", "about": "", "hours": "", "leader_name": "Kofi Adutwum", "leader_title": "CEO", "leader_bio": ""}
+        self.assertEqual(self.client.post("/staff/company-card/", {**details, "cover": picture((1600, 900))}).status_code, 302)
+        page = BusinessPage.objects.get(owner=Card.objects.get(is_company=True).owner)
+        first = page.cover.name
+        self.assertTrue(first)
+        self.assertContains(self.client.get("/b/adgraphics"), page.cover.url)
+        self.assertContains(self.client.get("/b/adgraphics"), "Kofi Adutwum")
+        self.client.post("/staff/company-card/", {**details, "cover": picture((800, 450))})  # a new cover replaces the old file
+        page.refresh_from_db()
+        self.assertNotEqual(page.cover.name, first)
+        self.assertFalse(page.cover.storage.exists(first))
+        self.client.post("/staff/company-card/gallery/add/", {"image": picture(), "caption": "Roll-up banner", "kind": "product"})
+        self.client.post("/staff/company-card/team/add/", {"name": "Ama Mensah", "role": "Designer", "text": ""})
+        shop = self.client.get("/b/adgraphics")
+        for text in ("Roll-up banner", "Ama Mensah"):
+            self.assertContains(shop, text)
+        gallery = page.pictures.get()
+        name = gallery.image.name
+        self.client.post(f"/staff/company-card/gallery/{gallery.pk}/delete/")
+        self.assertFalse(page.cover.storage.exists(name))
+        self.assertFalse(page.pictures.exists())
+
+    def test_extra_product_pictures_chosen_on_the_company_page_are_kept(self):
+        self.client.force_login(self.boss())
+        self.client.get("/staff/company-card/")
+        self.client.post(
+            "/staff/company-card/products/add/",
+            {"image": picture(), "more": [picture((300, 300)), picture((300, 300))], "title": "Gold cards", "price": "", "description": ""},
+        )
+        self.assertEqual(BusinessProduct.objects.get(title="Gold cards").photos.count(), 2)
 
     def test_the_landing_page_keeps_the_fixed_sample_until_the_company_card_exists(self):
         self.boss()

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{# The shop page: the live /b/<slug> and the review build at /demo/shop-redesign. business.html is now only the home page's phone demo. #}
+{# The shop page at /b/<slug>. business.html is now only the home page's phone demo. #}
 {% block title %}{{ card.business_name|default:card.full_name }}{% if page.tagline %} · {{ page.tagline }}{% endif %}{% endblock %}
 {% block description %}{% if page.tagline or page.about %}{{ page.tagline|default:page.about|truncatechars:160 }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block robots %}{% if not card.allow_indexing %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
@@ -16,7 +16,6 @@
 <article class="pcard biz shop shop2"{% if not demo and not preview %} data-shop="{{ card.slug }}" data-events-url="{% url 'cards:business_event' card.slug %}"{% endif %}{% if cart_url %} data-cart-key="{{ card.slug }}" data-cart-url="{{ cart_url }}" data-cart-intro="{{ cart_intro }}" data-page-url="{{ page_url }}"{% endif %}
   style="--pc-accent:{{ pal.accent }};--pc-on-accent:{{ pal.on_accent }};--pc-accent-text:{{ pal.accent_text_light }};--pc-accent-text-dark:{{ pal.accent_text_dark }};--pc-band:{{ pal.band }};--pc-on-band:{{ pal.on_band }};">
 
-  {% if review %}<p class="s2-review">{% icon "eye" 16 %}<span>{% trans "Design review: sample pictures, names and prices. Nothing here is saved." %}</span></p>{% endif %}
   {% if preview %}<p class="s2-review">{% icon "eye" 16 %}<span>{% trans "Only you can see this page. Switch it on in your dashboard to show it to everyone." %}</span></p>{% endif %}
 
   {# ---- the cover: the owner's picture, or the shop colour, with the logo on a gilt medallion ---- #}

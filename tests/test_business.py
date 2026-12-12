@@ -601,16 +601,9 @@ class LandingPageTests(BusinessBase):
         self.assertEqual(self.client.get("/demo/business").headers["X-Frame-Options"], "SAMEORIGIN")
         self.assertEqual(self.client.get("/").headers["X-Frame-Options"], "DENY")
 
-    def test_the_redesigned_shop_page_review_build_shows_every_new_section(self):
-        page = self.client.get("/demo/shop-redesign")
-        self.assertEqual(page.status_code, 200)
-        for marker in ("s2-cover", "s2-marquee", "s2-leader", "s2-crew", "data-rows", "data-carousel", "data-lane", 's2-lane--back', 'id="s2-grid"', "data-lb"):
-            self.assertContains(page, marker)
-        self.assertContains(page, "Design review")
-        self.assertContains(page, 'name="robots" content="noindex, nofollow"')
-        self.assertNotContains(page, "Report this card")
-        self.assertEqual(page.headers["X-Frame-Options"], "SAMEORIGIN")
-        self.assertNotContains(self.client.get("/demo/business"), "s2-cover")  # the live shop template is untouched
+    def test_the_shop_redesign_review_page_is_gone_and_the_phone_demo_keeps_the_old_template(self):
+        self.assertEqual(self.client.get("/demo/shop-redesign").status_code, 404)
+        self.assertNotContains(self.client.get("/demo/business"), "s2-cover")
 
     def test_the_faq_explains_business_pages_and_names_the_plans(self):
         page = self.client.get("/faq")
@@ -768,7 +761,18 @@ class RedesignedPublicPageTests(BusinessBase):
                      "Leadership", "Ama Mensah", "Founder", "Thirty years of weaving.", "Kojo Asante", "Weaver",
                      "Sixteen years at the loom.", "data-kinds", 'id="s2-grid"', "data-lb"):
             self.assertContains(page, text)
-        self.assertNotContains(page, "Design review")
+
+    def test_products_services_and_reviews_get_their_rows_carousel_and_two_running_lanes(self):
+        self.owner()
+        BusinessProduct.objects.create(page=self.page, image="products/a.webp", title="Kente stole", price="GHS 120")
+        BusinessService.objects.create(page=self.page, title="Tailoring", description="Made to measure.")
+        BusinessReview.objects.create(page=self.page, author="Efua", text="Lovely cloth.", rating=5)
+        one = self.client.get(f"/b/{self.card.slug}")
+        for marker in ("data-rows", "data-carousel", "data-lane"):
+            self.assertContains(one, marker)
+        self.assertNotContains(one, "s2-lane--back")  # one review fills only the first lane
+        BusinessReview.objects.create(page=self.page, author="Kojo", text="Quick delivery.", rating=4)
+        self.assertContains(self.client.get(f"/b/{self.card.slug}"), "s2-lane--back")
 
     def test_a_page_with_none_of_the_new_things_leaves_those_sections_out(self):
         self.owner()

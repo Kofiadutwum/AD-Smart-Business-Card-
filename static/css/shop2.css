@@ -1,6 +1,6 @@
-/* shop2.css — the redesigned shop page (review build at /demo/shop-redesign).
- * Executive and classic: ivory paper, gilt hairlines, a serif voice, wavy dividers, a little grain and slow movement.
- * Every rule hangs off .shop2, so digital cards (/c/) and the live shops (business.html) never change.
+/* shop2.css — the shop page at /b/<slug> (templates/cards/business_v2.html).
+ * Executive and classic: ivory paper, gilt hairlines, the site font, wavy dividers, a little grain and slow movement.
+ * Every rule hangs off .shop2, so digital cards (/c/) and the home page's phone demo (business.html) never change.
  * The owner's colours stay the --pc-* choices from card.css: the shop colour drives the rows, the medallion and the buttons. */
 
 .shop2 {
@@ -11,6 +11,8 @@
   --s-gilt: #9c7a35;
   --s-gilt-2: #cfae6a;
   --s-gilt-text: #7a5c1f;
+  --s-gold: linear-gradient(135deg, #f0dfb0 0%, #d6b878 48%, #b8914a 100%); /* buy, enquiry and the chosen chip: always gold, never the shop colour */
+  --s-on-gold: #17181c;
   --s-night: #0c0d11;
   --s-white: #ffffff;
   --s-line: color-mix(in srgb, var(--s-gilt) 42%, transparent);
@@ -126,7 +128,7 @@
   border: 1px solid var(--s-gilt); border-radius: var(--pc-radius); font-weight: 600; text-decoration: none;
   transition: transform 0.5s var(--s-ease), box-shadow 0.5s var(--s-ease), background-color 0.4s, color 0.4s;
 }
-.s2-btn--solid { background: var(--pc-accent); border-color: var(--pc-accent); color: var(--pc-on-accent); }
+.s2-btn--solid { background: var(--s-gold); border-color: transparent; color: var(--s-on-gold); }
 .s2-btn--ghost { background: transparent; color: inherit; }
 .s2-btn--icon { width: 3.125rem; padding: 0; }
 .s2-btn::after {
@@ -240,7 +242,7 @@
 .s2-tools { justify-content: center; }
 .s2-tools .shop-search { max-width: 22rem; }
 .shop2 .shop-chip { border-color: var(--s-line); background: transparent; color: inherit; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
-.shop2 .shop-chip[aria-pressed="true"] { border-color: var(--pc-accent); background: var(--pc-accent); color: var(--pc-on-accent); }
+.shop2 .shop-chip[aria-pressed="true"] { border-color: transparent; background: var(--s-gold); color: var(--s-on-gold); }
 .shop2 .shop-search input { border-color: var(--s-line); background: var(--s-paper); color: inherit; }
 .s2-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; max-width: 76rem; margin-inline: auto; }
 @media (min-width: 40rem) { .s2-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -268,6 +270,12 @@
 .shop2 .biz-item .biz-text { color: color-mix(in srgb, var(--row-ink) 78%, transparent); }
 .shop2 .biz-item__actions { padding: 0.5rem 0.125rem 0; }
 .shop2 .biz-buy, .shop2 .biz-add { min-height: 2.75rem; border-radius: var(--pc-radius); }
+.shop2 .biz-buy, .shop2 .biz-buy:hover, .shop2 .biz-buy:focus-visible { background: var(--s-gold); color: var(--s-on-gold); }
+.shop2 .biz-buy { transition: filter 0.3s, transform 0.4s var(--s-ease); }
+.shop2 .biz-buy:hover, .shop2 .biz-buy:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
+/* the order bar sits outside the shop block, so it carries its own copy of the gold */
+.card-page:has(.shop2) .shop-cart__send { background: linear-gradient(135deg, #f0dfb0 0%, #d6b878 48%, #b8914a 100%); color: #17181c; }
+.card-page:has(.shop2) .shop-cart__send:hover, .card-page:has(.shop2) .shop-cart__send:focus-visible { filter: brightness(1.08); }
 .shop2 .biz-item--picked { outline-offset: -6px; }
 
 /* ---------- services: one at a time on a phone, three on a computer ---------- */

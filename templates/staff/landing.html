@@ -1,7 +1,8 @@
 {% extends "staff/_shell.html" %}
 {% load static %}
 {% block title %}Company card · {{ SITE_NAME }}{% endblock %}
-{% block staff_css %}<link rel="stylesheet" href="{% static 'css/card.css' %}{{ ASSET_Q }}">{% endblock %}
+{% block staff_css %}<link rel="stylesheet" href="{% static 'css/card.css' %}{{ ASSET_Q }}"><link rel="stylesheet" href="{% static 'css/cropper.css' %}{{ ASSET_Q }}">{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/cropper.js' %}{{ ASSET_Q }}" defer></script>{% endblock %}
 {% block main %}
 <div class="page-head">
   <div>
@@ -21,68 +22,65 @@
     <div class="mt-4">{% include "staff/_card_forms.html" %}</div>
 
     <h2 class="mt-6" style="font-size: var(--text-lg)">Phone 2: the business page</h2>
-    <p class="muted text-sm mt-2">Tagline, about, products and services; live at <span class="mono">{{ page_public_url }}</span>.</p>
+    <p class="muted text-sm mt-2">Tagline, cover, leader, team, gallery, products and services; live at <span class="mono">{{ page_public_url }}</span>.</p>
 
     <section class="panel mt-4">
       <h3 style="font-size: var(--text-base)">Page details</h3>
-      <form method="post" class="form mt-4" novalidate>
+      <form method="post" enctype="multipart/form-data" class="form mt-4" novalidate>
         {% csrf_token %}
         <input type="hidden" name="form" value="page">
-        {% include "components/form_fields.html" with form=page_form %}
+        {% if page_form.non_field_errors %}<div class="form-errors" role="alert" tabindex="-1" data-error-summary>{% for error in page_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+        {% for field in page_form.visible_fields %}
+          {% if field.name == "cover" %}
+            {% if page.cover %}<img class="edit-cover" src="{{ page.cover.url }}" alt="" width="320" height="180">{% endif %}
+          {% elif field.name == "leader_name" %}
+            <h3 class="edit-group">Leader</h3>
+            <p class="muted text-sm">The person who leads the business, shown large above the team.</p>
+          {% elif field.name == "leader_photo" and page.leader_photo %}
+            <img class="edit-portrait" src="{{ page.leader_photo.url }}" alt="" width="120" height="150">
+          {% endif %}
+          {% include "components/field.html" with form=page_form %}
+        {% endfor %}
         <button class="btn btn--primary" type="submit">{% icon "check" 16 %}Save page details</button>
       </form>
     </section>
 
+    {% for kind, items, limit in sections %}
     <section class="panel mt-6">
       <div class="cluster" style="justify-content:space-between">
-        <h3 style="font-size: var(--text-base)">Products</h3>
-        <span class="muted text-sm">{% if max_products is None %}{{ products|length }} added, no limit{% else %}{{ products|length }} of {{ max_products }} used{% endif %}</span>
+        <h3 style="font-size: var(--text-base)">{% if kind == "products" %}Products{% elif kind == "gallery" %}Gallery{% elif kind == "team" %}Team{% else %}Services{% endif %}</h3>
+        <span class="muted text-sm">{% if limit is None %}{{ items|length }} added, no limit{% else %}{{ items|length }} of {{ limit }} used{% endif %}</span>
       </div>
-      {% if products %}
+      {% if kind == "gallery" %}<p class="muted text-sm mt-2">Pictures of products and events. They run along a line at the top of the page and fill a grid at the bottom.</p>{% endif %}
+      {% if kind == "team" %}<p class="muted text-sm mt-2">The people who work with you, shown in a row under the leader.</p>{% endif %}
+      {% if items %}
         <ul class="stack mt-4" style="list-style:none;margin-inline:0;padding:0;--stack: var(--space-3)">
-          {% for item in products %}
+          {% for item in items %}
             <li class="cluster" style="justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom: var(--space-3)">
               <span class="cluster" style="--cluster: var(--space-3); min-width:0">
-                <img src="{{ item.image.url }}" alt="" width="56" height="56" style="width:3.5rem;height:3.5rem;object-fit:cover;border-radius:0.5rem">
-                <span style="min-width:0"><strong>{{ item.title }}</strong>{% if item.price %}<br><span class="muted text-sm">{{ item.price }}</span>{% endif %}</span>
+                {% if kind == "products" or kind == "gallery" %}<img src="{{ item.image.url }}" alt="" width="56" height="56" style="width:3.5rem;height:3.5rem;object-fit:cover;border-radius:0.5rem">{% endif %}
+                {% if kind == "team" %}{% if item.photo %}<img src="{{ item.photo.url }}" alt="" width="56" height="56" style="width:3.5rem;height:3.5rem;object-fit:cover;border-radius:0.5rem">{% else %}<span class="edit-initials" aria-hidden="true">{{ item.initials }}</span>{% endif %}{% endif %}
+                <span style="min-width:0">
+                  <strong>{% if kind == "team" %}{{ item.name }}{% elif kind == "gallery" %}{{ item.caption|default:"Picture" }}{% else %}{{ item.title }}{% endif %}</strong>
+                  {% if kind == "gallery" %}<br><span class="muted text-sm">{{ item.get_kind_display }}</span>{% endif %}
+                  {% if kind == "team" and item.role %}<br><span class="muted text-sm">{{ item.role }}</span>{% endif %}
+                  {% if kind == "products" and item.price %}<br><span class="muted text-sm">{{ item.price }}</span>{% endif %}
+                </span>
               </span>
               <span class="cluster" style="--cluster: var(--space-1)">
-                <a class="btn btn--ghost btn--icon" href="{% url 'staff:landing_edit' 'products' item.pk %}" aria-label="Edit {{ item.title }}">{% icon "pencil" 18 %}</a>
-                <form method="post" action="{% url 'staff:landing_delete' 'products' item.pk %}" class="inline-form" data-confirm="Remove this product?">{% csrf_token %}<button class="btn btn--ghost btn--icon" aria-label="Remove {{ item.title }}">{% icon "trash-2" 18 %}</button></form>
+                <a class="btn btn--ghost btn--icon" href="{% url 'staff:landing_edit' kind item.pk %}" aria-label="Edit">{% icon "pencil" 18 %}</a>
+                <form method="post" action="{% url 'staff:landing_delete' kind item.pk %}" class="inline-form" data-confirm="Remove this?">{% csrf_token %}<button class="btn btn--ghost btn--icon" aria-label="Remove">{% icon "trash-2" 18 %}</button></form>
               </span>
             </li>
           {% endfor %}
         </ul>
       {% endif %}
       <div class="mt-4">
-        {% if max_products is not None and products|length >= max_products %}<p class="muted text-sm">All {{ max_products }} places are used. Remove one to add another.</p>
-        {% else %}<a class="btn btn--primary btn--sm" href="{% url 'staff:landing_add' 'products' %}">{% icon "plus" 16 %}Add a product</a>{% endif %}
+        {% if limit is not None and items|length >= limit %}<p class="muted text-sm">All {{ limit }} places are used. Remove one to add another.</p>
+        {% else %}<a class="btn btn--primary btn--sm" href="{% url 'staff:landing_add' kind %}">{% icon "plus" 16 %}Add {% if kind == "products" %}a product{% elif kind == "gallery" %}a gallery picture{% elif kind == "team" %}a team member{% else %}a service{% endif %}</a>{% endif %}
       </div>
     </section>
-
-    <section class="panel mt-6">
-      <div class="cluster" style="justify-content:space-between">
-        <h3 style="font-size: var(--text-base)">Services</h3>
-        <span class="muted text-sm">{{ services|length }} of {{ max_services }} used</span>
-      </div>
-      {% if services %}
-        <ul class="stack mt-4" style="list-style:none;margin-inline:0;padding:0;--stack: var(--space-3)">
-          {% for item in services %}
-            <li class="cluster" style="justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom: var(--space-3)">
-              <span style="min-width:0"><strong>{{ item.title }}</strong></span>
-              <span class="cluster" style="--cluster: var(--space-1)">
-                <a class="btn btn--ghost btn--icon" href="{% url 'staff:landing_edit' 'services' item.pk %}" aria-label="Edit {{ item.title }}">{% icon "pencil" 18 %}</a>
-                <form method="post" action="{% url 'staff:landing_delete' 'services' item.pk %}" class="inline-form" data-confirm="Remove this service?">{% csrf_token %}<button class="btn btn--ghost btn--icon" aria-label="Remove {{ item.title }}">{% icon "trash-2" 18 %}</button></form>
-              </span>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-      <div class="mt-4">
-        {% if services|length >= max_services %}<p class="muted text-sm">All {{ max_services }} places are used. Remove one to add another.</p>
-        {% else %}<a class="btn btn--primary btn--sm" href="{% url 'staff:landing_add' 'services' %}">{% icon "plus" 16 %}Add a service</a>{% endif %}
-      </div>
-    </section>
+    {% endfor %}
   </div>
 
   <aside class="editor__preview" aria-label="Preview" style="position:static">
