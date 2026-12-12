@@ -159,6 +159,7 @@
   box-shadow: 0 0 0 1px var(--s-gilt-2), 0 0 0 7px var(--s-halo), 0 0 0 8px var(--s-gilt-2), 0 26px 50px -20px var(--s-shadow);
 }
 .s2-medal img { width: 100%; height: 100%; object-fit: contain; padding: 18%; }
+.s2-medal:not(.s2-medal--logo) img { object-fit: cover; padding: 0; } /* a card photo fills the round frame; only a real logo gets the margin */
 .s2-name {
   margin-top: 0.5rem; font-family: var(--font-sans); font-weight: 700; line-height: 1; letter-spacing: -0.045em;
   font-size: clamp(2.5rem, 1.2rem + 6.2vw, 5.75rem); text-shadow: 0 2px 30px var(--s-shadow);
