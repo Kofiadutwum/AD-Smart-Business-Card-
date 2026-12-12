@@ -40,10 +40,16 @@ body.page-shops main { padding: 0; }
 .mk2-notice { display: flex; align-items: flex-start; justify-content: center; gap: 0.5rem; max-width: 40rem; margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; opacity: 0.72; text-align: left; }
 .mk2-notice .icon { flex: none; margin-top: 0.15em; color: var(--s-gilt-2); }
 
-/* ---------- the category chips ---------- */
-.mk2-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: clamp(1.5rem, 3vw, 2.5rem) var(--s-gut) clamp(3.5rem, 8vw, 6rem); }
+/* ---------- the categories: one line you swipe on a phone, a side bar on a computer ---------- */
+.mk2-body { background: var(--s-paper); }
+.mk2-chips__title { display: none; margin: 0 0 0.25rem; color: var(--s-gilt-text); font-size: 0.9375rem; font-weight: 600; }
+.mk2-chips {
+  display: flex; flex-wrap: nowrap; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--s-gut) clamp(3.5rem, 8vw, 6rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
 .mk2-chip {
-  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.95rem;
+  flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.95rem; white-space: nowrap;
   border: 1px solid var(--s-line); border-radius: 999px; color: inherit; font-size: 0.9375rem; font-weight: 550; text-decoration: none;
   transition: background-color 0.3s, border-color 0.3s, transform 0.4s var(--s-ease);
 }
@@ -51,6 +57,13 @@ body.page-shops main { padding: 0; }
 .mk2-chip:hover { border-color: var(--s-gilt); transform: translateY(-1px); }
 .mk2-chip[aria-current="true"] { border-color: transparent; background: var(--s-gold); color: var(--s-on-gold); }
 .mk2-chip[aria-current="true"] b { color: inherit; opacity: 0.75; }
+@media (min-width: 64rem) {
+  /* a side bar: the list stays in view beside the shops while you scroll them */
+  .mk2-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; padding-top: clamp(2rem, 4vw, 3.5rem); padding-left: var(--s-gut); }
+  .mk2-chips { position: sticky; top: 5.5rem; flex-direction: column; gap: 0.375rem; overflow: visible; padding: 0 1.5rem 2rem 0; -webkit-mask-image: none; mask-image: none; }
+  .mk2-chips__title { display: block; }
+  .mk2-chip { justify-content: space-between; border-radius: var(--pc-radius); }
+}
 
 /* ---------- one shop: a medallion and name, then its rows ---------- */
 .mk2-shop { --row-a: color-mix(in srgb, var(--pc-accent) 9%, var(--s-paper)); --row-b: var(--pc-accent); }

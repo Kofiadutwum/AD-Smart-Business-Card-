@@ -29,8 +29,11 @@
     <div class="s2-wave" aria-hidden="true"><span></span><span></span></div>
   </header>
 
+  {# The categories: one line you swipe on a phone, a side bar that stays in view on a computer. #}
+  <div class="mk2-body">
   {% trans "Categories" as t_cats %}
   <nav class="mk2-chips" aria-label="{{ t_cats }}">
+    <p class="mk2-chips__title" aria-hidden="true">{{ t_cats }}</p>
     <a class="mk2-chip" href="{% url 'marketing:shops' %}{% if query %}?q={{ query|urlencode }}{% endif %}"{% if not category %} aria-current="true"{% endif %}><span>{% trans "All products" %}</span><b>{{ all_count }}</b></a>
     {% for c in categories %}
       <a class="mk2-chip" href="?c={{ c.slug|urlencode }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}"{% if category == c.slug %} aria-current="true"{% endif %}><span>{% if c.slug == "other" %}{% trans "Other" %}{% else %}{{ c.name }}{% endif %}</span><b>{{ c.count }}</b></a>
@@ -98,6 +101,7 @@
         {% if page.has_next %}<a class="s2-btn s2-btn--ghost" href="?{% if keep %}{{ keep }}&amp;{% endif %}page={{ page.next_page_number }}">{% trans "Next" %}</a>{% else %}<span></span>{% endif %}
       </nav>
     {% endif %}
+  </div>
   </div>
 </div>
 {% endblock %}
