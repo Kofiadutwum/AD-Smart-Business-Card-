@@ -165,7 +165,9 @@
 .s2-tagline::after { content: ""; display: block; width: 4rem; height: 1px; margin: 1.125rem auto 0; background: var(--s-gilt-2); }
 
 /* ---------- actions under the cover ---------- */
-.s2-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem var(--s-gut) 0; }
+.s2-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem var(--s-gut) 0; }
+/* the next section's top wave reaches up into this row, so leave room for it and keep the buttons above it */
+.s2-actions:has(+ .s2-sec > .s2-wave--top) { padding-bottom: clamp(2.25rem, 5vw, 4.5rem); }
 .s2-actions .pcard__quick { display: flex; gap: 0.5rem; padding: 0; }
 .s2-actions .pcard__quick a {
   position: relative; display: inline-flex; flex-direction: row; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.8125rem;
