@@ -1,0 +1,149 @@
+/* market2.css — the /shops marketplace in the shop page's style (see shop2.css).
+ * Ivory paper, gilt hairlines, wavy dividers, gold buttons, and each shop's own colour on its product rows.
+ * Everything hangs off .mk2, which also carries .shop2 so the tokens, waves and gold buttons come from shop2.css.
+ * The site header and footer keep the homepage's dark look (home-luxe.css); only the content below them changes. */
+
+body.page-shops main { padding: 0; }
+
+.mk2 {
+  --pc-radius: 0.25rem;
+  background: var(--s-paper);
+  color: var(--s-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+.mk2 :focus-visible { outline: 2px solid var(--s-gilt); outline-offset: 3px; }
+.mk2 h1, .mk2 h2 { text-wrap: balance; }
+
+/* ---------- the cover: dark, with the gilt halo, the title, the search ---------- */
+.mk2-cover {
+  position: relative; isolation: isolate; overflow: hidden; color: var(--s-white); text-align: center;
+  background:
+    radial-gradient(60rem 26rem at 50% -8%, color-mix(in srgb, var(--s-gilt) 26%, transparent), transparent 70%),
+    linear-gradient(150deg, #1d1b33, var(--s-night) 72%);
+}
+.mk2-cover__in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1rem; padding: clamp(3.5rem, 9vw, 7rem) var(--s-gut) clamp(6rem, 12vw, 9.5rem); }
+.mk2-label { margin: 0; color: var(--s-gilt-2); font-size: 0.9375rem; }
+.mk2-cover h1 {
+  max-width: 17ch; margin: 0; font-weight: 700; line-height: 1; letter-spacing: -0.045em;
+  font-size: clamp(2.5rem, 1.1rem + 5.6vw, 5.25rem); text-shadow: 0 2px 30px var(--s-shadow);
+}
+.mk2-cover .s2-squiggle { margin-top: 0; color: var(--s-gilt-2); }
+.mk2-lead { max-width: 36rem; margin: 0; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); line-height: 1.6; opacity: 0.9; }
+.mk2-search { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; width: min(100%, 40rem); margin-top: 0.75rem; }
+.mk2-search input {
+  flex: 1 1 14rem; min-width: 0; min-height: 3.125rem; padding: 0 1.25rem;
+  border: 1px solid var(--s-gilt-2); border-radius: var(--pc-radius); background: rgb(255 255 255 / 0.08); color: var(--s-white); font-size: 1.0625rem;
+}
+.mk2-search input::placeholder { color: rgb(255 255 255 / 0.6); }
+.mk2-search input:focus-visible { outline-color: var(--s-gilt-2); }
+.mk2-notice { display: flex; align-items: flex-start; justify-content: center; gap: 0.5rem; max-width: 40rem; margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; opacity: 0.72; text-align: left; }
+.mk2-notice .icon { flex: none; margin-top: 0.15em; color: var(--s-gilt-2); }
+
+/* ---------- the category chips ---------- */
+.mk2-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: clamp(1.5rem, 3vw, 2.5rem) var(--s-gut) clamp(3.5rem, 8vw, 6rem); }
+.mk2-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.95rem;
+  border: 1px solid var(--s-line); border-radius: 999px; color: inherit; font-size: 0.9375rem; font-weight: 550; text-decoration: none;
+  transition: background-color 0.3s, border-color 0.3s, transform 0.4s var(--s-ease);
+}
+.mk2-chip b { color: var(--s-gilt-text); font-size: 0.8125rem; font-weight: 600; }
+.mk2-chip:hover { border-color: var(--s-gilt); transform: translateY(-1px); }
+.mk2-chip[aria-current="true"] { border-color: transparent; background: var(--s-gold); color: var(--s-on-gold); }
+.mk2-chip[aria-current="true"] b { color: inherit; opacity: 0.75; }
+
+/* ---------- one shop: a medallion and name, then its rows ---------- */
+.mk2-shop { --row-a: color-mix(in srgb, var(--pc-accent) 9%, var(--s-paper)); --row-b: var(--pc-accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mk2-shop { --row-a: color-mix(in srgb, var(--pc-accent) 18%, var(--s-paper)); } }
+:root[data-theme="dark"] .mk2-shop { --row-a: color-mix(in srgb, var(--pc-accent) 18%, var(--s-paper)); }
+
+.mk2-shophead { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.75rem 1.25rem; max-width: 76rem; margin: 0 auto clamp(1.25rem, 3vw, 2rem); }
+.mk2-shophead > .s2-btn { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .mk2-shophead { grid-template-columns: auto minmax(0, 1fr) auto; } .mk2-shophead > .s2-btn { grid-column: auto; } }
+.mk2-medal {
+  display: grid; place-items: center; width: clamp(3.75rem, 3rem + 3vw, 5.25rem); aspect-ratio: 1; overflow: hidden; border-radius: 50%;
+  background: var(--s-paper); color: var(--s-ink); font-size: 1.5rem;
+  box-shadow: 0 0 0 1px var(--s-gilt-2), 0 0 0 4px var(--sec-bg), 0 0 0 5px var(--s-gilt-2);
+}
+.mk2-medal img { width: 100%; height: 100%; object-fit: contain; padding: 14%; }
+.mk2-name h2 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.mk2-name h2 a { color: inherit; text-decoration: none; }
+.mk2-name h2 a:hover { text-decoration: underline; text-decoration-color: var(--s-gilt); text-underline-offset: 0.2em; }
+.mk2-name p { margin: 0.25rem 0 0; color: var(--s-soft); }
+
+/* rows take two colours in turn: the shop's tint, then the shop's own colour */
+.mk2-rows { max-width: 76rem; margin-inline: auto; box-shadow: 0 0 0 1px var(--s-line); }
+.mk2-row {
+  --row-bg: var(--row-a); --row-ink: var(--s-ink);
+  position: relative; isolation: isolate; padding: clamp(0.75rem, 2vw, 1.5rem); background: var(--row-bg); color: var(--row-ink);
+}
+.mk2-row:nth-child(even) { --row-bg: var(--row-b); --row-ink: var(--pc-on-accent); }
+.mk2-row::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--s-noise); background-size: 160px; opacity: 0.08; mix-blend-mode: overlay;
+}
+.mk2-row:nth-child(even)::before { opacity: var(--s-grain); mix-blend-mode: normal; }
+
+.mk2-track {
+  --per: 1.7; --gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  display: flex; gap: var(--gap); margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+@media (min-width: 40rem) { .mk2-track { --per: 3.2; } }
+@media (min-width: 70rem) { .mk2-track { --per: 4.2; } }
+.mk2-item { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); min-width: 0; scroll-snap-align: start; }
+.mk2-link { display: block; color: inherit; text-decoration: none; }
+.mk2-link img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; box-sizing: border-box;
+  padding: 0.5rem; border: 1px solid var(--s-line); border-radius: 0.125rem; background: var(--s-paper);
+  transition: translate 0.7s var(--s-ease), box-shadow 0.7s var(--s-ease);
+}
+.mk2-link:hover img { translate: 0 -5px; box-shadow: 0 24px 36px -22px var(--s-shadow); }
+.mk2-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  padding: 0.875rem 0.125rem 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em;
+}
+.mk2-price { display: block; padding: 0.25rem 0.125rem 0; font-size: 1.1875rem; font-weight: 600; }
+.mk2-buy {
+  display: flex; align-items: center; justify-content: center; min-height: 2.75rem; margin: 0.625rem 0.125rem 0;
+  border-radius: var(--pc-radius); background: var(--s-gold); color: var(--s-on-gold); font-weight: 600; text-decoration: none;
+  transition: filter 0.3s, transform 0.4s var(--s-ease);
+}
+.mk2-buy:hover, .mk2-buy:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
+
+.mk2-arrow {
+  position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; translate: 0 -50%;
+  border: 1px solid var(--s-gilt-2); border-radius: 50%; background: var(--s-paper); color: var(--s-ink); box-shadow: 0 14px 28px -12px var(--s-shadow);
+  transition: background-color 0.3s, color 0.3s, scale 0.4s var(--s-ease);
+}
+.mk2-arrow[hidden] { display: none; }
+.mk2-arrow--prev { left: 0.375rem; }
+.mk2-arrow--next { right: 0.375rem; }
+.mk2-arrow:hover { background: var(--pc-accent); color: var(--pc-on-accent); scale: 1.08; }
+
+.mk2-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; max-width: 76rem; margin: 1.25rem auto 0; }
+.mk2-all { color: var(--s-gilt-text); font-size: 1.0625rem; font-weight: 550; text-decoration: none; }
+.mk2-all:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.mk2-report { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--s-soft); font-size: 0.875rem; text-decoration: none; }
+.mk2-report:hover { color: var(--s-ink); text-decoration: underline; }
+
+/* ---------- nothing found, more pages ---------- */
+.mk2-empty { display: grid; justify-items: center; gap: 0.75rem; padding: clamp(3rem, 8vw, 6rem) var(--s-gut) clamp(4rem, 9vw, 7rem); text-align: center; }
+.mk2-empty .icon { color: var(--s-gilt); }
+.mk2-empty h2 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem); font-weight: 700; letter-spacing: -0.03em; }
+.mk2-empty p { margin: 0; max-width: 34rem; color: var(--s-soft); }
+.mk2-pages { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 2.5rem var(--s-gut) 4rem; color: var(--s-soft); }
+
+/* ---------- movement, only when the visitor has not asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mk2-cover__in > * { animation: s2-rise 1s var(--s-ease) both; }
+  .mk2-cover__in > :nth-child(2) { animation-delay: 0.1s; }
+  .mk2-cover__in > :nth-child(3) { animation-delay: 0.2s; }
+  .mk2-cover__in > :nth-child(4) { animation-delay: 0.3s; }
+  .mk2-cover__in > :nth-child(5) { animation-delay: 0.4s; }
+  .mk2-cover__in > :nth-child(6) { animation-delay: 0.5s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk2-link img, .mk2-chip, .mk2-buy { transition: none; }
+  .mk2-link:hover img { translate: none; }
+}
