@@ -415,8 +415,17 @@
       slide.finished.then(next, function () {});
     }
 
-    // Hovering, focus, a hidden tab or the row being off screen each hold the
-    // glide where it is; letting go carries on from the same spot.
+    // A pointer or a finger holds the row for a moment only: it moves again 3s
+    // later even if the pointer stays put (a tap never sends mouseleave).
+    var resume = null;
+    function pauseBriefly() {
+      clearTimeout(resume);
+      hold("hover", true);
+      resume = setTimeout(function () { hold("hover", false); }, 3000);
+    }
+
+    // Hovering, keyboard focus, a hidden tab or the row being off screen each
+    // hold the glide where it is; letting go carries on from the same spot.
     function hold(name, on) {
       holds[name] = on;
       if (!drift) return;
@@ -490,13 +499,16 @@
     inner.addEventListener("mouseenter", function () {
       paused = true;
       scheduleAutoplay();
-      hold("hover", true);
+      pauseBriefly();
     });
+    // A click or tap (card, arrow, swipe) starts the 3s again.
+    inner.addEventListener("pointerdown", pauseBriefly);
     inner.addEventListener("mouseleave", function () {
       paused = false;
       hover = -1;
       render();
       scheduleAutoplay();
+      clearTimeout(resume);
       hold("hover", false);
     });
     inner.addEventListener("focusin", function (event) {
