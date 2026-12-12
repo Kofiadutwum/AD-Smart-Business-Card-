@@ -9,35 +9,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: apps/accounts/forms.py:18 apps/dashboard/forms.py:50
+#: apps/accounts/forms.py:19 apps/dashboard/forms.py:53
 msgid "Full name"
 msgstr "姓名"
 
-#: apps/accounts/forms.py:19 apps/accounts/forms.py:61 apps/accounts/forms.py:67 apps/cards/models.py:46 apps/dashboard/forms.py:55 templates/dashboard/settings.html:16
+#: apps/accounts/forms.py:20 apps/accounts/forms.py:62 apps/accounts/forms.py:68 apps/cards/models.py:46 apps/dashboard/forms.py:58 templates/dashboard/settings.html:16
 msgid "Email address"
 msgstr "电子邮箱"
 
-#: apps/accounts/forms.py:21 apps/accounts/forms.py:171
+#: apps/accounts/forms.py:22 apps/accounts/forms.py:172
 msgid "Mobile number"
 msgstr "手机号码"
 
-#: apps/accounts/forms.py:22
+#: apps/accounts/forms.py:23
 msgid "We use it only to reach you about orders and delivery."
 msgstr "仅用于就订单和配送与您联系。"
 
-#: apps/accounts/forms.py:26 apps/accounts/forms.py:62 templates/dashboard/settings.html:21
+#: apps/accounts/forms.py:27 apps/accounts/forms.py:63 templates/dashboard/settings.html:21
 msgid "Password"
 msgstr "密码"
 
-#: apps/accounts/forms.py:28
+#: apps/accounts/forms.py:29
 msgid "At least 8 characters. Avoid common words and all-number passwords."
 msgstr "至少 8 个字符。请避免使用常见单词或纯数字密码。"
 
-#: apps/accounts/forms.py:31
+#: apps/accounts/forms.py:32
 msgid "I accept the Terms of Service and Privacy Policy"
 msgstr "我接受服务条款和隐私政策"
 
-#: apps/accounts/forms.py:32
+#: apps/accounts/forms.py:33
 msgid "You need to accept the terms to create an account."
 msgstr "您需要接受条款才能创建账户。"
 
@@ -45,35 +45,35 @@ msgstr "您需要接受条款才能创建账户。"
 msgid "That email already has an account. Sign in instead."
 msgstr "该邮箱已有账户，请直接登录。"
 
-#: apps/accounts/forms.py:63
+#: apps/accounts/forms.py:64
 msgid "Keep me signed in"
 msgstr "保持登录"
 
-#: apps/accounts/forms.py:72
+#: apps/accounts/forms.py:73
 msgid "6-digit code"
 msgstr "6 位验证码"
 
-#: apps/accounts/forms.py:74
+#: apps/accounts/forms.py:75
 msgid "Enter the 6 digits from the email."
 msgstr "请输入邮件中的 6 位数字。"
 
-#: apps/accounts/forms.py:77 apps/accounts/forms.py:119
+#: apps/accounts/forms.py:78 apps/accounts/forms.py:120
 msgid "New password"
 msgstr "新密码"
 
-#: apps/accounts/forms.py:79 apps/accounts/forms.py:121
+#: apps/accounts/forms.py:80 apps/accounts/forms.py:122
 msgid "Confirm new password"
 msgstr "确认新密码"
 
-#: apps/accounts/forms.py:85 apps/accounts/forms.py:137
+#: apps/accounts/forms.py:86 apps/accounts/forms.py:138
 msgid "The two passwords do not match."
 msgstr "两次输入的密码不一致。"
 
-#: apps/accounts/forms.py:117 apps/accounts/forms.py:149
+#: apps/accounts/forms.py:118 apps/accounts/forms.py:150
 msgid "Current password"
 msgstr "当前密码"
 
-#: apps/accounts/forms.py:131 apps/accounts/forms.py:166
+#: apps/accounts/forms.py:132 apps/accounts/forms.py:167
 msgid "That is not your current password."
 msgstr "这不是您当前的密码。"
 
@@ -229,7 +229,7 @@ msgstr "名片上显示企业标志"
 msgid "Background image, button style, icon layout"
 msgstr "背景图片、按钮样式、图标布局"
 
-#: apps/billing/models.py:151 apps/dashboard/forms.py:62
+#: apps/billing/models.py:151 apps/dashboard/forms.py:65
 msgid "Remove “Powered by AD Smart”"
 msgstr "移除“由 AD Smart 提供技术支持”"
 
@@ -353,7 +353,7 @@ msgstr "您的收据 %(number)s"
 msgid "Plans are not set up yet. Please contact support."
 msgstr "套餐尚未设置，请联系客服。"
 
-#: apps/billing/views.py:87 apps/dashboard/views.py:191
+#: apps/billing/views.py:87 apps/dashboard/views.py:194
 msgid "Please tick the box to accept the Terms and Refund Policy before paying."
 msgstr "付款前，请勾选复选框以接受条款和退款政策。"
 
@@ -378,7 +378,7 @@ msgstr[0] "在 %(plan)s 增加 %(added)d 人，%(months_left)s"
 msgid "Upgrade to %(plan)s for %(months_left)s"
 msgstr "升级至 %(plan)s，%(months_left)s"
 
-#: apps/billing/views.py:127 apps/dashboard/views.py:201 apps/nfc/views.py:266
+#: apps/billing/views.py:127 apps/dashboard/views.py:204 apps/nfc/views.py:266
 #, python-format
 msgid "%(reason)s You have not been charged."
 msgstr "%(reason)s 您未被扣费。"
@@ -473,11 +473,11 @@ msgstr "电话号码"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: apps/cards/models.py:49 apps/cards/models.py:347 apps/dashboard/forms.py:56 apps/nfc/forms.py:30 templates/cards/_contact.html:15 templates/cards/_contact.html:51
+#: apps/cards/models.py:49 apps/cards/models.py:347 apps/dashboard/forms.py:59 apps/nfc/forms.py:31 templates/cards/_contact.html:15 templates/cards/_contact.html:51
 msgid "Website"
 msgstr "网站"
 
-#: apps/cards/models.py:50 apps/dashboard/forms.py:57
+#: apps/cards/models.py:50 apps/dashboard/forms.py:60
 msgid "Physical address"
 msgstr "地址"
 
@@ -489,7 +489,7 @@ msgstr "Ghana Post GPS"
 msgid "Map location"
 msgstr "地图位置"
 
-#: apps/cards/models.py:53 apps/dashboard/forms.py:53
+#: apps/cards/models.py:53 apps/dashboard/forms.py:56
 msgid "Short bio"
 msgstr "个人简介"
 
@@ -585,7 +585,7 @@ msgstr "点击社交媒体"
 msgid "Location click"
 msgstr "点击位置"
 
-#: apps/cards/models.py:392 apps/dashboard/views.py:359
+#: apps/cards/models.py:392 apps/dashboard/views.py:362
 msgid "Direct link"
 msgstr "直接链接"
 
@@ -609,7 +609,7 @@ msgstr "欺诈或骗局"
 msgid "Offensive content"
 msgstr "冒犯性内容"
 
-#: apps/cards/models.py:433 apps/dashboard/forms.py:299 apps/support/models.py:17 templates/cards/business.html:67 templates/marketing/shops.html:36
+#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:119 templates/marketing/shops.html:36
 msgid "Other"
 msgstr "其他"
 
@@ -666,25 +666,25 @@ msgstr "此名片的链接已印在 NFC 卡片上，因此无法再更改。"
 msgid "That link is already taken."
 msgstr "该链接已被占用。"
 
-#: apps/cards/views.py:135 apps/cards/views.py:159
+#: apps/cards/views.py:136 apps/cards/views.py:160
 #, python-format
 msgid "Thank you. %(name)s has your details."
 msgstr "谢谢。%(name)s 已收到您的信息。"
 
-#: apps/cards/views.py:144
+#: apps/cards/views.py:145
 msgid "You have already sent your details. Try again in an hour."
 msgstr "您已发送过信息，请一小时后再试。"
 
-#: apps/cards/views.py:153
+#: apps/cards/views.py:154
 #, python-format
 msgid "%(name)s shared their details with you"
 msgstr "%(name)s 与您分享了联系方式"
 
-#: apps/cards/views.py:307
+#: apps/cards/views.py:321
 msgid "You have sent several reports already. Try again later."
 msgstr "您已多次提交举报，请稍后再试。"
 
-#: apps/cards/views.py:317
+#: apps/cards/views.py:331
 msgid "Thank you. Our support team will review this card."
 msgstr "谢谢。我们的客服团队会审核这张名片。"
 
@@ -724,7 +724,7 @@ msgstr "每张 %(price)s"
 msgid "%(price)s per person a year"
 msgstr "每人每年 %(price)s"
 
-#: apps/accounts/forms.py:177 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
+#: apps/accounts/forms.py:178 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
 msgid "Your name"
 msgstr "您的姓名"
 
@@ -758,7 +758,7 @@ msgstr "%(count)d 张 NFC 卡片"
 msgid "%(count)d NFC cards"
 msgstr "%(count)d 张 NFC 卡片"
 
-#: apps/core/jsstrings.py:30 apps/nfc/forms.py:17 templates/marketing/nfc.html:39 templates/nfc/detail.html:83
+#: apps/core/jsstrings.py:30 apps/nfc/forms.py:18 templates/marketing/nfc.html:39 templates/nfc/detail.html:83
 msgid "Free"
 msgstr "免费"
 
@@ -792,184 +792,184 @@ msgstr "您的名片已停用"
 msgid "Your card details will be deleted soon"
 msgstr "您的名片信息即将被删除"
 
-#: apps/core/utils.py:113
+#: apps/core/utils.py:117
 msgid "Enter a phone number."
 msgstr "请输入电话号码。"
 
-#: apps/core/utils.py:123
+#: apps/core/utils.py:127
 msgid "A Ghanaian number has 10 digits, for example 024 412 3456."
 msgstr "加纳号码为 10 位数字，例如 024 412 3456。"
 
-#: apps/core/utils.py:128
+#: apps/core/utils.py:134
 msgid "Enter a Ghanaian number such as 024 412 3456, or an international number starting with +."
 msgstr "请输入加纳号码（如 024 412 3456），或以 + 开头的国际号码。"
 
-#: apps/core/utils.py:189
+#: apps/core/utils.py:198
 #, python-format
 msgid "That image is larger than %(mb)d MB."
 msgstr "该图片超过 %(mb)d MB。"
 
-#: apps/core/utils.py:227
+#: apps/core/utils.py:247
 msgid "That SVG file could not be read."
 msgstr "无法读取该 SVG 文件。"
 
-#: apps/core/utils.py:233
+#: apps/core/utils.py:253
 msgid "That file is not an SVG image."
 msgstr "该文件不是 SVG 图片。"
 
-#: apps/core/utils.py:261
+#: apps/core/utils.py:281
 msgid "Design files can be up to 10 MB."
 msgstr "设计文件最大 10 MB。"
 
-#: apps/core/utils.py:273 apps/core/utils.py:275
+#: apps/core/utils.py:293 apps/core/utils.py:295
 msgid "Upload a JPG, PNG, WebP, SVG or PDF file."
 msgstr "请上传 JPG、PNG、WebP、SVG 或 PDF 文件。"
 
-#: apps/dashboard/forms.py:24
+#: apps/dashboard/forms.py:27
 msgid "Profile photo"
 msgstr "头像"
 
-#: apps/dashboard/forms.py:26
+#: apps/dashboard/forms.py:29
 msgid "Remove photo"
 msgstr "移除照片"
 
-#: apps/dashboard/forms.py:27
+#: apps/dashboard/forms.py:30
 msgid "Business logo"
 msgstr "企业标志"
 
-#: apps/dashboard/forms.py:27
+#: apps/dashboard/forms.py:30
 msgid "PNG with a transparent background works best."
 msgstr "背景透明的 PNG 效果最佳。"
 
-#: apps/dashboard/forms.py:28
+#: apps/dashboard/forms.py:31
 msgid "Remove logo"
 msgstr "移除标志"
 
-#: apps/dashboard/forms.py:29
+#: apps/dashboard/forms.py:32
 msgid "Background image"
 msgstr "背景图片"
 
-#: apps/dashboard/forms.py:30
+#: apps/dashboard/forms.py:33
 msgid "Remove background"
 msgstr "移除背景"
 
-#: apps/dashboard/forms.py:32 templates/dashboard/editor.html:116
+#: apps/dashboard/forms.py:35 templates/dashboard/editor.html:116
 msgid "Card colour"
 msgstr "名片颜色"
 
-#: apps/dashboard/forms.py:35 templates/dashboard/editor.html:121
+#: apps/dashboard/forms.py:38 templates/dashboard/editor.html:121
 msgid "Custom colour"
 msgstr "自定义颜色"
 
-#: apps/dashboard/forms.py:36
+#: apps/dashboard/forms.py:39
 msgid "Band colour"
 msgstr "色带颜色"
 
-#: apps/dashboard/forms.py:38
+#: apps/dashboard/forms.py:41
 msgid "Show on my public card"
 msgstr "显示在我的公开名片上"
 
-#: apps/dashboard/forms.py:125
+#: apps/dashboard/forms.py:128
 msgid "Use the format GA-123-4567."
 msgstr "请使用 GA-123-4567 格式。"
 
-#: apps/dashboard/forms.py:131 apps/dashboard/forms.py:137
+#: apps/dashboard/forms.py:134 apps/dashboard/forms.py:140
 msgid "Choose a colour."
 msgstr "请选择颜色。"
 
-#: apps/dashboard/forms.py:215 templates/dashboard/editor.html:208 templates/dashboard/home.html:34 templates/dashboard/share.html:17
+#: apps/dashboard/forms.py:218 templates/dashboard/editor.html:208 templates/dashboard/home.html:34 templates/dashboard/share.html:17
 msgid "Your card link"
 msgstr "您的名片链接"
 
-#: apps/dashboard/forms.py:216
+#: apps/dashboard/forms.py:219
 msgid "3 to 40 lowercase letters, numbers and hyphens."
 msgstr "3 到 40 个小写字母、数字或连字符。"
 
-#: apps/dashboard/forms.py:229
+#: apps/dashboard/forms.py:232
 msgid "Full name on the new card"
 msgstr "新名片上的姓名"
 
-#: apps/dashboard/forms.py:230
+#: apps/dashboard/forms.py:233 apps/dashboard/forms.py:288 apps/dashboard/forms.py:330
 msgid "Position"
 msgstr "职位"
 
-#: apps/dashboard/views.py:133
+#: apps/dashboard/views.py:136
 msgid "Some details need fixing. Look for the messages in red."
 msgstr "部分信息需要修改，请查看红色提示。"
 
-#: apps/dashboard/views.py:233
+#: apps/dashboard/views.py:236
 #, python-format
 msgid "Your link is now /c/%(slug)s. The old link redirects here."
 msgstr "您的链接现为 /c/%(slug)s，旧链接会自动跳转到这里。"
 
-#: apps/dashboard/views.py:237
+#: apps/dashboard/views.py:240
 msgid "Enter a link between 3 and 40 characters."
 msgstr "请输入 3 到 40 个字符的链接。"
 
-#: apps/dashboard/views.py:257
+#: apps/dashboard/views.py:260
 #, python-format
 msgid "The %(plan)s plan includes %(limit)s social links. Upgrade for unlimited links."
 msgstr "%(plan)s 套餐包含 %(limit)s 个社交媒体链接。升级即可使用不限数量的链接。"
 
-#: apps/dashboard/views.py:263
+#: apps/dashboard/views.py:266
 #, python-format
 msgid "%(label)s added."
 msgstr "已添加 %(label)s。"
 
-#: apps/dashboard/views.py:281
+#: apps/dashboard/views.py:284
 msgid "Link removed."
 msgstr "已删除链接。"
 
-#: apps/dashboard/views.py:410
+#: apps/dashboard/views.py:413
 msgid "Contact removed."
 msgstr "已删除联系人。"
 
-#: apps/dashboard/views.py:433
+#: apps/dashboard/views.py:436
 #, python-format
 msgid "All %(limit)d place on your plan is in use. Switch off or delete a card you no longer need, or add people to your plan."
 msgid_plural "All %(limit)d places on your plan are in use. Switch off or delete a card you no longer need, or add people to your plan."
 msgstr[0] "您套餐中的 %(limit)d 个名额均已用完。请关闭或删除不再需要的名片，或为套餐增加人数。"
 
-#: apps/dashboard/views.py:441
+#: apps/dashboard/views.py:444
 msgid "New card created. Fill in the details."
 msgstr "已创建新名片，请填写信息。"
 
-#: apps/dashboard/views.py:455
+#: apps/dashboard/views.py:458
 msgid "Switch another card off first, or add people to your plan."
 msgstr "请先关闭另一张名片，或为套餐增加人数。"
 
-#: apps/dashboard/views.py:461
+#: apps/dashboard/views.py:464
 #, python-format
 msgid "%(name)s is now live."
 msgstr "%(name)s 的名片现已上线。"
 
-#: apps/dashboard/views.py:461
+#: apps/dashboard/views.py:464
 #, python-format
 msgid "%(name)s is now switched off."
 msgstr "%(name)s 的名片已关闭。"
 
-#: apps/dashboard/views.py:471
+#: apps/dashboard/views.py:474
 msgid "You need at least one card. Edit this one instead."
 msgstr "至少需要保留一张名片，请改为编辑这张。"
 
-#: apps/dashboard/views.py:475
+#: apps/dashboard/views.py:478
 #, python-format
 msgid "%(name)s's card was deleted. Its link will show that the card no longer exists."
 msgstr "已删除 %(name)s 的名片。其链接将显示该名片已不存在。"
 
-#: apps/dashboard/views.py:634
+#: apps/dashboard/views.py:653
 msgid "Account details saved."
 msgstr "账户信息已保存。"
 
-#: apps/dashboard/views.py:645
+#: apps/dashboard/views.py:664
 msgid "Type your email address exactly to confirm."
 msgstr "请准确输入您的邮箱地址以确认。"
 
-#: apps/dashboard/views.py:653
+#: apps/dashboard/views.py:672
 msgid "We received your account deletion request"
 msgstr "我们已收到您的账户删除申请"
 
-#: apps/dashboard/views.py:657
+#: apps/dashboard/views.py:676
 msgid "Your deletion request is recorded. Your data will be removed within 30 days."
 msgstr "已记录您的删除申请，您的数据将在 30 天内删除。"
 
@@ -1095,132 +1095,132 @@ msgstr "可以使用哪些付款方式？"
 msgid "MTN MoMo, Telecel Cash and AirtelTigo Money, plus Visa and Mastercard cards. Payments go through Paystack's secure checkout; we never see your card or wallet details."
 msgstr "支持 MTN MoMo、Telecel Cash 和 AirtelTigo Money，以及 Visa 和 Mastercard 银行卡。付款通过 Paystack 的安全支付页面完成，我们不会看到您的银行卡或钱包信息。"
 
-#: apps/nfc/forms.py:25
+#: apps/nfc/forms.py:26
 msgid "Name on the card"
 msgstr "名片上的姓名"
 
-#: apps/dashboard/forms.py:52 apps/nfc/forms.py:26
+#: apps/dashboard/forms.py:55 apps/nfc/forms.py:27
 msgid "Business name"
 msgstr "公司名称"
 
-#: apps/dashboard/forms.py:51 apps/nfc/forms.py:27
+#: apps/dashboard/forms.py:54 apps/nfc/forms.py:28
 msgid "Position / job title"
 msgstr "职位 / 头衔"
 
-#: apps/nfc/forms.py:28
+#: apps/nfc/forms.py:29
 msgid "Email on the card"
 msgstr "名片上的邮箱"
 
-#: apps/nfc/forms.py:29
+#: apps/nfc/forms.py:30
 msgid "Phone on the card"
 msgstr "名片上的电话"
 
-#: apps/nfc/forms.py:32
+#: apps/nfc/forms.py:33
 msgid "Logo"
 msgstr "标志"
 
-#: apps/nfc/forms.py:33
+#: apps/nfc/forms.py:34
 msgid "JPG, PNG, SVG or PDF up to 10 MB. We print from this file, so send the best quality you have."
 msgstr "JPG、PNG、SVG 或 PDF，最大 10 MB。我们按此文件印刷，请提供质量最高的版本。"
 
-#: apps/nfc/forms.py:36
+#: apps/nfc/forms.py:37
 msgid "Reference design (optional)"
 msgstr "参考设计（选填）"
 
-#: apps/nfc/forms.py:37
+#: apps/nfc/forms.py:38
 msgid "A card or style you like. JPG, PNG, SVG or PDF up to 10 MB."
 msgstr "您喜欢的名片或风格。JPG、PNG、SVG 或 PDF，最大 10 MB。"
 
-#: apps/nfc/forms.py:40
+#: apps/nfc/forms.py:41
 msgid "Describe the design you want"
 msgstr "描述您想要的设计"
 
-#: apps/nfc/forms.py:42
+#: apps/nfc/forms.py:43
 msgid "Colours, layout, what goes on the front and back."
 msgstr "颜色、版式，以及正反面的内容。"
 
-#: apps/nfc/forms.py:44
+#: apps/nfc/forms.py:45
 msgid "Anything else?"
 msgstr "还有其他要求吗？"
 
-#: apps/nfc/forms.py:47
+#: apps/nfc/forms.py:48
 msgid "Choose how you get your cards"
 msgstr "选择收货方式"
 
-#: apps/nfc/forms.py:49
+#: apps/nfc/forms.py:50
 msgid "Recipient’s name"
 msgstr "收件人姓名"
 
-#: apps/nfc/forms.py:51
+#: apps/nfc/forms.py:52
 msgid "Recipient’s phone"
 msgstr "收件人电话"
 
-#: apps/nfc/forms.py:52
+#: apps/nfc/forms.py:53
 msgid "Outside Ghana, include the country code, for example +44 7700 900123."
 msgstr "加纳以外的号码请带上国家区号，例如 +44 7700 900123。"
 
-#: apps/nfc/forms.py:54
+#: apps/core/jsstrings.py:33 apps/nfc/forms.py:55
 msgid "Country"
 msgstr "国家/地区"
 
-#: apps/nfc/forms.py:55
+#: apps/nfc/forms.py:56
 msgid "Street address"
 msgstr "街道地址"
 
-#: apps/nfc/forms.py:56
+#: apps/nfc/forms.py:57
 msgid "Town or city"
 msgstr "城镇或城市"
 
-#: apps/nfc/forms.py:57
+#: apps/nfc/forms.py:58
 msgid "Postcode / ZIP (if your country uses one)"
 msgstr "邮政编码（如所在国家使用）"
 
-#: apps/nfc/forms.py:59
+#: apps/nfc/forms.py:60
 msgid "Ghana Post GPS (optional)"
 msgstr "Ghana Post GPS（选填）"
 
-#: apps/nfc/forms.py:62
+#: apps/nfc/forms.py:63
 msgid "Landmark or directions"
 msgstr "地标或路线说明"
 
-#: apps/nfc/forms.py:65 templates/nfc/order.html:115
+#: apps/nfc/forms.py:66 templates/nfc/order.html:115
 msgid "Digital card plan"
 msgstr "电子名片套餐"
 
-#: apps/nfc/forms.py:66
+#: apps/nfc/forms.py:67
 msgid "NFC cards open your digital card, which needs an active plan. Buy both together here."
 msgstr "NFC 卡片会打开您的电子名片，而电子名片需要有效套餐。您可以在这里一并购买。"
 
-#: apps/nfc/forms.py:68 templates/billing/checkout.html:69
+#: apps/nfc/forms.py:69 templates/billing/checkout.html:69
 msgid "Promo code"
 msgstr "优惠码"
 
-#: apps/nfc/forms.py:70
+#: apps/nfc/forms.py:71
 msgid "I have read and accept the Refund Policy and Terms of Service"
 msgstr "我已阅读并接受退款政策和服务条款"
 
-#: apps/nfc/forms.py:71
+#: apps/nfc/forms.py:72
 msgid "Please accept the Refund Policy before paying."
 msgstr "付款前请先接受退款政策。"
 
-#: apps/nfc/forms.py:89
+#: apps/nfc/forms.py:90
 #, python-format
 msgid "Cards for %(name)s (/c/%(slug)s)"
 msgstr "%(name)s 的卡片（/c/%(slug)s）"
 
-#: apps/nfc/forms.py:115
+#: apps/nfc/forms.py:116
 msgid "Choose how many NFC cards you would like."
 msgstr "请选择需要的 NFC 卡片数量。"
 
-#: apps/nfc/forms.py:125
+#: apps/nfc/forms.py:126
 msgid "Needed for delivery."
 msgstr "配送所需。"
 
-#: apps/nfc/forms.py:142
+#: apps/nfc/forms.py:143
 msgid "What should we change?"
 msgstr "需要修改什么？"
 
-#: apps/nfc/forms.py:147
+#: apps/nfc/forms.py:148
 msgid "Why are you cancelling? (optional)"
 msgstr "取消原因（选填）"
 
@@ -1743,7 +1743,7 @@ msgstr "您的所有付款记录，每笔成功付款均可下载 PDF 收据。�
 msgid "Your payments"
 msgstr "您的付款"
 
-#: apps/dashboard/views.py:397 templates/billing/receipts.html:11
+#: apps/dashboard/views.py:400 templates/billing/receipts.html:11
 msgid "Date"
 msgstr "日期"
 
@@ -1856,7 +1856,7 @@ msgstr "联系 %(first)s"
 msgid "Call"
 msgstr "拨打电话"
 
-#: apps/cards/forms.py:23 apps/dashboard/views.py:397 apps/support/forms.py:18 templates/cards/_contact.html:12 templates/cards/_contact.html:45 templates/dashboard/leads.html:15 templates/dashboard/share.html:23 templates/support/contact.html:24
+#: apps/cards/forms.py:23 apps/dashboard/views.py:400 apps/support/forms.py:18 templates/cards/_contact.html:12 templates/cards/_contact.html:45 templates/dashboard/leads.html:15 templates/dashboard/share.html:23 templates/support/contact.html:24
 msgid "Email"
 msgstr "邮件"
 
@@ -1873,7 +1873,7 @@ msgstr "联系方式"
 msgid "About %(first)s"
 msgstr "关于 %(first)s"
 
-#: templates/cards/_card.html:41 templates/cards/business.html:163
+#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:266
 msgid "Social media"
 msgstr "社交媒体"
 
@@ -1882,7 +1882,7 @@ msgstr "社交媒体"
 msgid "Share your details with %(first)s"
 msgstr "与 %(first)s 分享您的联系方式"
 
-#: templates/cards/_card.html:58 templates/cards/business.html:180
+#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:283
 msgid "Leave empty"
 msgstr "请留空"
 
@@ -1898,11 +1898,11 @@ msgstr "显示二维码"
 msgid "Let someone scan this to open the card."
 msgstr "让对方扫描此码即可打开名片。"
 
-#: templates/cards/_card.html:76 templates/cards/business.html:195
+#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:295
 msgid "Powered by AD Smart"
 msgstr "由 AD Smart 提供技术支持"
 
-#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/report.html:7
+#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:298 templates/cards/report.html:7
 msgid "Report this card"
 msgstr "举报这张名片"
 
@@ -2079,7 +2079,7 @@ msgstr "概览"
 msgid "Edit card"
 msgstr "编辑名片"
 
-#: apps/dashboard/forms.py:61 templates/dashboard/_shell.html:34 templates/dashboard/analytics.html:63 templates/dashboard/links.html:6
+#: apps/dashboard/forms.py:64 templates/dashboard/_shell.html:34 templates/dashboard/analytics.html:63 templates/dashboard/links.html:6
 msgid "Social links"
 msgstr "社交链接"
 
@@ -2135,7 +2135,7 @@ msgstr "退出登录"
 msgid "<strong>Your card is a draft.</strong> Only you can see it. Choose a plan to give it its permanent link and switch it on."
 msgstr "<strong>您的名片目前是草稿。</strong>只有您自己能看到。选择套餐后即可获得永久链接并上线。"
 
-#: templates/dashboard/_status_banner.html:8 templates/dashboard/business.html:17 templates/dashboard/editor.html:185
+#: templates/dashboard/_status_banner.html:8 templates/dashboard/business.html:20 templates/dashboard/editor.html:185
 msgid "Choose a plan"
 msgstr "选择套餐"
 
@@ -2211,11 +2211,11 @@ msgstr "<strong>已开启的名片数量超出了您的套餐额度。</strong>�
 msgid "Your cards"
 msgstr "您的名片"
 
-#: apps/billing/models.py:246 apps/cards/models.py:256 apps/dashboard/views.py:397 templates/dashboard/cards.html:17
+#: apps/billing/models.py:246 apps/cards/models.py:256 apps/dashboard/views.py:400 templates/dashboard/cards.html:17
 msgid "Card"
 msgstr "名片"
 
-#: apps/dashboard/forms.py:224 templates/dashboard/cards.html:17
+#: apps/dashboard/forms.py:227 templates/dashboard/cards.html:17
 msgid "Link"
 msgstr "链接"
 
@@ -2223,15 +2223,15 @@ msgstr "链接"
 msgid "Actions"
 msgstr "操作"
 
-#: templates/dashboard/business.html:32 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "On"
 msgstr "开"
 
-#: templates/dashboard/business.html:32 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "Off"
 msgstr "关"
 
-#: templates/dashboard/business.html:68 templates/dashboard/cards.html:25
+#: templates/dashboard/business.html:88 templates/dashboard/cards.html:25
 msgid "Edit"
 msgstr "编辑"
 
@@ -2466,19 +2466,19 @@ msgstr "导出 CSV"
 msgid "Contacts received"
 msgstr "收到的联系人"
 
-#: apps/dashboard/forms.py:287 apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/dashboard/forms.py:287 apps/dashboard/forms.py:330 apps/dashboard/forms.py:402 apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Name"
 msgstr "姓名"
 
-#: apps/cards/forms.py:22 apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/cards/forms.py:22 apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Phone"
 msgstr "电话"
 
-#: apps/cards/forms.py:24 apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/cards/forms.py:24 apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Company"
 msgstr "公司"
 
-#: apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Came via"
 msgstr "来源"
 
@@ -3090,7 +3090,7 @@ msgstr "政策"
 msgid "Last updated 25 September 2026."
 msgstr "最后更新于 2026 年 9 月 25 日。"
 
-#: templates/cards/business.html:95 templates/marketing/_lightbox.html:5
+#: templates/cards/business.html:95 templates/cards/business_v2.html:147 templates/cards/business_v2.html:256 templates/marketing/_lightbox.html:5
 msgid "Close"
 msgstr "关闭"
 
@@ -3436,7 +3436,7 @@ msgstr "您的选择"
 msgid "You can edit or hide any detail on your card, download your contacts, and ask us to delete your account from Settings. We remove personal data within 30 days, except records we must keep for accounting."
 msgstr "您可以编辑或隐藏名片上的任何信息、下载联系人，并在“设置”中申请删除账户。我们会在 30 天内删除个人数据，但因会计需要必须保留的记录除外。"
 
-#: templates/cards/business.html:121 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
+#: templates/cards/business.html:121 templates/cards/business_v2.html:223 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
 msgid "Contact"
 msgstr "联系我们"
 
@@ -3893,7 +3893,7 @@ msgstr "<strong>加纳以外地区邮寄。</strong>该费用包含国际运输�
 msgid "5. Your digital card plan"
 msgstr "5. 您的电子名片套餐"
 
-#: templates/cards/business.html:207 templates/nfc/order.html:111
+#: templates/cards/business.html:207 templates/cards/business_v2.html:307 templates/nfc/order.html:111
 msgid "Your order"
 msgstr "您的订单"
 
@@ -3927,7 +3927,7 @@ msgstr "好的"
 msgid "Language"
 msgstr "语言"
 
-#: templates/dashboard/business.html:26 templates/dashboard/business_item.html:30 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
+#: templates/dashboard/business.html:41 templates/dashboard/business_item.html:35 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
 msgid "Save"
 msgstr "保存"
 
@@ -3943,7 +3943,7 @@ msgstr "货币"
 msgid "Digital and NFC business cards by AD Graphics. Designed, printed, encoded and tested in Ghana."
 msgstr "AD Graphics 出品的电子名片与 NFC 名片，在加纳设计、印刷、写入芯片并测试。"
 
-#: templates/partials/site_footer.html:13
+#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126 templates/partials/site_footer.html:13
 msgid "Product"
 msgstr "产品"
 
@@ -4240,11 +4240,11 @@ msgstr "© %(current_year)s AD Graphics。保留所有权利。"
 msgid "Prices in Ghana cedis. Payments by Paystack."
 msgstr "价格以加纳塞地计。由 Paystack 提供支付服务。"
 
-#: apps/accounts/forms.py:178
+#: apps/accounts/forms.py:179
 msgid "Company name for receipts"
 msgstr "收据上的公司名称"
 
-#: apps/accounts/forms.py:179
+#: apps/accounts/forms.py:180
 msgid "Company address for receipts"
 msgstr "收据上的公司地址"
 
@@ -4263,7 +4263,7 @@ msgstr "%(plan)s，再加 12 个月"
 msgid "%(plan)s, 12 months"
 msgstr "%(plan)s，12 个月"
 
-#: apps/cards/forms.py:25 apps/dashboard/views.py:397
+#: apps/cards/forms.py:25 apps/dashboard/views.py:400
 msgid "Message"
 msgstr "留言"
 
@@ -4423,75 +4423,75 @@ msgstr "国际快递至其他任何地区。"
 msgid "5–12 working days after dispatch"
 msgstr "发货后 5–12 个工作日"
 
-#: apps/dashboard/forms.py:32
+#: apps/dashboard/forms.py:35
 msgid "Custom"
 msgstr "自定义"
 
-#: apps/dashboard/forms.py:54
+#: apps/dashboard/forms.py:57
 msgid "WhatsApp number"
 msgstr "WhatsApp 号码"
 
-#: apps/dashboard/forms.py:58
+#: apps/dashboard/forms.py:61
 msgid "Ghana Post GPS address"
 msgstr "Ghana Post GPS 地址"
 
-#: apps/dashboard/forms.py:59
+#: apps/dashboard/forms.py:62
 msgid "Layout"
 msgstr "版式"
 
-#: apps/dashboard/forms.py:60
+#: apps/dashboard/forms.py:63
 msgid "Button style"
 msgstr "按钮样式"
 
-#: apps/dashboard/forms.py:63
+#: apps/dashboard/forms.py:66
 msgid "Let search engines show my card"
 msgstr "允许搜索引擎显示我的名片"
 
-#: apps/dashboard/forms.py:64
+#: apps/dashboard/forms.py:67
 msgid "Let visitors send me their details"
 msgstr "允许访客向我发送他们的联系方式"
 
-#: apps/dashboard/forms.py:65
+#: apps/dashboard/forms.py:68
 msgid "Card is visible to the public"
 msgstr "名片对公众可见"
 
-#: apps/dashboard/forms.py:68
+#: apps/dashboard/forms.py:71
 msgid "Up to 300 characters."
 msgstr "最多 300 个字符。"
 
-#: apps/dashboard/forms.py:69
+#: apps/dashboard/forms.py:72
 msgid "Can differ from your call number."
 msgstr "可以与您的通话号码不同。"
 
-#: apps/dashboard/forms.py:70
+#: apps/dashboard/forms.py:73
 msgid "For example GA-123-4567."
 msgstr "例如 GA-123-4567。"
 
-#: apps/dashboard/forms.py:71
+#: apps/dashboard/forms.py:74
 msgid "Off by default, so your card only reaches people you share it with."
 msgstr "默认关闭，这样您的名片只会被您分享给的人看到。"
 
-#: apps/dashboard/forms.py:197
+#: apps/dashboard/forms.py:200
 msgid "Phone number"
 msgstr "电话号码"
 
-#: apps/dashboard/forms.py:197
+#: apps/dashboard/forms.py:200
 msgid "Label"
 msgstr "标签"
 
-#: apps/dashboard/forms.py:200
+#: apps/dashboard/forms.py:203
 msgid "MTN, Telecel, Office…"
 msgstr "MTN、Telecel、办公室…"
 
-#: apps/dashboard/forms.py:224
+#: apps/dashboard/forms.py:227
 msgid "Platform"
 msgstr "平台"
 
-#: apps/dashboard/views.py:357
+#: apps/dashboard/views.py:360
 msgid "QR code scans"
 msgstr "二维码扫描"
 
-#: apps/dashboard/views.py:358
+#: apps/dashboard/views.py:361
 msgid "NFC taps"
 msgstr "NFC 轻触"
 
@@ -4511,11 +4511,11 @@ msgstr "AD Graphics 标志"
 msgid "Office"
 msgstr "办公室"
 
-#: apps/nfc/forms.py:18
+#: apps/nfc/forms.py:19
 msgid "shipping and delivery"
 msgstr "运输与配送"
 
-#: apps/nfc/forms.py:79
+#: apps/nfc/forms.py:80
 msgid "Choose a country"
 msgstr "选择国家/地区"
 
@@ -4620,11 +4620,11 @@ msgstr "Y年n月j日 H:i"
 msgid "j M, H:i"
 msgstr "n月j日 H:i"
 
-#: apps/core/dynamic_strings.py:51 apps/dashboard/views.py:340
+#: apps/core/dynamic_strings.py:51 apps/dashboard/views.py:343
 msgid "d M"
 msgstr "n月j日"
 
-#: apps/core/dynamic_strings.py:52 apps/dashboard/views.py:344
+#: apps/core/dynamic_strings.py:52 apps/dashboard/views.py:347
 msgid "M Y"
 msgstr "Y年n月"
 
@@ -4632,7 +4632,7 @@ msgstr "Y年n月"
 msgid "Digital business cards you share by link, QR code or NFC tap. Recipients save you to their phone in one tap, and you can update your details any time."
 msgstr "通过链接、二维码或 NFC 轻触分享的电子名片。对方一键即可存入手机，您也可以随时更新资料。"
 
-#: apps/marketing/views.py:169 templates/base.html:38
+#: apps/marketing/views.py:176 templates/base.html:38
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr "通过链接、二维码或 NFC 轻触分享您的联系方式。"
 
@@ -4802,122 +4802,122 @@ msgstr "展示产品的商家主页"
 msgid "What would you like to know?"
 msgstr "您想了解什么？"
 
-#: apps/cards/views.py:249
+#: apps/cards/views.py:263
 #, python-format
 msgid "Thank you. %(name)s has your enquiry."
 msgstr "谢谢。%(name)s 已收到您的咨询。"
 
-#: apps/cards/views.py:258
+#: apps/cards/views.py:272
 msgid "You have already sent an enquiry. Try again in an hour."
 msgstr "您已经发送过咨询了。请一小时后再试。"
 
-#: apps/cards/views.py:268
+#: apps/cards/views.py:282
 #, python-format
 msgid "New enquiry from %(name)s"
 msgstr "来自 %(name)s 的新咨询"
 
-#: apps/dashboard/forms.py:243
+#: apps/dashboard/forms.py:282
 msgid "Show my business page to everyone"
 msgstr "向所有人展示我的商家主页"
 
-#: apps/dashboard/forms.py:245
+#: apps/dashboard/forms.py:284
 msgid "Tagline"
 msgstr "宣传语"
 
-#: apps/dashboard/forms.py:246
+#: apps/dashboard/forms.py:285
 msgid "About your business"
 msgstr "关于您的业务"
 
-#: apps/dashboard/forms.py:247 templates/cards/business.html:127
+#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:227
 msgid "Opening hours"
 msgstr "营业时间"
 
-#: apps/dashboard/forms.py:250
+#: apps/dashboard/forms.py:292
 msgid "When it is on, an “Explore Business” button appears on your card."
 msgstr "开启后，您的名片上会出现“了解业务”按钮。"
 
-#: apps/dashboard/forms.py:252
+#: apps/dashboard/forms.py:294
 msgid "One short line under your business name."
 msgstr "显示在业务名称下方的一句简短介绍。"
 
-#: apps/dashboard/forms.py:253
+#: apps/dashboard/forms.py:295
 msgid "One line for each day or group of days, for example Mon–Fri 8am–6pm."
 msgstr "每天或每组日期写一行，例如：周一至周五 8:00–18:00。"
 
-#: apps/dashboard/forms.py:277
+#: apps/dashboard/forms.py:352 apps/dashboard/forms.py:392 templates/dashboard/business.html:79
 msgid "Picture"
 msgstr "图片"
 
-#: apps/dashboard/forms.py:287
+#: apps/dashboard/forms.py:402
 msgid "Price (optional)"
 msgstr "价格（选填）"
 
-#: apps/dashboard/forms.py:288 apps/dashboard/forms.py:329
+#: apps/dashboard/forms.py:403 apps/dashboard/forms.py:444
 msgid "Description (optional)"
 msgstr "描述（选填）"
 
-#: apps/dashboard/forms.py:291
+#: apps/dashboard/forms.py:406
 msgid "Write it the way you want it shown, for example GHS 120 or From GHS 50."
 msgstr "按您希望显示的方式填写，例如“GHS 120”或“GHS 50 起”。"
 
-#: apps/dashboard/forms.py:329
+#: apps/dashboard/forms.py:444
 msgid "Service"
 msgstr "服务"
 
-#: apps/dashboard/forms.py:335
+#: apps/dashboard/forms.py:450
 msgid "Stars (optional)"
 msgstr "星级（选填）"
 
-#: apps/dashboard/forms.py:342
+#: apps/dashboard/forms.py:457 apps/marketing/demo.py:189
 msgid "Customer name"
 msgstr "客户姓名"
 
-#: apps/dashboard/forms.py:342
+#: apps/dashboard/forms.py:457
 msgid "What they said"
 msgstr "客户的评价"
 
-#: apps/dashboard/forms.py:343
+#: apps/dashboard/forms.py:458
 msgid "Only add words your customer has agreed to share."
 msgstr "只添加客户同意分享的评价。"
 
-#: apps/dashboard/views.py:508
+#: apps/dashboard/views.py:520
 msgid "Business page saved."
 msgstr "商家主页已保存。"
 
-#: apps/dashboard/views.py:543
+#: apps/dashboard/views.py:558
 #, python-format
 msgid "You have used all %(limit)d places here. Remove one to add another."
 msgstr "这里的 %(limit)d 个名额已全部用完。请先删除一个再添加新的。"
 
-#: apps/dashboard/views.py:557 apps/dashboard/views.py:614
+#: apps/dashboard/views.py:573 apps/dashboard/views.py:633
 msgid "Saved."
 msgstr "已保存。"
 
-#: apps/dashboard/views.py:560
+#: apps/dashboard/views.py:576
 msgid "Add a product"
 msgstr "添加产品"
 
-#: apps/dashboard/views.py:560
+#: apps/dashboard/views.py:576
 msgid "Edit product"
 msgstr "编辑产品"
 
-#: apps/dashboard/views.py:561
+#: apps/dashboard/views.py:579
 msgid "Add a service"
 msgstr "添加服务"
 
-#: apps/dashboard/views.py:561
+#: apps/dashboard/views.py:579
 msgid "Edit service"
 msgstr "编辑服务"
 
-#: apps/dashboard/views.py:562
+#: apps/dashboard/views.py:580
 msgid "Add a customer review"
 msgstr "添加客户评价"
 
-#: apps/dashboard/views.py:562
+#: apps/dashboard/views.py:580
 msgid "Edit customer review"
 msgstr "编辑客户评价"
 
-#: apps/dashboard/views.py:583
+#: apps/dashboard/views.py:602
 msgid "Removed."
 msgstr "已删除。"
 
@@ -4925,116 +4925,116 @@ msgstr "已删除。"
 msgid "Explore Business"
 msgstr "了解业务"
 
-#: templates/cards/business.html:27
+#: templates/cards/business.html:27 templates/cards/business_v2.html:20
 msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
 msgstr "只有您能看到此页面。请在控制台中开启，让所有人都能看到。"
 
-#: templates/cards/business.html:44 templates/cards/business.html:177
+#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:40 templates/cards/business_v2.html:280
 msgid "Send an enquiry"
 msgstr "发送咨询"
 
-#: templates/cards/business.html:46 templates/cards/business.html:189
+#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:42 templates/cards/business_v2.html:292
 msgid "Contact card"
 msgstr "联系名片"
 
-#: templates/cards/business.html:48
+#: templates/cards/business.html:48 templates/cards/business_v2.html:33
 msgid "Share this page"
 msgstr "分享此页面"
 
-#: templates/cards/business.html:115
+#: templates/cards/business.html:115 templates/cards/business_v2.html:217
 msgid "About us"
 msgstr "关于我们"
 
-#: templates/cards/business.html:58 templates/dashboard/business.html:47
+#: templates/cards/business.html:58 templates/cards/business_v2.html:108 templates/cards/business_v2.html:245 templates/dashboard/business.html:62
 msgid "Products"
 msgstr "产品"
 
-#: templates/cards/business.html:134 templates/dashboard/business.html:47
+#: templates/cards/business.html:134 templates/cards/business_v2.html:169 templates/dashboard/business.html:62
 msgid "Services"
 msgstr "服务"
 
-#: templates/cards/business.html:148
+#: templates/cards/business.html:148 templates/cards/business_v2.html:193
 msgid "What customers say"
 msgstr "客户评价"
 
-#: templates/cards/business.html:152
+#: templates/cards/_review.html:2 templates/cards/business.html:152
 #, python-format
 msgid "%(rating)s out of 5 stars"
 msgstr "5 星中的 %(rating)s 星"
 
-#: templates/cards/business.html:183
+#: templates/cards/business.html:183 templates/cards/business_v2.html:286
 msgid "Send enquiry"
 msgstr "发送咨询"
 
-#: templates/dashboard/_shell.html:35 templates/dashboard/business.html:6
+#: templates/dashboard/_shell.html:35 templates/dashboard/business.html:9
 msgid "Business page"
 msgstr "商家主页"
 
-#: templates/dashboard/business.html:2
+#: templates/dashboard/business.html:5
 #, python-format
 msgid "Business page · %(SITE_NAME)s"
 msgstr "商家主页 · %(SITE_NAME)s"
 
-#: templates/dashboard/business.html:7
+#: templates/dashboard/business.html:10
 msgid "A page for your business with your products, services and a way for customers to contact you."
 msgstr "为您的业务打造一个页面，展示产品和服务，并让客户方便地联系您。"
 
-#: templates/dashboard/business.html:9
+#: templates/dashboard/business.html:12
 msgid "View page"
 msgstr "查看页面"
 
-#: templates/dashboard/business.html:9
+#: templates/dashboard/business.html:12
 msgid "Preview page"
 msgstr "预览页面"
 
-#: templates/dashboard/business.html:15
+#: templates/dashboard/business.html:18
 msgid "Business pages come with Professional and Business"
 msgstr "Professional 和 Business 套餐包含商家主页"
 
-#: templates/dashboard/business.html:22
+#: templates/dashboard/business.html:25
 msgid "Page details"
 msgstr "页面详情"
 
-#: templates/dashboard/business.html:30
+#: templates/dashboard/business.html:45
 msgid "Your page link"
 msgstr "您的页面链接"
 
-#: templates/dashboard/business.html:40
+#: templates/dashboard/business.html:55
 msgid "Your page uses the logo from your card, or your photo if you have no logo. Change it under Edit card."
 msgstr "您的页面会使用名片上的标志；如果没有标志，则使用您的照片。可在“编辑名片”中更改。"
 
-#: templates/dashboard/business.html:47
+#: templates/dashboard/business.html:62
 msgid "Customer reviews"
 msgstr "客户评价"
 
-#: templates/dashboard/business.html:48
+#: templates/dashboard/business.html:63
 #, python-format
 msgid "%(used)s of %(limit)s used"
 msgstr "已用 %(used)s / %(limit)s"
 
-#: templates/dashboard/business.html:52
+#: templates/dashboard/business.html:69
 #, python-format
 msgid "Your plan shows the first %(limit)s products on your page."
 msgstr "您的套餐在页面上展示前 %(limit)s 件产品。"
 
-#: templates/dashboard/business.html:69
+#: templates/dashboard/business.html:89
 msgid "Remove this?"
 msgstr "要删除吗？"
 
-#: templates/components/passkeys.html:14 templates/dashboard/business.html:69 templates/dashboard/business_item.html:16 templates/dashboard/business_item.html:22
+#: templates/components/passkeys.html:14 templates/dashboard/business.html:89 templates/dashboard/business_item.html:19 templates/dashboard/business_item.html:25
 msgid "Remove"
 msgstr "删除"
 
-#: templates/dashboard/business.html:77
+#: templates/dashboard/business.html:97
 #, python-format
 msgid "You have used all %(limit)s places here. Remove one to add another."
 msgstr "这里的 %(limit)s 个名额已全部用完。请先删除一个再添加新的。"
 
-#: templates/cards/business.html:204 templates/dashboard/business.html:79
+#: templates/cards/business.html:204 templates/cards/business_v2.html:304 templates/dashboard/business.html:99
 msgid "Add"
 msgstr "添加"
 
-#: templates/dashboard/business_item.html:7
+#: templates/dashboard/business_item.html:10
 msgid "Back to your business page"
 msgstr "返回商家主页"
 
@@ -5197,11 +5197,11 @@ msgstr "如果这不是您的请求，请立即回复此邮件或通过 WhatsApp
 msgid "Lost access to that email too? <a href=\"%(url_1)s\">Contact support</a> and we will help you get back in."
 msgstr "也无法访问该邮箱了？<a href=\"%(url_1)s\">联系客服</a>，我们会帮您重新登录。"
 
-#: apps/accounts/forms.py:98
+#: apps/accounts/forms.py:99
 msgid "Phone number on your account"
 msgstr "您账户的手机号码"
 
-#: apps/accounts/forms.py:102
+#: apps/accounts/forms.py:103
 msgid "One-time password from support"
 msgstr "客服提供的一次性密码"
 
@@ -5250,7 +5250,7 @@ msgstr "我们的客服团队已给您一个一次性密码。请连同您账户
 msgid "They gave you a one-time password by phone. Enter it with your phone number at %(link)s to choose a new password. It works once, within %(hours)s hours."
 msgstr "他们已通过电话给了您一个一次性密码。请在 %(link)s 输入该密码和您的手机号码，以设置新密码。该密码只能使用一次，有效期 %(hours)s 小时。"
 
-#: apps/accounts/forms.py:147
+#: apps/accounts/forms.py:148
 msgid "New email address"
 msgstr "新的电子邮箱地址"
 
@@ -5368,7 +5368,7 @@ msgstr "预制名片，%(plan)s套餐功能，更新时付费（门店售出）"
 msgid "Card updates for 12 months"
 msgstr "名片 12 个月内的更新"
 
-#: apps/dashboard/views.py:217
+#: apps/dashboard/views.py:220
 msgid "The changes that were waiting have been thrown away."
 msgstr "等待中的修改已被丢弃。"
 
@@ -5438,7 +5438,7 @@ msgstr "此卡未开启修改自动付款。"
 msgid "Automatic payment for changes is off. You can still pay by hand whenever you change this card."
 msgstr "修改自动付款已关闭。每次修改此卡时，您仍可自行付款。"
 
-#: apps/dashboard/views.py:184
+#: apps/dashboard/views.py:187
 #, python-format
 msgid "Your card (%(card)s) was declined. You have not been charged. You can pay another way below."
 msgstr "您的银行卡（%(card)s）被拒绝。未向您扣款。您可以在下方选择其他方式付款。"
@@ -5518,53 +5518,53 @@ msgstr "您好 %(shop)s，我想购买 %(product)s（%(price)s）。%(link)s"
 msgid "Hi %(shop)s, I would like to buy %(product)s. %(link)s"
 msgstr "您好 %(shop)s，我想购买 %(product)s。%(link)s"
 
-#: apps/dashboard/forms.py:244
+#: apps/dashboard/forms.py:283
 msgid "List my shop in the AD Smart marketplace"
 msgstr "在 AD Smart 商城展示我的店铺"
 
-#: apps/dashboard/forms.py:251
+#: apps/dashboard/forms.py:293
 msgid "Shoppers can find your products on our shops page and our home page, and message you on WhatsApp. Untick it to stay out."
 msgstr "买家可以在我们的店铺页和首页找到您的商品，并通过 WhatsApp 联系您。取消勾选即可不参与。"
 
-#: apps/dashboard/forms.py:287
+#: apps/dashboard/forms.py:402
 msgid "Category"
 msgstr "分类"
 
-#: apps/dashboard/forms.py:292
+#: apps/dashboard/forms.py:407
 msgid "Where shoppers find it in the marketplace."
 msgstr "买家在商城中找到它的位置。"
 
-#: templates/dashboard/business.html:34
+#: templates/dashboard/business.html:49
 msgid "Our team has hidden your shop from the marketplace. Contact support if you think this is a mistake."
 msgstr "我们的团队已将您的店铺从商城中隐藏。如果您认为这是误操作，请联系客服。"
 
-#: templates/dashboard/business.html:35
+#: templates/dashboard/business.html:50
 msgid "Listed in the marketplace"
 msgstr "已在商城展示"
 
-#: templates/dashboard/business.html:35
+#: templates/dashboard/business.html:50
 msgid "View the marketplace"
 msgstr "查看商城"
 
-#: templates/dashboard/business.html:36
+#: templates/dashboard/business.html:51
 msgid "Your shop joins the marketplace as soon as your page is on."
 msgstr "您的页面开启后，店铺会立即加入商城。"
 
-#: templates/dashboard/business.html:37
+#: templates/dashboard/business.html:52
 msgid "Not in the marketplace"
 msgstr "未加入商城"
 
-#: templates/dashboard/business.html:39
+#: templates/dashboard/business.html:54
 #, python-format
 msgid "Last 30 days: %(views)s page visits, %(products)s products opened, %(buys)s WhatsApp buy taps, %(enquiries)s enquiries."
 msgstr "最近 30 天：页面访问 %(views)s 次，商品被打开 %(products)s 次，“购买”被点击 %(buys)s 次，咨询 %(enquiries)s 条。"
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:83
 #, python-format
 msgid "%(views)s opened, %(buys)s WhatsApp taps in 30 days"
 msgstr "30 天内被打开 %(views)s 次，WhatsApp 点击 %(buys)s 次"
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:83
 msgid "Hidden by our team"
 msgstr "已被我们的团队隐藏"
 
@@ -5617,7 +5617,7 @@ msgstr "搜索"
 msgid "AD Smart does not take payment or deliver. You deal with the seller directly, so check the product and agree the price before you pay."
 msgstr "AD Smart 不代收款项，也不负责配送。您直接与卖家交易，请在付款前核实商品并商定价格。"
 
-#: templates/cards/business.html:65 templates/marketing/shops.html:29 templates/marketing/shops.html:31
+#: templates/cards/business.html:65 templates/cards/business_v2.html:117 templates/marketing/shops.html:29 templates/marketing/shops.html:31
 msgid "Categories"
 msgstr "分类"
 
@@ -5653,7 +5653,7 @@ msgstr "使用 Professional 或 Business 套餐的商家，页面开启后会显
 msgid "Pages"
 msgstr "页码"
 
-#: templates/marketing/shops.html:94
+#: templates/cards/business_v2.html:173 templates/marketing/shops.html:94
 msgid "Previous"
 msgstr "上一页"
 
@@ -5662,7 +5662,7 @@ msgstr "上一页"
 msgid "Page %(number)s of %(total)s"
 msgstr "第 %(number)s 页，共 %(total)s 页"
 
-#: templates/marketing/shops.html:96
+#: templates/cards/business_v2.html:183 templates/marketing/shops.html:96
 msgid "Next"
 msgstr "下一页"
 
@@ -5670,7 +5670,7 @@ msgstr "下一页"
 msgid "Shops"
 msgstr "店铺"
 
-#: templates/cards/business.html:85 templates/marketing/shops.html:65
+#: templates/cards/business.html:85 templates/cards/business_v2.html:137 templates/marketing/shops.html:65
 msgid "Buy"
 msgstr "购买"
 
@@ -5679,60 +5679,60 @@ msgstr "购买"
 msgid "Hi %(shop)s, I would like to order:"
 msgstr "您好 %(shop)s，我想订购："
 
-#: templates/cards/business.html:59
+#: templates/cards/business.html:59 templates/cards/business_v2.html:111
 msgid "Search this shop"
 msgstr "在本店中搜索"
 
-#: templates/cards/business.html:66
+#: templates/cards/business.html:66 templates/cards/business_v2.html:118 templates/cards/business_v2.html:244
 msgid "All"
 msgstr "全部"
 
-#: templates/cards/business.html:92
+#: templates/cards/business.html:92 templates/cards/business_v2.html:144
 msgid "No products match your search."
 msgstr "没有符合您搜索的商品。"
 
-#: templates/cards/business.html:204
+#: templates/cards/business.html:204 templates/cards/business_v2.html:304
 msgid "One less"
 msgstr "减少一件"
 
-#: templates/cards/business.html:204
+#: templates/cards/business.html:204 templates/cards/business_v2.html:304
 msgid "One more"
 msgstr "增加一件"
 
-#: templates/cards/business.html:208
+#: templates/cards/business.html:208 templates/cards/business_v2.html:308
 msgid "Clear"
 msgstr "清空"
 
-#: templates/cards/business.html:209
+#: templates/cards/business.html:209 templates/cards/business_v2.html:309
 msgid "Send order"
 msgstr "发送订单"
 
-#: apps/dashboard/forms.py:279
+#: apps/dashboard/forms.py:394
 msgid "More pictures (optional)"
 msgstr "更多图片（可选）"
 
-#: apps/dashboard/forms.py:280
+#: apps/dashboard/forms.py:395
 msgid "A product can have up to 5 pictures. Shoppers see the others with arrows when they open the product."
 msgstr "每件商品最多可有 5 张图片。买家打开商品后可用箭头查看其他图片。"
 
-#: apps/dashboard/forms.py:314
+#: apps/dashboard/forms.py:429
 #, python-format
 msgid "A product can have %(max)d pictures. You can add %(room)d more here."
 msgstr "每件商品最多可有 %(max)d 张图片。您在这里还可以添加 %(room)d 张。"
 
-#: templates/cards/business.html:99
+#: templates/cards/business.html:99 templates/cards/business_v2.html:151 templates/cards/business_v2.html:258
 msgid "Previous picture"
 msgstr "上一张图片"
 
-#: templates/cards/business.html:100
+#: templates/cards/business.html:100 templates/cards/business_v2.html:152 templates/cards/business_v2.html:260
 msgid "Next picture"
 msgstr "下一张图片"
 
-#: templates/dashboard/business_item.html:15
+#: templates/dashboard/business_item.html:18
 msgid "Cover"
 msgstr "封面"
 
-#: templates/dashboard/business_item.html:21
+#: templates/dashboard/business_item.html:24
 msgid "Make cover"
 msgstr "设为封面"
 
@@ -5797,11 +5797,11 @@ msgstr "商家主页，产品数量不限"
 msgid "%(name)s (unlimited products)"
 msgstr "%(name)s（产品数量不限）"
 
-#: templates/dashboard/business.html:16
+#: templates/dashboard/business.html:19
 msgid "Show up to 50 products on Professional and any number on Business, with your services, customer reviews and an enquiry form. An “Explore Business” button appears on your card."
 msgstr "Professional 最多展示 50 件产品，Business 不限数量，还可添加服务、客户评价和咨询表单。您的名片上会出现“了解业务”按钮。"
 
-#: templates/dashboard/business.html:48
+#: templates/dashboard/business.html:63
 #, python-format
 msgid "%(used)s added, no limit"
 msgstr "已添加 %(used)s 件，不限数量"
@@ -5871,19 +5871,19 @@ msgstr "您的名片已上线。修改资料需要付款。"
 msgid "Your card is live. Changes are open until %(until)s."
 msgstr "您的名片已上线。修改开放至 %(until)s。"
 
-#: apps/core/utils.py:195 apps/core/utils.py:197
+#: apps/core/utils.py:204 apps/core/utils.py:206
 msgid "Upload a picture such as a JPG, PNG, HEIC or WebP file."
 msgstr "请上传图片，例如 JPG、PNG、HEIC 或 WebP 文件。"
 
-#: apps/dashboard/forms.py:24
+#: apps/dashboard/forms.py:27
 msgid "JPG, PNG, HEIC, WebP and more, up to 10 MB. We resize it for fast loading."
 msgstr "支持 JPG、PNG、HEIC、WebP 等格式，最大 10 MB。我们会调整其大小以加快加载。"
 
-#: apps/dashboard/forms.py:277
+#: apps/dashboard/forms.py:392
 msgid "JPG, PNG, HEIC, WebP and more. This one is the cover."
 msgstr "支持 JPG、PNG、HEIC、WebP 等格式。这张是封面图。"
 
-#: templates/dashboard/business.html:50
+#: templates/dashboard/business.html:65
 msgid "Each product can have up to 5 pictures."
 msgstr "每个商品最多可有 5 张图片。"
 
@@ -6181,7 +6181,7 @@ msgstr "一只手拿着一张印有二维码的卡片"
 msgid "Your card is ready and its plan is already paid for, once and for good. Enter the PIN printed on the back of the card to begin."
 msgstr "您的名片已准备就绪，套餐已一次付清，永久有效。请输入名片背面印刷的 PIN 码开始。"
 
-#: apps/accounts/forms.py:14
+#: apps/accounts/forms.py:15
 #, python-format
 msgid "That number is already on %(limit)s accounts, the most allowed. Use a different number."
 msgstr "该号码已用于 %(limit)s 个账户，已达上限。请使用其他号码。"
@@ -6189,6 +6189,278 @@ msgstr "该号码已用于 %(limit)s 个账户，已达上限。请使用其他�
 #: templates/components/field.html:14 templates/components/field.html:14
 msgid "Show password"
 msgstr "显示密码"
+
+#: apps/core/jsstrings.py:34
+msgid "Fit your picture"
+msgstr "调整您的图片"
+
+#: apps/core/jsstrings.py:35
+msgid "Drag the box to choose what shows. Pull a corner to make it bigger or smaller."
+msgstr "拖动方框选择要显示的部分。拖动角点可放大或缩小方框。"
+
+#: apps/core/jsstrings.py:36
+msgid "Drag the box, and pull its corners and sides, to keep only the part you want."
+msgstr "拖动方框，并拖动其角点和边缘，只保留您想要的部分。"
+
+#: apps/core/jsstrings.py:37
+msgid "Crop box"
+msgstr "裁剪框"
+
+#: apps/core/jsstrings.py:38
+msgid "Use this crop"
+msgstr "使用此裁剪"
+
+#: apps/core/jsstrings.py:39
+msgid "Use the whole picture"
+msgstr "使用整张图片"
+
+#: apps/core/jsstrings.py:40
+msgid "Cancel"
+msgstr "取消"
+
+#: apps/dashboard/forms.py:262 templates/dashboard/business.html:31
+msgid "Cover picture"
+msgstr "封面图片"
+
+#: apps/dashboard/forms.py:263
+msgid "The wide picture across the top of your page. You choose which part of it shows."
+msgstr "显示在页面顶部的宽幅图片。您可以选择显示哪一部分。"
+
+#: apps/dashboard/forms.py:265
+msgid "Remove the cover picture"
+msgstr "删除封面图片"
+
+#: apps/dashboard/forms.py:266
+msgid "Photo"
+msgstr "照片"
+
+#: apps/dashboard/forms.py:267 apps/dashboard/forms.py:325
+msgid "Remove the photo"
+msgstr "删除照片"
+
+#: apps/dashboard/forms.py:289
+msgid "A few lines about them"
+msgstr "关于此人的几句介绍"
+
+#: apps/dashboard/forms.py:296
+msgid "The leader section shows on your page once you write a name here."
+msgstr "在此填写姓名后，负责人板块才会显示在您的页面上。"
+
+#: apps/dashboard/forms.py:324
+msgid "Photo (optional)"
+msgstr "照片（可选）"
+
+#: apps/dashboard/forms.py:330
+msgid "One line about them or their work (optional)"
+msgstr "一句关于此人或其工作的介绍（可选）"
+
+#: apps/dashboard/forms.py:352
+msgid "A product or an event. JPG, PNG, HEIC, WebP and more."
+msgstr "产品或活动。支持 JPG、PNG、HEIC、WebP 等格式。"
+
+#: apps/dashboard/forms.py:357
+msgid "Caption (optional)"
+msgstr "图片说明（可选）"
+
+#: apps/dashboard/forms.py:357
+msgid "This is a"
+msgstr "类型"
+
+#: apps/dashboard/forms.py:358
+msgid "Shown under the picture when it is opened."
+msgstr "打开图片时显示在图片下方。"
+
+#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126
+msgid "Event"
+msgstr "活动"
+
+#: apps/dashboard/views.py:577
+msgid "Add a gallery picture"
+msgstr "添加图库图片"
+
+#: apps/dashboard/views.py:577
+msgid "Edit gallery picture"
+msgstr "编辑图库图片"
+
+#: apps/dashboard/views.py:578
+msgid "Add a team member"
+msgstr "添加团队成员"
+
+#: apps/dashboard/views.py:578
+msgid "Edit team member"
+msgstr "编辑团队成员"
+
+#: apps/marketing/demo.py:119
+msgid "A card in the hand"
+msgstr "手中的名片"
+
+#: apps/marketing/demo.py:120
+msgid "Scan to open the card"
+msgstr "扫码打开名片"
+
+#: apps/marketing/demo.py:121
+msgid "A card on a phone"
+msgstr "手机上的名片"
+
+#: apps/marketing/demo.py:122
+msgid "The page on a phone"
+msgstr "手机上的页面"
+
+#: apps/marketing/demo.py:130
+msgid "Printed business cards"
+msgstr "印刷名片"
+
+#: apps/marketing/demo.py:131
+msgid "Roll-up banner"
+msgstr "易拉宝"
+
+#: apps/marketing/demo.py:132
+msgid "Branded mugs"
+msgstr "定制马克杯"
+
+#: apps/marketing/demo.py:133
+msgid "Logo and brand identity"
+msgstr "标志与品牌形象"
+
+#: apps/marketing/demo.py:134
+msgid "Flyer design"
+msgstr "传单设计"
+
+#: apps/marketing/demo.py:135
+msgid "NFC business card"
+msgstr "NFC 名片"
+
+#: apps/marketing/demo.py:136
+msgid "Social media pack"
+msgstr "社交媒体套装"
+
+#: apps/marketing/demo.py:137
+msgid "Printed T-shirts"
+msgstr "印花 T 恤"
+
+#: apps/marketing/demo.py:142
+msgid "A short line about this product."
+msgstr "一句关于此产品的简短介绍。"
+
+#: apps/marketing/demo.py:153
+msgid "Print"
+msgstr "印刷"
+
+#: apps/marketing/demo.py:153
+msgid "Design"
+msgstr "设计"
+
+#: apps/marketing/demo.py:156
+msgid "A few lines from the founder about the business and what it stands for."
+msgstr "创始人写的几句话，介绍业务及其理念。"
+
+#: apps/marketing/demo.py:159
+msgid "Team member"
+msgstr "团队成员"
+
+#: apps/marketing/demo.py:159
+msgid "Role"
+msgstr "职责"
+
+#: apps/marketing/demo.py:159
+msgid "One line about them or their work."
+msgstr "一句关于此人或其工作的介绍。"
+
+#: apps/marketing/demo.py:164
+msgid "Branding for events"
+msgstr "活动品牌设计"
+
+#: apps/marketing/demo.py:164
+msgid "Banners, programmes and badges for your day."
+msgstr "为您的活动准备的横幅、节目单和徽章。"
+
+#: apps/marketing/demo.py:165
+msgid "Delivery across Ghana"
+msgstr "加纳全境配送"
+
+#: apps/marketing/demo.py:165
+msgid "Your order brought to your door."
+msgstr "订单送货上门。"
+
+#: apps/marketing/demo.py:179
+msgid "A short comment from a customer goes here."
+msgstr "此处显示客户的简短评语。"
+
+#: apps/marketing/demo.py:180
+msgid "A longer comment from a customer goes here. It can run to two or three lines, so the card grows a little taller."
+msgstr "此处显示客户较长的评语，可占两到三行，卡片会稍微变高。"
+
+#: apps/marketing/demo.py:181
+msgid "One line from a customer."
+msgstr "客户的一句话。"
+
+#: apps/marketing/demo.py:182
+msgid "A comment from a customer goes here, about what they bought or how it was to deal with the shop."
+msgstr "此处显示客户的评语，内容涉及所购商品或与商店打交道的体验。"
+
+#: apps/marketing/demo.py:183
+msgid "Short comment."
+msgstr "简短评语。"
+
+#: apps/marketing/demo.py:184
+msgid "A medium comment from a customer goes here, about a product or the service they got."
+msgstr "此处显示客户的中等篇幅评语，内容涉及某件产品或所获得的服务。"
+
+#: templates/cards/business_v2.html:19
+msgid "Design review: sample pictures, names and prices. Nothing here is saved."
+msgstr "设计评审：示例图片、名称和价格。此处的内容不会被保存。"
+
+#: templates/cards/business_v2.html:51 templates/cards/business_v2.html:256 templates/dashboard/business.html:62
+msgid "Gallery"
+msgstr "图库"
+
+#: templates/cards/business_v2.html:54
+msgid "Open the picture"
+msgstr "打开图片"
+
+#: templates/cards/business_v2.html:62
+msgid "See every picture"
+msgstr "查看所有图片"
+
+#: templates/cards/business_v2.html:71
+msgid "Leadership"
+msgstr "领导团队"
+
+#: templates/cards/business_v2.html:71
+msgid "Our team"
+msgstr "我们的团队"
+
+#: templates/cards/business_v2.html:239
+msgid "Every picture"
+msgstr "所有图片"
+
+#: templates/cards/business_v2.html:243
+msgid "Show"
+msgstr "显示"
+
+#: templates/cards/business_v2.html:246
+msgid "Events"
+msgstr "活动"
+
+#: templates/dashboard/business.html:34
+msgid "Leader"
+msgstr "负责人"
+
+#: templates/dashboard/business.html:35
+msgid "The person who leads the business, shown large above your team."
+msgstr "负责经营业务的人，会以大图显示在团队上方。"
+
+#: templates/dashboard/business.html:62
+msgid "Team"
+msgstr "团队"
+
+#: templates/dashboard/business.html:66
+msgid "Pictures of your products and events. They run along a line at the top of your page and fill a grid at the bottom."
+msgstr "您的产品和活动图片。它们在页面顶部沿一条线滚动，并在底部以网格形式展示。"
+
+#: templates/dashboard/business.html:67
+msgid "The people who work with you, shown in a row under the leader."
+msgstr "与您共事的人，以一排形式显示在负责人下方。"
 
 #~ msgid "That number is linked to another account. Sign in or recover that account."
 #~ msgstr "该号码已关联到另一个账户。请登录或找回该账户。"

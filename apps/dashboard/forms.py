@@ -4,13 +4,15 @@ import re
 
 from django import forms
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import UploadedFile
 from django.forms import inlineformset_factory
 
 from apps.cards.colors import valid_hex
 from apps.cards.models import (
     ACCENT_PRESETS, HIDEABLE_FIELDS, MAX_PRODUCT_PICTURES, PRODUCT_IMAGE_BYTES, BusinessPage, BusinessProduct,
-    BusinessReview, BusinessService, Card, CardPhone, ProductCategory, ProductPhoto, SocialLink, accent_choices,
+    BusinessPicture, BusinessReview, BusinessService, BusinessTeamMember, Card, CardPhone, ProductCategory, ProductPhoto,
+    SocialLink, accent_choices,
 )
 from apps.core.fields import PictureField
 from apps.core.fields import PhoneInput
@@ -236,24 +238,136 @@ class NewCardForm(forms.Form):
 # --------------------------------------------------------------------------
 
 
+# Where each kind of business picture is saved, how big, and the shape it is cropped to. The browser's crop box
+# (static/js/cropper.js, switched on by ``data-crop``) cuts the same shape first; the server repeats it for any
+# picture the browser could not open, so every cover and portrait always fits its frame.
+COVER_SHAPE = (16, 9)
+PORTRAIT_SHAPE = (4, 5)  # the arch frame on the page
+COVER_BYTES, LEADER_BYTES, TEAM_BYTES, GALLERY_BYTES = 220 * 1024, 90 * 1024, 60 * 1024, 150 * 1024
+
+
+def _crop_input(shape):
+    """A file box the crop script finds: ``shape`` is "16:9", "4:5" or "free"."""
+    return forms.FileInput(attrs={"data-crop": shape})
+
+
+def _swap_or_clear(cleaned, picture_field, remove_field):
+    """A new upload replaces the picture; the Remove box clears it; otherwise it stays as it is."""
+    if cleaned.get(remove_field) and not isinstance(cleaned.get(picture_field), ContentFile):
+        cleaned[picture_field] = False  # False clears a file field, None leaves it alone
+
+
 class BusinessPageForm(forms.ModelForm):
+    cover = PictureField(
+        label=_("Cover picture"), required=False, widget=_crop_input("16:9"),
+        help_text=_("The wide picture across the top of your page. You choose which part of it shows."),
+    )
+    remove_cover = forms.BooleanField(label=_("Remove the cover picture"), required=False)
+    leader_photo = PictureField(label=_("Photo"), required=False, widget=_crop_input("4:5"))
+    remove_leader_photo = forms.BooleanField(label=_("Remove the photo"), required=False)
+
+    field_order = [
+        "is_on", "in_marketplace", "tagline", "about", "hours",
+        "cover", "remove_cover",
+        "leader_name", "leader_title", "leader_bio", "leader_photo", "remove_leader_photo",
+    ]
+
     class Meta:
         model = BusinessPage
-        fields = ["is_on", "in_marketplace", "tagline", "about", "hours"]
+        fields = [
+            "is_on", "in_marketplace", "tagline", "about", "hours", "cover",
+            "leader_name", "leader_title", "leader_bio", "leader_photo",
+        ]
         labels = {
             "is_on": _("Show my business page to everyone"),
             "in_marketplace": _("List my shop in the AD Smart marketplace"),
             "tagline": _("Tagline"),
             "about": _("About your business"),
             "hours": _("Opening hours"),
+            "leader_name": _("Name"),
+            "leader_title": _("Position"),
+            "leader_bio": _("A few lines about them"),
         }
         help_texts = {
             "is_on": _("When it is on, an “Explore Business” button appears on your card."),
             "in_marketplace": _("Shoppers can find your products on our shops page and our home page, and message you on WhatsApp. Untick it to stay out."),
             "tagline": _("One short line under your business name."),
             "hours": _("One line for each day or group of days, for example Mon–Fri 8am–6pm."),
+            "leader_name": _("The leader section shows on your page once you write a name here."),
         }
-        widgets = {"about": forms.Textarea(attrs={"rows": 6}), "hours": forms.Textarea(attrs={"rows": 4})}
+        widgets = {
+            "about": forms.Textarea(attrs={"rows": 6}),
+            "hours": forms.Textarea(attrs={"rows": 4}),
+            "leader_bio": forms.Textarea(attrs={"rows": 4}),
+        }
+
+    def clean_cover(self):
+        upload = self.cleaned_data.get("cover")
+        if isinstance(upload, UploadedFile):
+            return process_image(upload, folder="covers", max_px=1600, target_bytes=COVER_BYTES, ratio=COVER_SHAPE)
+        return upload
+
+    def clean_leader_photo(self):
+        upload = self.cleaned_data.get("leader_photo")
+        if isinstance(upload, UploadedFile):
+            return process_image(upload, folder="people", max_px=800, target_bytes=LEADER_BYTES, ratio=PORTRAIT_SHAPE)
+        return upload
+
+    def clean(self):
+        cleaned = super().clean()
+        _swap_or_clear(cleaned, "cover", "remove_cover")
+        _swap_or_clear(cleaned, "leader_photo", "remove_leader_photo")
+        return cleaned
+
+
+class TeamMemberForm(forms.ModelForm):
+    photo = PictureField(label=_("Photo (optional)"), required=False, widget=_crop_input("4:5"))
+    remove_photo = forms.BooleanField(label=_("Remove the photo"), required=False)
+
+    class Meta:
+        model = BusinessTeamMember
+        fields = ["photo", "name", "role", "text"]
+        labels = {"name": _("Name"), "role": _("Position"), "text": _("One line about them or their work (optional)")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not self.instance.pk:
+            del self.fields["remove_photo"]
+
+    def clean_photo(self):
+        upload = self.cleaned_data.get("photo")
+        if isinstance(upload, UploadedFile):
+            return process_image(upload, folder="people", max_px=600, target_bytes=TEAM_BYTES, ratio=PORTRAIT_SHAPE)
+        return upload
+
+    def clean(self):
+        cleaned = super().clean()
+        _swap_or_clear(cleaned, "photo", "remove_photo")
+        return cleaned
+
+
+class PictureForm(forms.ModelForm):
+    """A gallery picture. Any shape is kept: the crop box is optional here."""
+
+    image = PictureField(label=_("Picture"), widget=_crop_input("free"), help_text=_("A product or an event. JPG, PNG, HEIC, WebP and more."))
+
+    class Meta:
+        model = BusinessPicture
+        fields = ["image", "caption", "kind"]
+        labels = {"caption": _("Caption (optional)"), "kind": _("This is a")}
+        help_texts = {"caption": _("Shown under the picture when it is opened.")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["kind"].choices = [(BusinessPicture.PRODUCT, _("Product")), (BusinessPicture.EVENT, _("Event"))]
+        if self.instance.pk:
+            self.fields["image"].required = False  # keep the current picture unless a new one is chosen
+
+    def clean_image(self):
+        upload = self.cleaned_data.get("image")
+        if isinstance(upload, UploadedFile):
+            return process_image(upload, folder="gallery", max_px=1400, target_bytes=GALLERY_BYTES)
+        return upload
 
 
 class MultipleFileInput(forms.FileInput):

@@ -570,6 +570,13 @@ PRODUCT_IMAGE_BYTES = 30 * 1024  # every product picture is squeezed down to thi
 MAX_PRODUCT_PICTURES = 5  # the cover (BusinessProduct.image) plus up to four more (ProductPhoto)
 MAX_SERVICES = 12
 MAX_REVIEWS = 20
+MAX_PICTURES = 30  # the gallery strip and grid
+MAX_TEAM = 8  # the people shown under the leader
+
+
+def initials_of(name):
+    """"Ama Mensah" -> "AM": stands in for a person's photo."""
+    return "".join(word[0] for word in name.split()[:2]).upper()
 
 
 class BusinessPage(models.Model):
@@ -584,6 +591,13 @@ class BusinessPage(models.Model):
     tagline = models.CharField(max_length=120, blank=True)
     about = models.TextField(max_length=1500, blank=True)
     hours = models.TextField(max_length=300, blank=True)
+    # The wide picture across the top of the page (cropped to 16:9). Without one the page shows the card colour.
+    cover = models.ImageField(upload_to=keep_name, blank=True)
+    # The person who leads the business, shown large above the team. The section shows once a name is filled in.
+    leader_name = models.CharField(max_length=120, blank=True)
+    leader_title = models.CharField(max_length=120, blank=True)
+    leader_bio = models.TextField(max_length=600, blank=True)
+    leader_photo = models.ImageField(upload_to=keep_name, blank=True)
     # The marketplace at /shops/: on by default, the owner can leave; staff can hide a shop that breaks the rules.
     in_marketplace = models.BooleanField(default=True)
     marketplace_hidden = models.BooleanField(default=False)
@@ -687,6 +701,47 @@ class BusinessService(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class BusinessTeamMember(models.Model):
+    """Someone on the team, shown in a row under the leader. The photo is optional: initials stand in for it."""
+
+    page = models.ForeignKey(BusinessPage, on_delete=models.CASCADE, related_name="team")
+    photo = models.ImageField(upload_to=keep_name, blank=True)
+    name = models.CharField(max_length=120)
+    role = models.CharField(max_length=120, blank=True)
+    text = models.CharField(max_length=160, blank=True)  # one line about them or their work
+    position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def initials(self):
+        return initials_of(self.name)
+
+
+class BusinessPicture(models.Model):
+    """A gallery picture of a product or an event. It runs along the gallery strip and fills the picture grid."""
+
+    PRODUCT = "product"
+    EVENT = "event"
+    KINDS = [(PRODUCT, "Product"), (EVENT, "Event")]
+
+    page = models.ForeignKey(BusinessPage, on_delete=models.CASCADE, related_name="pictures")
+    image = models.ImageField(upload_to=keep_name)
+    caption = models.CharField(max_length=120, blank=True)
+    kind = models.CharField(max_length=8, choices=KINDS, default=PRODUCT)
+    position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        return self.caption or f"Picture {self.pk}"
 
 
 class BusinessReview(models.Model):

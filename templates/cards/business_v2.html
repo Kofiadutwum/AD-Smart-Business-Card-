@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% load static %}
+{# The shop page: the live /b/<slug> and the review build at /demo/shop-redesign. business.html is now only the home page's phone demo. #}
+{% block title %}{{ card.business_name|default:card.full_name }}{% if page.tagline %} · {{ page.tagline }}{% endif %}{% endblock %}
+{% block description %}{% if page.tagline or page.about %}{{ page.tagline|default:page.about|truncatechars:160 }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block robots %}{% if not card.allow_indexing %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/card.css' %}{{ ASSET_Q }}">
+  <link rel="stylesheet" href="{% static 'css/shop2.css' %}{{ ASSET_Q }}">{% endblock %}
+{% block body_class %}card-page{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block floating %}{% endblock %}
+{% block scripts %}<script src="{% static 'js/shop.js' %}{{ ASSET_Q }}" defer></script><script src="{% static 'js/storefront.js' %}{{ ASSET_Q }}" defer></script><script src="{% static 'js/shop2.js' %}{{ ASSET_Q }}" defer></script>{% endblock %}
+{% block content %}
+{% with name=card.business_name|default:card.full_name %}
+<article class="pcard biz shop shop2"{% if not demo and not preview %} data-shop="{{ card.slug }}" data-events-url="{% url 'cards:business_event' card.slug %}"{% endif %}{% if cart_url %} data-cart-key="{{ card.slug }}" data-cart-url="{{ cart_url }}" data-cart-intro="{{ cart_intro }}" data-page-url="{{ page_url }}"{% endif %}
+  style="--pc-accent:{{ pal.accent }};--pc-on-accent:{{ pal.on_accent }};--pc-accent-text:{{ pal.accent_text_light }};--pc-accent-text-dark:{{ pal.accent_text_dark }};--pc-band:{{ pal.band }};--pc-on-band:{{ pal.on_band }};">
+
+  {% if review %}<p class="s2-review">{% icon "eye" 16 %}<span>{% trans "Design review: sample pictures, names and prices. Nothing here is saved." %}</span></p>{% endif %}
+  {% if preview %}<p class="s2-review">{% icon "eye" 16 %}<span>{% trans "Only you can see this page. Switch it on in your dashboard to show it to everyone." %}</span></p>{% endif %}
+
+  {# ---- the cover: the owner's picture, or the shop colour, with the logo on a gilt medallion ---- #}
+  <header class="s2-cover s2-noise">
+    <div class="s2-cover__pic" data-parallax>{% if cover %}<img src="{{ cover.url }}" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">{% endif %}</div>
+    <div class="s2-cover__shade"></div>
+    <div class="s2-cover__in">
+      <div class="s2-medal{% if eff.logo %} s2-medal--logo{% endif %}">
+        {% if logo %}<img src="{{ logo.url }}" alt="{{ name }}" width="120" height="120">{% else %}<span aria-hidden="true">{{ name|slice:":2"|upper }}</span>{% endif %}
+      </div>
+      <h1 class="s2-name">{{ name }}</h1>
+      {% if page.tagline %}<p class="s2-tagline">{{ page.tagline }}</p>{% endif %}
+    </div>
+    {% trans "Share this page" as t_share %}<button type="button" class="s2-share" data-share="{{ page_url }}" data-share-title="{{ name }}" aria-label="{{ t_share }}">{% icon "share-2" 18 %}</button>
+    <div class="s2-wave" aria-hidden="true"><span></span><span></span></div>
+  </header>
+
+  {# one line: the contact card button, then call, WhatsApp and email #}
+  <div class="s2-actions">
+    {% if enquiry_form %}
+      <a class="s2-btn s2-btn--solid" href="#enquire">{% icon "send" 18 %}<span>{% trans "Send an enquiry" %}</span></a>
+    {% else %}
+      <a class="s2-btn s2-btn--solid" href="{{ card_url }}">{% icon "user-plus" 18 %}<span>{% trans "Contact card" %}</span></a>
+    {% endif %}
+    {% include "cards/_contact.html" with first=name part="quick" %}
+  </div>
+
+  {# ---- the gallery: pictures of products and events, running along one straight line ---- #}
+  {% if gallery %}
+    <section class="s2-sec s2-gallery" aria-labelledby="s2-gal-h">
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-gal-h">{% trans "Gallery" %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      {% trans "Open the picture" as t_open %}
+      <div class="s2-marquee" data-marquee>
+        <ul class="s2-marquee__track" data-track>
+          {% for g in gallery %}
+            <li data-r="{% cycle '0' '1' '2' %}"><button type="button" class="s2-tile" data-gal="{{ forloop.counter0 }}" aria-label="{{ t_open }}: {{ g.caption }}"><img src="{{ g.url }}" alt="{{ g.caption }}" loading="lazy" decoding="async"></button></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <p class="s2-more s2-reveal"><a href="#s2-grid">{% trans "See every picture" %}{% icon "arrow-down" 16 %}</a></p>
+    </section>
+  {% endif %}
+
+  {# ---- the leader and the team ---- #}
+  {% if leader or team %}
+    <section class="s2-sec s2-sec--alt s2-team" aria-labelledby="s2-team-h">
+      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-team-h">{% if leader %}{% trans "Leadership" %}{% else %}{% trans "Our team" %}{% endif %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      {% if leader %}
+      <div class="s2-leader s2-reveal">
+        <figure class="s2-arch s2-arch--lead s2-noise">
+          {% if leader.photo %}<img src="{{ leader.photo.url }}" alt="{{ leader.name }}" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">{{ leader.initials }}</span>{% endif %}
+        </figure>
+        <div class="s2-leader__text">
+          <h3>{{ leader.name }}</h3>
+          {% if leader.title %}<p class="s2-role">{{ leader.title }}</p>{% endif %}
+          {% if leader.bio %}<p class="s2-lead">{{ leader.bio|linebreaksbr }}</p>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+      {% if team %}
+        <ul class="s2-crew" data-stagger>
+          {% for member in team %}
+            <li class="s2-reveal">
+              <figure class="s2-arch s2-noise">
+                {% if member.photo %}<img src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">{{ member.initials }}</span>{% endif %}
+              </figure>
+              <h3>{{ member.name }}</h3>
+              {% if member.role %}<p class="s2-role">{{ member.role }}</p>{% endif %}
+              {% if member.text %}<p class="s2-small">{{ member.text }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {# ---- the products: every row takes the other of two colours ---- #}
+  {% if products %}
+    <section class="s2-sec s2-products shop-products" aria-labelledby="s2-prod-h">
+      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-prod-h">{% trans "Products" %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      {% trans "Search this shop" as t_search %}
+      <div class="shop-tools s2-tools" data-tools hidden>
+        <div class="shop-search" role="search">
+          {% icon "search" 18 %}<input type="search" data-search placeholder="{{ t_search }}" aria-label="{{ t_search }}" autocomplete="off" enterkeyhint="search">
+        </div>
+        {% if shop_cats %}
+          {% trans "Categories" as t_cats %}<div class="shop-chips" role="group" aria-label="{{ t_cats }}">
+            <button type="button" class="shop-chip" data-cat="" aria-pressed="true">{% trans "All" %}</button>
+            {% for c in shop_cats %}<button type="button" class="shop-chip" data-cat="{{ c.slug }}" aria-pressed="false">{% if c.slug == "other" %}{% trans "Other" %}{% else %}{{ c.name }}{% endif %}</button>{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <ul class="biz-grid s2-rows" data-grid data-rows>
+        {% for product in products %}
+          <li class="biz-item{% if picked and product.pk == picked %} biz-item--picked{% endif %}" id="p-{{ product.pk }}" data-product="{{ product.pk }}" data-title="{{ product.title }}" data-price="{{ product.price }}" data-cat="{{ product.cat }}" data-search="{{ product.search_text }}"{% if product.more %} data-more="{{ product.more }}"{% endif %}>
+            <a class="biz-item__link" href="#p-{{ product.pk }}" data-open>
+              <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" decoding="async">
+              <div class="biz-item__body">
+                <h3>{{ product.title }}</h3>
+                {% if product.price %}<p class="biz-price">{{ product.price }}</p>{% endif %}
+                {% if product.description %}<p class="biz-text biz-clamp">{{ product.description|linebreaksbr }}</p>{% endif %}
+              </div>
+            </a>
+            {% if product.buy_url or cart_url %}
+              <div class="biz-item__actions">
+                {% if product.buy_url %}<a class="biz-buy" href="{{ product.buy_url }}" target="_blank" rel="noopener" data-buy="{{ product.pk }}"><span>{% trans "Buy" %}</span></a>{% endif %}
+                {% if cart_url %}<span class="biz-cart" data-cart-slot></span>{% endif %}
+              </div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="shop-empty" data-empty hidden>{% trans "No products match your search." %}</p>
+    </section>
+
+    {% trans "Close" as t_close %}<dialog class="shop-dialog" data-dialog aria-labelledby="shop-dialog-title">
+      <button type="button" class="shop-dialog__close" data-close aria-label="{{ t_close }}">{% icon "x" 20 %}</button>
+      <div class="shop-dialog__pic" data-d-pic>
+        <img class="shop-dialog__img" data-d-img alt="" width="600" height="600">
+        {% trans "Previous picture" as t_prev %}<button type="button" class="shop-dialog__nav shop-dialog__nav--prev" data-d-prev aria-label="{{ t_prev }}" hidden>{% icon "chevron-left" 22 %}</button>
+        {% trans "Next picture" as t_next %}<button type="button" class="shop-dialog__nav shop-dialog__nav--next" data-d-next aria-label="{{ t_next }}" hidden>{% icon "chevron-right" 22 %}</button>
+        <p class="shop-dialog__count" data-d-count aria-live="polite" hidden></p>
+      </div>
+      <div class="shop-dialog__body">
+        <h2 id="shop-dialog-title" data-d-title></h2>
+        <p class="shop-dialog__price" data-d-price></p>
+        <div class="biz-text" data-d-text></div>
+        <div class="biz-item__actions" data-d-actions></div>
+      </div>
+    </dialog>
+  {% endif %}
+
+  {# ---- services: swipe on a phone, three at a time on a computer, an arrow in the middle of the right edge ---- #}
+  {% if services %}
+    <section class="s2-sec s2-sec--alt s2-services" aria-labelledby="s2-serv-h" data-carousel>
+      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-serv-h">{% trans "Services" %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      <div class="s2-car">
+        {% trans "Previous" as t_before %}<button type="button" class="s2-car__btn s2-car__btn--prev" data-prev aria-label="{{ t_before }}" hidden>{% icon "chevron-left" 22 %}</button>
+        <ul class="s2-car__track" data-car-track tabindex="0">
+          {% for service in services %}
+            <li class="s2-service">
+              <span class="s2-service__n" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+              <h3>{{ service.title }}</h3>
+              {% if service.description %}<p>{{ service.description|linebreaksbr }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        {% trans "Next" as t_after %}<button type="button" class="s2-car__btn s2-car__btn--next" data-next aria-label="{{ t_after }}">{% icon "chevron-right" 22 %}</button>
+      </div>
+    </section>
+  {% endif %}
+
+  {# ---- customer words: two rows of small cards that run all the time, one row each way ---- #}
+  {% if reviews %}
+    <section class="s2-sec s2-reviews" aria-labelledby="s2-rev-h">
+      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-rev-h">{% trans "What customers say" %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      <div class="s2-lane" data-lane>
+        <ul class="s2-lane__track">
+          {% for review in reviews %}{% if not forloop.counter|divisibleby:2 %}{% include "cards/_review.html" %}{% endif %}{% endfor %}
+        </ul>
+      </div>
+      {% if reviews|length > 1 %}
+        <div class="s2-lane s2-lane--back" data-lane>
+          <ul class="s2-lane__track">
+            {% for review in reviews %}{% if forloop.counter|divisibleby:2 %}{% include "cards/_review.html" %}{% endif %}{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {# ---- about, contact, hours ---- #}
+  <section class="s2-sec s2-sec--alt s2-about">
+    <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+    <div class="s2-about__grid">
+      {% if page.about %}
+        <div class="s2-reveal">
+          <h2>{% trans "About us" %}</h2>
+          {% include "cards/_squiggle.html" %}
+          <p class="s2-lead">{{ page.about|linebreaksbr }}</p>
+        </div>
+      {% endif %}
+      <div class="s2-reveal s2-contact">
+        <h2>{% trans "Contact" %}</h2>
+        {% include "cards/_squiggle.html" %}
+        {% include "cards/_contact.html" with first=name part="details" %}
+        {% if page.hours %}
+          <h3 class="s2-sub">{% trans "Opening hours" %}</h3>
+          <p class="s2-small">{{ page.hours|linebreaksbr }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {# ---- every gallery picture, in a grid ---- #}
+  {% if gallery %}
+    <section class="s2-sec s2-all" id="s2-grid" aria-labelledby="s2-all-h">
+      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-all-h">{% trans "Every picture" %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      {% if has_kinds %}
+        {% trans "Show" as t_show %}<div class="shop-chips s2-kinds" role="group" aria-label="{{ t_show }}" data-kinds>
+          <button type="button" class="shop-chip" data-kind="" aria-pressed="true">{% trans "All" %}</button>
+          <button type="button" class="shop-chip" data-kind="product" aria-pressed="false">{% trans "Products" %}</button>
+          <button type="button" class="shop-chip" data-kind="event" aria-pressed="false">{% trans "Events" %}</button>
+        </div>
+      {% endif %}
+      <ul class="s2-grid" data-gal-grid>
+        {% for g in gallery %}
+          <li data-kind="{{ g.kind }}"><button type="button" class="s2-tile s2-tile--grid" data-gal="{{ forloop.counter0 }}" aria-label="{{ t_open }}: {{ g.caption }}"><img src="{{ g.url }}" alt="{{ g.caption }}" loading="lazy" decoding="async"><span class="s2-tile__cap">{{ g.caption }}</span></button></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% trans "Close" as t_close_lb %}<dialog class="s2-lb" data-lb aria-label="{% trans 'Gallery' %}">
+      <button type="button" class="s2-lb__close" data-lb-close aria-label="{{ t_close_lb }}">{% icon "x" 22 %}</button>
+      {% trans "Previous picture" as t_prev_lb %}<button type="button" class="s2-lb__nav s2-lb__nav--prev" data-lb-prev aria-label="{{ t_prev_lb }}">{% icon "chevron-left" 26 %}</button>
+      <figure class="s2-lb__fig"><img data-lb-img alt=""><figcaption data-lb-cap></figcaption></figure>
+      {% trans "Next picture" as t_next_lb %}<button type="button" class="s2-lb__nav s2-lb__nav--next" data-lb-next aria-label="{{ t_next_lb }}">{% icon "chevron-right" 26 %}</button>
+      <p class="s2-lb__count" data-lb-count aria-live="polite"></p>
+    </dialog>
+  {% endif %}
+
+  {% if eff.social_links %}
+    {% trans "Social media" as t_social %}<section class="pcard__social pcard__social--{{ eff.icon_layout }} shop-narrow s2-social" aria-label="{{ t_social }}">
+      <ul>
+        {% for link in eff.social_links %}
+          <li><a href="{{ link.url }}" target="_blank" rel="noopener"{% if eff.icon_layout == "row" %} aria-label="{{ link.label }}"{% endif %}>
+            <span class="pcard__ico">{% if link.brand_icon %}{% brand_icon link.brand_icon 18 %}{% else %}{% icon "globe" 18 %}{% endif %}</span>
+            {% if eff.icon_layout != "row" %}<span class="pcard__val">{{ link.label }}</span>{% icon "arrow-up-right" 16 "pcard__go" %}{% endif %}
+          </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if enquiry_form %}
+    <details class="pcard__panel shop-narrow s2-enquiry" id="enquire"{% if open_enquiry %} open{% endif %}>
+      <summary>{% icon "send" 18 %}<span>{% trans "Send an enquiry" %}</span>{% icon "chevron-down" 18 "pcard__chev" %}</summary>
+      <form method="post" action="{% url 'cards:enquire' card.slug %}" class="form pcard__form" novalidate>
+        {% csrf_token %}
+        <div class="visually-hidden" aria-hidden="true"><label>{% trans "Leave empty" %} <input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+        {% include "components/form_fields.html" with form=enquiry_form %}
+        {% include "components/privacy_link.html" %}
+        <button class="pcard__submit" type="submit">{% trans "Send enquiry" %}</button>
+      </form>
+    </details>
+  {% endif %}
+
+  <footer class="s2-foot">
+    <a class="s2-btn s2-btn--ghost" href="{{ card_url }}">{% icon "user-plus" 18 %}<span>{% trans "Contact card" %}</span>{% icon "arrow-right" 16 %}</a>
+    {% if eff.branding != "hidden" %}
+      <a class="pcard__brand{% if eff.branding == 'small' %} pcard__brand--small{% endif %}" href="{{ SITE_URL }}/?src=card" rel="noopener">
+        <img src="{% static 'brand/logo-96.webp' %}" alt="" width="24" height="18">{% trans "Powered by AD Smart" %}
+      </a>
+    {% endif %}
+    {% if not demo %}<a class="pcard__report" href="{% url 'cards:report' card.slug %}">{% icon "flag" 14 %} {% trans "Report this card" %}</a>
+    {% include "partials/lang_switch.html" %}{% endif %}
+  </footer>
+</article>
+
+{% if cart_url %}
+  {% trans "Add" as t_add %}{% trans "One less" as t_less %}{% trans "One more" as t_more %}
+  <div class="shop-cart" data-cart hidden data-t-add="{{ t_add }}" data-t-less="{{ t_less }}" data-t-more="{{ t_more }}">
+    <div class="shop-cart__in">
+      <p class="shop-cart__sum">{% trans "Your order" %}: <b data-cart-count aria-live="polite">0</b></p>
+      <button type="button" class="shop-cart__clear" data-cart-clear>{% trans "Clear" %}</button>
+      <a class="shop-cart__send" data-cart-send href="{{ cart_url }}" target="_blank" rel="noopener">{% trans "Send order" %}</a>
+    </div>
+  </div>
+{% endif %}
+{% endwith %}
+{% endblock %}

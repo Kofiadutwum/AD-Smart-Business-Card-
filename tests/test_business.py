@@ -10,12 +10,13 @@ from django.test import override_settings
 from PIL import Image
 
 from apps.cards.models import (
-    MAX_REVIEWS, MAX_SERVICES, PRODUCT_IMAGE_BYTES, BusinessPage, BusinessProduct, BusinessReview, BusinessService, Lead,
-    ProductPhoto,
+    MAX_PICTURES, MAX_REVIEWS, MAX_SERVICES, MAX_TEAM, PRODUCT_IMAGE_BYTES, BusinessPage, BusinessPicture, BusinessProduct,
+    BusinessReview, BusinessService, BusinessTeamMember, Lead, ProductPhoto,
 )
 from apps.billing.models import Plan
 from apps.core.models import SiteSettings
 from apps.core.utils import process_image
+from apps.dashboard.forms import COVER_BYTES, GALLERY_BYTES
 from apps.marketing.models import GalleryImage
 
 from .helpers import BaseTest
@@ -600,6 +601,17 @@ class LandingPageTests(BusinessBase):
         self.assertEqual(self.client.get("/demo/business").headers["X-Frame-Options"], "SAMEORIGIN")
         self.assertEqual(self.client.get("/").headers["X-Frame-Options"], "DENY")
 
+    def test_the_redesigned_shop_page_review_build_shows_every_new_section(self):
+        page = self.client.get("/demo/shop-redesign")
+        self.assertEqual(page.status_code, 200)
+        for marker in ("s2-cover", "s2-marquee", "s2-leader", "s2-crew", "data-rows", "data-carousel", "data-lane", 's2-lane--back', 'id="s2-grid"', "data-lb"):
+            self.assertContains(page, marker)
+        self.assertContains(page, "Design review")
+        self.assertContains(page, 'name="robots" content="noindex, nofollow"')
+        self.assertNotContains(page, "Report this card")
+        self.assertEqual(page.headers["X-Frame-Options"], "SAMEORIGIN")
+        self.assertNotContains(self.client.get("/demo/business"), "s2-cover")  # the live shop template is untouched
+
     def test_the_faq_explains_business_pages_and_names_the_plans(self):
         page = self.client.get("/faq")
         self.assertContains(page, "What is a business page?")
@@ -610,6 +622,184 @@ class LandingPageTests(BusinessBase):
         page = self.client.get("/pricing")
         self.assertContains(page, 'class="is-highlight"', count=2)  # Professional and Business, not Basic
         self.assertContains(page, "See a sample", count=2)
+
+
+def size_of(file):
+    """(width, height) of a saved or freshly processed picture."""
+    with file.open("rb") as handle:
+        return Image.open(handle).size
+
+
+class OwnerEditorTests(BusinessBase):
+    """The cover, gallery, leader and team: saved, cut to shape, capped, and cleaned up after."""
+
+    def setUp(self):
+        super().setUp()
+        self.user = self.owner(on=True)
+        self.client.force_login(self.user)
+
+    def save_page(self, **data):
+        fields = {"is_on": "on", "in_marketplace": "on", "tagline": "Cloth from Cape Coast", "about": "We weave.", "hours": ""}
+        fields.update(data)
+        return self.client.post("/dashboard/business/", fields)
+
+    def test_a_picture_is_cut_to_a_shape_from_the_middle_and_one_that_already_fits_is_left_alone(self):
+        self.assertEqual(size_of(process_image(picture((800, 200)), folder="x", ratio=(1, 1))), (200, 200))
+        self.assertEqual(size_of(process_image(picture((200, 800)), folder="x", ratio=(16, 9))), (200, 112))
+        self.assertEqual(size_of(process_image(picture((320, 180)), folder="x", ratio=(16, 9))), (320, 180))
+        self.assertEqual(size_of(process_image(picture((300, 700)), folder="x")), (300, 700))  # no shape asked: untouched
+
+    def test_a_cover_is_cut_to_the_wide_shape_and_replacing_or_removing_it_deletes_the_old_file(self):
+        self.assertRedirects(self.save_page(cover=picture((450, 900))), "/dashboard/business/", fetch_redirect_response=False)
+        self.page.refresh_from_db()
+        width, height = size_of(self.page.cover)
+        self.assertAlmostEqual(width / height, 16 / 9, delta=0.03)
+        self.assertLessEqual(self.page.cover.size, COVER_BYTES)
+        first = self.page.cover.name
+        self.save_page(tagline="Changed")  # no file posted: the cover stays
+        self.page.refresh_from_db()
+        self.assertEqual((self.page.cover.name, self.page.tagline), (first, "Changed"))
+        self.save_page(cover=picture((800, 450)))
+        self.page.refresh_from_db()
+        second = self.page.cover.name
+        self.assertNotEqual(second, first)
+        self.assertFalse(self.page.cover.storage.exists(first))
+        self.save_page(remove_cover="on")
+        self.page.refresh_from_db()
+        self.assertFalse(self.page.cover)
+        self.assertFalse(self.page.cover.storage.exists(second))
+
+    def test_the_leader_is_saved_with_a_portrait_cut_to_four_by_five(self):
+        self.save_page(leader_name="Ama Mensah", leader_title="Founder", leader_bio="Thirty years of weaving.", leader_photo=picture((900, 450)))
+        self.page.refresh_from_db()
+        self.assertEqual((self.page.leader_name, self.page.leader_title), ("Ama Mensah", "Founder"))
+        width, height = size_of(self.page.leader_photo)
+        self.assertAlmostEqual(width / height, 4 / 5, delta=0.03)
+        photo = self.page.leader_photo.name
+        self.save_page(leader_name="Ama Mensah", remove_leader_photo="on")
+        self.page.refresh_from_db()
+        self.assertFalse(self.page.leader_photo)
+        self.assertFalse(self.page.leader_photo.storage.exists(photo))
+
+    def test_gallery_pictures_keep_their_own_shape_take_a_caption_and_kind_and_stop_at_thirty(self):
+        self.client.post("/dashboard/business/gallery/add/", {"image": picture((900, 300)), "caption": "Opening day", "kind": "event"})
+        item = BusinessPicture.objects.get()
+        self.assertEqual((item.caption, item.kind), ("Opening day", "event"))
+        width, height = size_of(item.image)
+        self.assertAlmostEqual(width / height, 3, delta=0.05)  # the gallery is free-shaped: nothing is cut
+        self.assertLessEqual(item.image.size, GALLERY_BYTES)
+        self.client.post(f"/dashboard/business/gallery/{item.pk}/edit/", {"caption": "Renamed", "kind": "product"})
+        item.refresh_from_db()
+        self.assertEqual((item.caption, item.kind), ("Renamed", "product"))
+        self.assertTrue(item.image.name.endswith(".webp"))
+        BusinessPicture.objects.bulk_create(BusinessPicture(page=self.page, image=f"gallery/{n}.webp") for n in range(MAX_PICTURES - 1))
+        self.client.post("/dashboard/business/gallery/add/", {"image": picture((300, 300)), "kind": "product"})
+        self.assertEqual(BusinessPicture.objects.count(), MAX_PICTURES)
+        self.assertContains(self.client.get("/dashboard/business/"), f"You have used all {MAX_PICTURES} places here.")
+
+    def test_removing_a_gallery_picture_deletes_its_file(self):
+        self.client.post("/dashboard/business/gallery/add/", {"image": picture((300, 300)), "kind": "product"})
+        item = BusinessPicture.objects.get()
+        storage, name = item.image.storage, item.image.name
+        self.assertTrue(storage.exists(name))
+        self.client.post(f"/dashboard/business/gallery/{item.pk}/delete/")
+        self.assertFalse(BusinessPicture.objects.exists())
+        self.assertFalse(storage.exists(name))
+
+    def test_a_gallery_picture_needs_a_file_and_a_non_picture_is_refused(self):
+        self.assertEqual(self.client.post("/dashboard/business/gallery/add/", {"kind": "product"}).status_code, 200)
+        refused = self.client.post("/dashboard/business/gallery/add/", {"image": SimpleUploadedFile("x.png", b"nope", "image/png"), "kind": "product"})
+        self.assertContains(refused, "Upload a valid image.")
+        self.assertFalse(BusinessPicture.objects.exists())
+
+    def test_team_members_need_only_a_name_the_photo_is_cut_to_four_by_five_and_there_are_eight_at_most(self):
+        self.assertEqual(self.client.post("/dashboard/business/team/add/", {"role": "Weaver"}).status_code, 200)  # no name
+        self.client.post("/dashboard/business/team/add/", {"name": "Kojo Asante", "role": "Weaver", "text": "Sixteen years at the loom."})
+        self.client.post("/dashboard/business/team/add/", {"name": "Efua Boateng", "photo": picture((800, 400))})
+        first, second = BusinessTeamMember.objects.all()
+        self.assertEqual((first.initials, bool(first.photo), first.position), ("KA", False, 0))
+        width, height = size_of(second.photo)
+        self.assertAlmostEqual(width / height, 4 / 5, delta=0.03)
+        photo = second.photo.name
+        self.client.post(f"/dashboard/business/team/{second.pk}/edit/", {"name": "Efua B.", "remove_photo": "on"})
+        second.refresh_from_db()
+        self.assertEqual((second.name, bool(second.photo)), ("Efua B.", False))
+        self.assertFalse(second.photo.storage.exists(photo))
+        BusinessTeamMember.objects.bulk_create(BusinessTeamMember(page=self.page, name=f"P{n}") for n in range(MAX_TEAM - 2))
+        self.client.post("/dashboard/business/team/add/", {"name": "One more"})
+        self.assertEqual(BusinessTeamMember.objects.count(), MAX_TEAM)
+
+    def test_the_editor_loads_the_crop_box_and_marks_each_picture_box_with_its_shape(self):
+        page = self.client.get("/dashboard/business/")
+        self.assertContains(page, "js/cropper.js")
+        self.assertContains(page, 'data-crop="16:9"')  # the cover
+        self.assertContains(page, 'data-crop="4:5"')  # the leader's photo
+        for heading in ("Gallery", "Team"):
+            self.assertContains(page, f">{heading}<")
+        for kind, shape in (("gallery", "free"), ("team", "4:5")):
+            add = self.client.get(f"/dashboard/business/{kind}/add/")
+            self.assertContains(add, "js/cropper.js")
+            self.assertContains(add, f'data-crop="{shape}"')
+        self.assertContains(self.client.get("/dashboard/business/"), 'enctype="multipart/form-data"')
+
+    def test_nobody_can_touch_another_owners_gallery_or_team(self):
+        self.client.post("/dashboard/business/gallery/add/", {"image": picture((300, 300)), "kind": "product"})
+        self.client.post("/dashboard/business/team/add/", {"name": "Kojo Asante"})
+        picture_pk, member_pk = BusinessPicture.objects.get().pk, BusinessTeamMember.objects.get().pk
+        other = self.make_user("other@example.com")
+        self.make_card(other)
+        self.subscribe(other, self.pro)
+        self.client.force_login(other)
+        for url in (f"/dashboard/business/gallery/{picture_pk}/edit/", f"/dashboard/business/team/{member_pk}/edit/"):
+            self.assertEqual(self.client.get(url).status_code, 404)
+        for url in (f"/dashboard/business/gallery/{picture_pk}/delete/", f"/dashboard/business/team/{member_pk}/delete/"):
+            self.assertEqual(self.client.post(url).status_code, 404)
+        self.assertEqual((BusinessPicture.objects.count(), BusinessTeamMember.objects.count()), (1, 1))
+
+
+class RedesignedPublicPageTests(BusinessBase):
+    def test_the_live_page_shows_the_cover_gallery_leader_and_team(self):
+        self.owner(leader_name="Ama Mensah", leader_title="Founder", leader_bio="Thirty years of weaving.", cover="covers/c.webp")
+        BusinessPicture.objects.create(page=self.page, image="gallery/a.webp", caption="Kente rolls", kind="product")
+        BusinessPicture.objects.create(page=self.page, image="gallery/b.webp", caption="Opening day", kind="event")
+        BusinessTeamMember.objects.create(page=self.page, name="Kojo Asante", role="Weaver", text="Sixteen years at the loom.")
+        page = self.client.get(f"/b/{self.card.slug}")
+        for text in ("s2-cover", "/media/covers/c.webp", "s2-marquee", "/media/gallery/a.webp", "Kente rolls", "Opening day",
+                     "Leadership", "Ama Mensah", "Founder", "Thirty years of weaving.", "Kojo Asante", "Weaver",
+                     "Sixteen years at the loom.", "data-kinds", 'id="s2-grid"', "data-lb"):
+            self.assertContains(page, text)
+        self.assertNotContains(page, "Design review")
+
+    def test_a_page_with_none_of_the_new_things_leaves_those_sections_out(self):
+        self.owner()
+        page = self.client.get(f"/b/{self.card.slug}")
+        self.assertContains(page, "s2-cover")  # the header is always there, in the card colour
+        for marker in ("s2-marquee", "s2-leader", "s2-crew", 'id="s2-grid"', "data-lb", "<img src=\"/media/covers"):
+            self.assertNotContains(page, marker)
+
+    def test_the_kind_chips_show_only_when_the_gallery_has_both_products_and_events(self):
+        self.owner()
+        BusinessPicture.objects.create(page=self.page, image="gallery/a.webp", kind="product")
+        BusinessPicture.objects.create(page=self.page, image="gallery/b.webp", kind="product")
+        self.assertNotContains(self.client.get(f"/b/{self.card.slug}"), "data-kinds")
+        BusinessPicture.objects.create(page=self.page, image="gallery/c.webp", kind="event")
+        self.assertContains(self.client.get(f"/b/{self.card.slug}"), "data-kinds")
+
+    def test_a_team_with_no_leader_still_shows_and_a_leader_needs_a_name(self):
+        self.owner(leader_title="Founder", leader_bio="Written but no name.")
+        self.assertNotContains(self.client.get(f"/b/{self.card.slug}"), "s2-leader")
+        BusinessTeamMember.objects.create(page=self.page, name="Kojo Asante")
+        page = self.client.get(f"/b/{self.card.slug}")
+        self.assertContains(page, "Our team")
+        self.assertContains(page, "Kojo Asante")
+        self.assertNotContains(page, "s2-leader")
+        self.assertNotContains(page, "Written but no name.")
+
+    def test_a_failed_enquiry_shows_the_same_page_with_the_form_open(self):
+        self.owner()
+        response = self.client.post(f"/b/{self.card.slug}/enquire", {"name": ""})
+        self.assertEqual(response.status_code, 400)
+        self.assertContains(response, "s2-cover", status_code=400)
 
 
 class SearchEngineTests(BusinessBase):

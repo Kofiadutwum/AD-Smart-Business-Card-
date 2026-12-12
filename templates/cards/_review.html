@@ -1,0 +1,5 @@
+<li class="s2-rcard">
+  {% if review.rating %}{% blocktrans trimmed with rating=review.rating asvar t_stars %}{{ rating }} out of 5 stars{% endblocktrans %}<p class="s2-stars" role="img" aria-label="{{ t_stars }}">{{ review.stars }}</p>{% endif %}
+  <blockquote>{{ review.text|linebreaksbr }}</blockquote>
+  <p class="s2-author">{{ review.author }}</p>
+</li>

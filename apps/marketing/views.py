@@ -26,7 +26,7 @@ from apps.nfc import services as nfc
 from apps.nfc.models import DeliveryZone
 
 from .content import HOW_IT_WORKS, SHARING, faq
-from .demo import company_demo, demo_business, demo_card, demo_vcard
+from .demo import company_demo, demo_business, demo_card, demo_shop_redesign, demo_vcard
 from .models import GalleryImage
 
 EXAMPLE_QUANTITIES = [1, 4, 5, 10, 20, 21, 30, 50]
@@ -119,6 +119,13 @@ def demo_business_page(request):
         return render(request, "cards/business.html", business_context(page, demo=True, preview=False))
     gallery = GalleryImage.objects.filter(is_published=True)
     return render(request, "cards/business.html", demo_business(SiteSettings.load(), list(gallery)) | {"demo": True})
+
+
+@xframe_options_sameorigin
+def demo_shop_redesign_page(request):
+    """The redesigned shop page with sample content, for review before any real shop uses it."""
+    gallery = GalleryImage.objects.filter(is_published=True)
+    return render(request, "cards/business_v2.html", demo_shop_redesign(SiteSettings.load(), list(gallery)) | {"demo": True})
 
 
 def pricing(request):

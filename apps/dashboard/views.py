@@ -25,15 +25,18 @@ from apps.cards import marketplace
 from apps.cards import services as card_services
 from apps.cards.colors import palette
 from apps.cards.models import (
-    ACCENT_PRESETS, MAX_REVIEWS, MAX_SERVICES, BusinessPage, BusinessProduct, BusinessReview, BusinessService, Card,
-    CardEvent, CardPhone, CardUpdate, Lead, SocialLink,
+    ACCENT_PRESETS, MAX_PICTURES, MAX_REVIEWS, MAX_SERVICES, MAX_TEAM, BusinessPage, BusinessPicture, BusinessProduct,
+    BusinessReview, BusinessService, BusinessTeamMember, Card, CardEvent, CardPhone, CardUpdate, Lead, SocialLink,
 )
 from apps.core.emails import notify_admins, send_email, subject_text
 from apps.core.models import AuditLog
 from apps.nfc.models import NFCOrder
 
 from . import updates
-from .forms import BusinessPageForm, NewCardForm, ProductForm, ReviewForm, ServiceForm, SlugForm, SocialLinkForm
+from .forms import (
+    BusinessPageForm, NewCardForm, PictureForm, ProductForm, ReviewForm, ServiceForm, SlugForm, SocialLinkForm,
+    TeamMemberForm,
+)
 from django.utils.translation import gettext as _, ngettext
 
 
@@ -483,9 +486,14 @@ def card_delete(request, pk):
 # What can be added to the page: the model, its form, and how many the plan allows.
 BUSINESS_ITEMS = {
     "products": (BusinessProduct, ProductForm, lambda plan: plan.max_products),
+    "gallery": (BusinessPicture, PictureForm, lambda plan: MAX_PICTURES),
+    "team": (BusinessTeamMember, TeamMemberForm, lambda plan: MAX_TEAM),
     "services": (BusinessService, ServiceForm, lambda plan: MAX_SERVICES),
     "reviews": (BusinessReview, ReviewForm, lambda plan: MAX_REVIEWS),
 }
+# The page's own relation for each kind (the model's related_name), and the field that holds its picture.
+BUSINESS_RELATION = {"products": "products", "gallery": "pictures", "team": "team", "services": "services", "reviews": "reviews"}
+BUSINESS_PICTURE = {"products": "image", "gallery": "image", "team": "photo"}
 
 
 def _business_page(request):
@@ -502,9 +510,13 @@ def business(request):
     if page is None:
         return render(request, "dashboard/business.html", _base(request, "business", locked=True))
     plan = plan_for_card(_card(request))
-    form = BusinessPageForm(request.POST or None, instance=page)
+    old_pictures = {name: getattr(page, name).name for name in ("cover", "leader_photo")}  # the form swaps them before we can look
+    form = BusinessPageForm(request.POST or None, request.FILES or None, instance=page)
     if request.method == "POST" and form.is_valid():
         form.save()
+        for name, old in old_pictures.items():  # a replaced or removed picture leaves no file behind
+            if old and getattr(page, name).name != old:
+                page.cover.storage.delete(old)
         messages.success(request, _("Business page saved."))
         return redirect("dashboard:business")
     stats = marketplace.shop_stats(page)  # the last 30 days, shown next to each product
@@ -524,6 +536,8 @@ def business(request):
             totals=stats["totals"],
             sections=[
                 ("products", products, plan.max_products),
+                ("gallery", page.pictures.all(), MAX_PICTURES),
+                ("team", page.team.all(), MAX_TEAM),
                 ("services", page.services.all(), MAX_SERVICES),
                 ("reviews", page.reviews.all(), MAX_REVIEWS),
             ],
@@ -539,25 +553,29 @@ def business_item(request, kind, pk=None):
     model, form_class, limit_for = BUSINESS_ITEMS[kind]
     item = get_object_or_404(model, pk=pk, page=page) if pk else None
     limit = limit_for(plan_for_card(_card(request)))
-    if item is None and limit is not None and getattr(page, kind).count() >= limit:  # no limit = unlimited
+    related = getattr(page, BUSINESS_RELATION[kind])
+    if item is None and limit is not None and related.count() >= limit:  # no limit = unlimited
         messages.warning(request, _("You have used all %(limit)d places here. Remove one to add another.") % {"limit": limit})
         return redirect("dashboard:business")
-    old_picture = item.image.name if kind == "products" and item else ""  # the form swaps it before we can look
+    picture = BUSINESS_PICTURE.get(kind)  # the field that holds this kind's picture, if it has one
+    old_picture = getattr(item, picture).name if picture and item else ""  # the form swaps it before we can look
     form = form_class(request.POST or None, request.FILES or None, instance=item)
     if request.method == "POST" and form.is_valid():
         saved = form.save(commit=False)
         saved.page = page
         if item is None:
-            saved.position = getattr(page, kind).count()
+            saved.position = related.count()
         saved.save()
-        if old_picture and saved.image.name != old_picture:
-            saved.image.storage.delete(old_picture)
+        if old_picture and getattr(saved, picture).name != old_picture:
+            getattr(saved, picture).storage.delete(old_picture)
         if kind == "products":
             form.save_more(saved)
         messages.success(request, _("Saved."))
         return redirect("dashboard:business")
     titles = {
         "products": (_("Add a product"), _("Edit product")),
+        "gallery": (_("Add a gallery picture"), _("Edit gallery picture")),
+        "team": (_("Add a team member"), _("Edit team member")),
         "services": (_("Add a service"), _("Edit service")),
         "reviews": (_("Add a customer review"), _("Edit customer review")),
     }
@@ -578,7 +596,8 @@ def business_item_delete(request, kind, pk):
     if kind == "products":
         for photo in item.photos.all():
             photo.image.delete(save=False)
-        item.image.delete(save=False)
+    if kind in BUSINESS_PICTURE:
+        getattr(item, BUSINESS_PICTURE[kind]).delete(save=False)  # the file goes with the row
     item.delete()
     messages.info(request, _("Removed."))
     return redirect("dashboard:business")

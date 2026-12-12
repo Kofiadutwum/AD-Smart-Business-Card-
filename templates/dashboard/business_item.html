@@ -1,4 +1,7 @@
 {% extends "dashboard/_shell.html" %}
+{% load static %}
+{% block css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/cropper.css' %}{{ ASSET_Q }}">{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/cropper.js' %}{{ ASSET_Q }}" defer></script>{% endblock %}
 {% block title %}{{ title }} · {{ SITE_NAME }}{% endblock %}
 {% block main %}
 <div class="page-head">
@@ -24,6 +27,8 @@
       {% endfor %}
     </ul>
   {% endif %}
+  {% if kind == "gallery" and item %}<img class="edit-cover" src="{{ item.image.url }}" alt="" width="320" height="240" style="object-fit:contain;aspect-ratio:auto">{% endif %}
+  {% if kind == "team" and item and item.photo %}<img class="edit-portrait" src="{{ item.photo.url }}" alt="" width="120" height="150">{% endif %}
   <form method="post" enctype="multipart/form-data" class="form mt-4" novalidate>
     {% csrf_token %}
     {% include "components/form_fields.html" %}

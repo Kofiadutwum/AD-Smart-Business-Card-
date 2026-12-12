@@ -1,4 +1,7 @@
 {% extends "dashboard/_shell.html" %}
+{% load static %}
+{% block css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/cropper.css' %}{{ ASSET_Q }}">{% endblock %}
+{% block page_scripts %}<script src="{% static 'js/cropper.js' %}{{ ASSET_Q }}" defer></script>{% endblock %}
 {% block title %}{% blocktrans trimmed %}Business page · {{ SITE_NAME }}{% endblocktrans %}{% endblock %}
 {% block main %}
 <div class="page-head">
@@ -20,9 +23,20 @@
   <div class="split">
     <section class="panel">
       <h2 style="font-size: var(--text-lg)">{% trans "Page details" %}</h2>
-      <form method="post" class="form mt-4" novalidate>
+      <form method="post" enctype="multipart/form-data" class="form mt-4" novalidate>
         {% csrf_token %}
-        {% include "components/form_fields.html" %}
+        {% if form.non_field_errors %}<div class="form-errors" role="alert" tabindex="-1" data-error-summary>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+        {% for field in form.visible_fields %}
+          {% if field.name == "cover" %}
+            {% if page.cover %}<img class="edit-cover" src="{{ page.cover.url }}" alt="" width="320" height="180">{% endif %}
+          {% elif field.name == "leader_name" %}
+            <h3 class="edit-group">{% trans "Leader" %}</h3>
+            <p class="muted text-sm">{% trans "The person who leads the business, shown large above your team." %}</p>
+          {% elif field.name == "leader_photo" and page.leader_photo %}
+            <img class="edit-portrait" src="{{ page.leader_photo.url }}" alt="" width="120" height="150">
+          {% endif %}
+          {% include "components/field.html" %}
+        {% endfor %}
         {% hover_button _("Save") variant="ink" icon_name="check" %}
       </form>
     </section>
@@ -44,10 +58,12 @@
   {% for kind, items, limit in sections %}
     <section class="panel mt-6">
       <div class="cluster" style="justify-content:space-between">
-        <h2 style="font-size: var(--text-lg)">{% if kind == "products" %}{% trans "Products" %}{% elif kind == "services" %}{% trans "Services" %}{% else %}{% trans "Customer reviews" %}{% endif %}</h2>
+        <h2 style="font-size: var(--text-lg)">{% if kind == "products" %}{% trans "Products" %}{% elif kind == "gallery" %}{% trans "Gallery" %}{% elif kind == "team" %}{% trans "Team" %}{% elif kind == "services" %}{% trans "Services" %}{% else %}{% trans "Customer reviews" %}{% endif %}</h2>
         <span class="muted text-sm">{% if limit is None %}{% blocktrans trimmed with used=items|length %}{{ used }} added, no limit{% endblocktrans %}{% else %}{% blocktrans trimmed with used=items|length %}{{ used }} of {{ limit }} used{% endblocktrans %}{% endif %}</span>
       </div>
       {% if kind == "products" %}<p class="muted text-sm mt-2">{% trans "Each product can have up to 5 pictures." %}</p>{% endif %}
+      {% if kind == "gallery" %}<p class="muted text-sm mt-2">{% trans "Pictures of your products and events. They run along a line at the top of your page and fill a grid at the bottom." %}</p>{% endif %}
+      {% if kind == "team" %}<p class="muted text-sm mt-2">{% trans "The people who work with you, shown in a row under the leader." %}</p>{% endif %}
       {% if kind == "products" and limit is not None and items|length > limit %}
         <p class="mt-2 text-sm">{% blocktrans trimmed %}Your plan shows the first {{ limit }} products on your page.{% endblocktrans %}</p>
       {% endif %}
@@ -56,9 +72,12 @@
           {% for item in items %}
             <li class="cluster" style="justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom: var(--space-3)">
               <span class="cluster" style="--cluster: var(--space-3); min-width:0">
-                {% if kind == "products" %}<img src="{{ item.image.url }}" alt="" width="56" height="56" style="width:3.5rem;height:3.5rem;object-fit:cover;border-radius:0.5rem">{% endif %}
+                {% if kind == "products" or kind == "gallery" %}<img src="{{ item.image.url }}" alt="" width="56" height="56" style="width:3.5rem;height:3.5rem;object-fit:cover;border-radius:0.5rem">{% endif %}
+                {% if kind == "team" %}{% if item.photo %}<img src="{{ item.photo.url }}" alt="" width="56" height="56" style="width:3.5rem;height:3.5rem;object-fit:cover;border-radius:0.5rem">{% else %}<span class="edit-initials" aria-hidden="true">{{ item.initials }}</span>{% endif %}{% endif %}
                 <span style="min-width:0">
-                  <strong>{% if kind == "reviews" %}{{ item.author }}{% else %}{{ item.title }}{% endif %}</strong>
+                  <strong>{% if kind == "reviews" %}{{ item.author }}{% elif kind == "team" %}{{ item.name }}{% elif kind == "gallery" %}{{ item.caption|default:_("Picture") }}{% else %}{{ item.title }}{% endif %}</strong>
+                  {% if kind == "gallery" %}<br><span class="muted text-sm">{{ item.get_kind_display }}</span>{% endif %}
+                  {% if kind == "team" and item.role %}<br><span class="muted text-sm">{{ item.role }}</span>{% endif %}
                   {% if kind == "products" and item.price %}<br><span class="muted text-sm">{{ item.price }}</span>{% endif %}
                   {% if kind == "products" %}<br><span class="muted text-sm">{% blocktrans trimmed with views=item.views buys=item.buys %}{{ views }} opened, {{ buys }} WhatsApp taps in 30 days{% endblocktrans %}{% if item.is_hidden %} · <strong>{% trans "Hidden by our team" %}</strong>{% endif %}</span>{% endif %}
                   {% if kind == "reviews" %}<br><span class="muted text-sm">{{ item.text|truncatechars:70 }}</span>{% endif %}

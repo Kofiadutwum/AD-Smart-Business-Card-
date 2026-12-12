@@ -1,6 +1,7 @@
 """Public card pages (Figures 5A and 5B)."""
 
 import json
+from types import SimpleNamespace
 
 from django.conf import settings
 from django.contrib import messages
@@ -16,7 +17,7 @@ from apps.core.utils import rate_limited, visitor_hash
 from . import marketplace, services
 from .colors import palette
 from .forms import EnquiryForm, LeadForm, ReportForm
-from .models import BusinessEvent, CardEvent
+from .models import BusinessEvent, CardEvent, initials_of
 from django.utils.translation import gettext as _
 
 
@@ -186,7 +187,20 @@ def business_context(page, form=None, **extra):
         chips.append({"slug": marketplace.OTHER, "name": ""})  # named in the template, so it is translated
     # The cart sends one message to the same chat as Buy, so it needs a chat link that can carry a typed message.
     cart_url = marketplace.buy_url(target, "")
+    gallery = [SimpleNamespace(url=p.image.url, caption=p.caption, kind=p.kind) for p in page.pictures.all()]
+    leader = (  # the section shows once the owner has written a name
+        SimpleNamespace(
+            name=page.leader_name, title=page.leader_title, bio=page.leader_bio, photo=page.leader_photo,
+            initials=initials_of(page.leader_name),
+        )
+        if page.leader_name.strip() else None
+    )
     context = {
+        "cover": page.cover or None,
+        "gallery": gallery,
+        "has_kinds": len({g.kind for g in gallery}) > 1,  # kind chips only help when both kinds are there
+        "leader": leader,
+        "team": list(page.team.all()),
         "shop_cats": chips if len({p.cat for p in products}) > 1 else [],
         "cart_url": cart_url if "text=" in cart_url and products else "",
         "cart_intro": marketplace.cart_intro(name),
@@ -234,7 +248,7 @@ def business(request, slug):
         if product:
             services.record_business(request, context["card"], page, BusinessEvent.PRODUCT, product)
             context["picked"] = product.pk
-    return render(request, "cards/business.html", context)
+    return render(request, "cards/business_v2.html", context)
 
 
 @require_POST
@@ -252,7 +266,7 @@ def enquire(request, slug):
         return redirect(page.get_absolute_url())
     form = EnquiryForm(request.POST, auto_id="enq_%s")
     if not form.is_valid():
-        return render(request, "cards/business.html", business_context(page, form, open_enquiry=True), status=400)
+        return render(request, "cards/business_v2.html", business_context(page, form, open_enquiry=True), status=400)
     fingerprint = visitor_hash(request)
     if rate_limited(f"enquiry:{page.pk}:{fingerprint}", 3, 3600):
         messages.warning(request, _("You have already sent an enquiry. Try again in an hour."))

@@ -31,6 +31,13 @@ STRINGS = {
     "delivery": _("Delivery"),
     "shipping_delivery": _("Shipping and delivery"),
     "country": _("Country"),
+    "crop_title": _("Fit your picture"),
+    "crop_hint_fixed": _("Drag the box to choose what shows. Pull a corner to make it bigger or smaller."),
+    "crop_hint_free": _("Drag the box, and pull its corners and sides, to keep only the part you want."),
+    "crop_box": _("Crop box"),
+    "crop_use": _("Use this crop"),
+    "crop_whole": _("Use the whole picture"),
+    "crop_cancel": _("Cancel"),
 }
 
 

@@ -1,0 +1,48 @@
+/* cropper.css — the crop box (static/js/cropper.js) and the small picture previews on the business page editor. */
+
+/* --- previews beside the file boxes ------------------------------------- */
+.edit-group { margin-block: var(--space-6) var(--space-1); font-size: var(--text-base); font-weight: 600; }
+.edit-cover { display: block; width: min(100%, 20rem); aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
+.edit-portrait { display: block; width: 7.5rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
+.edit-initials {
+  display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-sm);
+  background: var(--accent-soft); color: var(--accent); font-weight: 700;
+}
+.crop__thumb { display: block; margin-top: var(--space-2); width: min(100%, 12rem); max-height: 10rem; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+
+/* --- the crop box ------------------------------------------------------- */
+.crop {
+  width: min(94vw, 46rem); max-height: 94dvh; padding: var(--space-5); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); overflow: auto;
+}
+.crop::backdrop { background: rgb(10 11 15 / 0.7); }
+.crop__title { margin: 0; font-size: var(--text-lg); font-weight: 700; }
+.crop__hint { margin: var(--space-1) 0 var(--space-4); color: var(--muted); font-size: var(--text-sm); }
+.crop__frame { display: grid; place-items: center; background: var(--bg-alt); border-radius: var(--radius); padding: var(--space-3); }
+.crop__stage { position: relative; display: inline-block; line-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.crop__stage img { display: block; max-width: 100%; max-height: min(60dvh, 34rem); width: auto; height: auto; }
+.crop__box {
+  position: absolute; cursor: move; touch-action: none;
+  outline: 2px solid #fff; outline-offset: -2px;
+  box-shadow: 0 0 0 9999px rgb(10 11 15 / 0.55); /* dims the rest of the picture */
+  background:
+    linear-gradient(#fff6 0 0) 33.33% 0 / 1px 100% no-repeat,
+    linear-gradient(#fff6 0 0) 66.66% 0 / 1px 100% no-repeat,
+    linear-gradient(#fff6 0 0) 0 33.33% / 100% 1px no-repeat,
+    linear-gradient(#fff6 0 0) 0 66.66% / 100% 1px no-repeat; /* thirds guide */
+}
+.crop__box:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.crop__handle { position: absolute; width: 1.75rem; height: 1.75rem; touch-action: none; }
+.crop__handle::after { content: ""; position: absolute; width: 0.875rem; height: 0.875rem; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45); }
+.crop__handle--nw { top: 0; left: 0; cursor: nwse-resize; } .crop__handle--nw::after { top: 0.0625rem; left: 0.0625rem; }
+.crop__handle--ne { top: 0; right: 0; cursor: nesw-resize; } .crop__handle--ne::after { top: 0.0625rem; right: 0.0625rem; }
+.crop__handle--sw { bottom: 0; left: 0; cursor: nesw-resize; } .crop__handle--sw::after { bottom: 0.0625rem; left: 0.0625rem; }
+.crop__handle--se { bottom: 0; right: 0; cursor: nwse-resize; } .crop__handle--se::after { bottom: 0.0625rem; right: 0.0625rem; }
+.crop__handle--n, .crop__handle--s { left: 50%; margin-left: -0.875rem; cursor: ns-resize; }
+.crop__handle--n { top: 0; } .crop__handle--s { bottom: 0; }
+.crop__handle--w, .crop__handle--e { top: 50%; margin-top: -0.875rem; cursor: ew-resize; }
+.crop__handle--w { left: 0; } .crop__handle--e { right: 0; }
+.crop__handle--n::after, .crop__handle--s::after { left: 0.4375rem; } .crop__handle--n::after { top: 0.0625rem; } .crop__handle--s::after { bottom: 0.0625rem; }
+.crop__handle--w::after, .crop__handle--e::after { top: 0.4375rem; } .crop__handle--w::after { left: 0.0625rem; } .crop__handle--e::after { right: 0.0625rem; }
+.crop__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-4); }
+html:has(.crop[open]) { overflow: hidden; }

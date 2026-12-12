@@ -185,12 +185,13 @@ def _webp_within(image, limit):
         image = image.resize((max(1, int(image.width * scale)), max(1, int(image.height * scale))), Image.LANCZOS)
 
 
-def process_image(upload, *, folder, max_px=800, max_bytes=None, target_bytes=None):
+def process_image(upload, *, folder, max_px=800, max_bytes=None, target_bytes=None, ratio=None):
     """Validate an uploaded picture and return a resized WebP ContentFile.
 
     Pillow must be able to decode it (JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP or TIFF); the file name and
     the browser's content type are not trusted. ``max_bytes`` limits the upload;
-    ``target_bytes`` squeezes the saved picture down to that size.
+    ``target_bytes`` squeezes the saved picture down to that size. ``ratio`` is a (width, height) shape:
+    a picture of another shape is cropped to it from the middle (the browser's crop box normally did it already).
     """
     max_bytes = max_bytes or settings.MAX_IMAGE_UPLOAD_BYTES
     if upload.size > max_bytes:
@@ -207,6 +208,17 @@ def process_image(upload, *, folder, max_px=800, max_bytes=None, target_bytes=No
     image = ImageOps.exif_transpose(image)
     if image.mode not in ("RGB", "RGBA"):
         image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+    if ratio:
+        want = ratio[0] / ratio[1]
+        if abs(image.width / image.height - want) > 0.01:  # already the right shape (cropped in the browser): leave it
+            if image.width / image.height > want:
+                width = round(image.height * want)
+                left = (image.width - width) // 2
+                image = image.crop((left, 0, left + width, image.height))
+            else:
+                height = round(image.width / want)
+                top = (image.height - height) // 2
+                image = image.crop((0, top, image.width, top + height))
     image.thumbnail((max_px, max_px), Image.LANCZOS)
 
     if target_bytes:

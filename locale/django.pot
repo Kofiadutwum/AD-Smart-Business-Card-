@@ -7,96 +7,96 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: apps/accounts/forms.py:14
+#: apps/accounts/forms.py:15
 #, python-format
 msgid "That number is already on %(limit)s accounts, the most allowed. Use a different number."
 msgstr ""
 
-#: apps/accounts/forms.py:18 apps/dashboard/forms.py:50
+#: apps/accounts/forms.py:19 apps/dashboard/forms.py:53
 msgid "Full name"
 msgstr ""
 
-#: apps/accounts/forms.py:19 apps/accounts/forms.py:61 apps/accounts/forms.py:67 apps/cards/models.py:46 apps/dashboard/forms.py:55 templates/dashboard/settings.html:16
+#: apps/accounts/forms.py:20 apps/accounts/forms.py:62 apps/accounts/forms.py:68 apps/cards/models.py:46 apps/dashboard/forms.py:58 templates/dashboard/settings.html:16
 msgid "Email address"
 msgstr ""
 
-#: apps/accounts/forms.py:21 apps/accounts/forms.py:171
+#: apps/accounts/forms.py:22 apps/accounts/forms.py:172
 msgid "Mobile number"
 msgstr ""
 
-#: apps/accounts/forms.py:22
+#: apps/accounts/forms.py:23
 msgid "We use it only to reach you about orders and delivery."
 msgstr ""
 
-#: apps/accounts/forms.py:26 apps/accounts/forms.py:62 templates/dashboard/settings.html:21
+#: apps/accounts/forms.py:27 apps/accounts/forms.py:63 templates/dashboard/settings.html:21
 msgid "Password"
 msgstr ""
 
-#: apps/accounts/forms.py:28
+#: apps/accounts/forms.py:29
 msgid "At least 8 characters. Avoid common words and all-number passwords."
 msgstr ""
 
-#: apps/accounts/forms.py:31
+#: apps/accounts/forms.py:32
 msgid "I accept the Terms of Service and Privacy Policy"
 msgstr ""
 
-#: apps/accounts/forms.py:32
+#: apps/accounts/forms.py:33
 msgid "You need to accept the terms to create an account."
 msgstr ""
 
-#: apps/accounts/forms.py:63
+#: apps/accounts/forms.py:64
 msgid "Keep me signed in"
 msgstr ""
 
-#: apps/accounts/forms.py:72
+#: apps/accounts/forms.py:73
 msgid "6-digit code"
 msgstr ""
 
-#: apps/accounts/forms.py:74
+#: apps/accounts/forms.py:75
 msgid "Enter the 6 digits from the email."
 msgstr ""
 
-#: apps/accounts/forms.py:77 apps/accounts/forms.py:119
+#: apps/accounts/forms.py:78 apps/accounts/forms.py:120
 msgid "New password"
 msgstr ""
 
-#: apps/accounts/forms.py:79 apps/accounts/forms.py:121
+#: apps/accounts/forms.py:80 apps/accounts/forms.py:122
 msgid "Confirm new password"
 msgstr ""
 
-#: apps/accounts/forms.py:85 apps/accounts/forms.py:137
+#: apps/accounts/forms.py:86 apps/accounts/forms.py:138
 msgid "The two passwords do not match."
 msgstr ""
 
-#: apps/accounts/forms.py:98
+#: apps/accounts/forms.py:99
 msgid "Phone number on your account"
 msgstr ""
 
-#: apps/accounts/forms.py:102
+#: apps/accounts/forms.py:103
 msgid "One-time password from support"
 msgstr ""
 
-#: apps/accounts/forms.py:117 apps/accounts/forms.py:149
+#: apps/accounts/forms.py:118 apps/accounts/forms.py:150
 msgid "Current password"
 msgstr ""
 
-#: apps/accounts/forms.py:131 apps/accounts/forms.py:166
+#: apps/accounts/forms.py:132 apps/accounts/forms.py:167
 msgid "That is not your current password."
 msgstr ""
 
-#: apps/accounts/forms.py:147
+#: apps/accounts/forms.py:148
 msgid "New email address"
 msgstr ""
 
-#: apps/accounts/forms.py:177 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
+#: apps/accounts/forms.py:178 apps/cards/forms.py:21 apps/core/jsstrings.py:22 apps/support/forms.py:18
 msgid "Your name"
 msgstr ""
 
-#: apps/accounts/forms.py:178
+#: apps/accounts/forms.py:179
 msgid "Company name for receipts"
 msgstr ""
 
-#: apps/accounts/forms.py:179
+#: apps/accounts/forms.py:180
 msgid "Company address for receipts"
 msgstr ""
 
@@ -383,7 +383,7 @@ msgstr ""
 msgid "Background image, button style, icon layout"
 msgstr ""
 
-#: apps/billing/models.py:151 apps/dashboard/forms.py:62
+#: apps/billing/models.py:151 apps/dashboard/forms.py:65
 msgid "Remove “Powered by AD Smart”"
 msgstr ""
 
@@ -415,7 +415,7 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: apps/billing/models.py:246 apps/cards/models.py:256 apps/dashboard/views.py:397 templates/dashboard/cards.html:17
+#: apps/billing/models.py:246 apps/cards/models.py:256 apps/dashboard/views.py:400 templates/dashboard/cards.html:17
 msgid "Card"
 msgstr ""
 
@@ -585,7 +585,7 @@ msgstr ""
 msgid "Plans are not set up yet. Please contact support."
 msgstr ""
 
-#: apps/billing/views.py:87 apps/dashboard/views.py:191
+#: apps/billing/views.py:87 apps/dashboard/views.py:194
 msgid "Please tick the box to accept the Terms and Refund Policy before paying."
 msgstr ""
 
@@ -614,7 +614,7 @@ msgstr ""
 msgid "Upgrade to %(plan)s for %(months_left)s"
 msgstr ""
 
-#: apps/billing/views.py:127 apps/dashboard/views.py:201 apps/nfc/views.py:266
+#: apps/billing/views.py:127 apps/dashboard/views.py:204 apps/nfc/views.py:266
 #, python-format
 msgid "%(reason)s You have not been charged."
 msgstr ""
@@ -711,19 +711,19 @@ msgstr ""
 msgid "Please tick the box to agree before sending your details."
 msgstr ""
 
-#: apps/cards/forms.py:22 apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/cards/forms.py:22 apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Phone"
 msgstr ""
 
-#: apps/cards/forms.py:23 apps/dashboard/views.py:397 apps/support/forms.py:18 templates/cards/_contact.html:12 templates/cards/_contact.html:45 templates/dashboard/leads.html:15 templates/dashboard/share.html:23 templates/support/contact.html:24
+#: apps/cards/forms.py:23 apps/dashboard/views.py:400 apps/support/forms.py:18 templates/cards/_contact.html:12 templates/cards/_contact.html:45 templates/dashboard/leads.html:15 templates/dashboard/share.html:23 templates/support/contact.html:24
 msgid "Email"
 msgstr ""
 
-#: apps/cards/forms.py:24 apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/cards/forms.py:24 apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Company"
 msgstr ""
 
-#: apps/cards/forms.py:25 apps/dashboard/views.py:397
+#: apps/cards/forms.py:25 apps/dashboard/views.py:400
 msgid "Message"
 msgstr ""
 
@@ -846,11 +846,11 @@ msgstr ""
 msgid "WhatsApp"
 msgstr ""
 
-#: apps/cards/models.py:49 apps/cards/models.py:347 apps/dashboard/forms.py:56 apps/nfc/forms.py:30 templates/cards/_contact.html:15 templates/cards/_contact.html:51
+#: apps/cards/models.py:49 apps/cards/models.py:347 apps/dashboard/forms.py:59 apps/nfc/forms.py:31 templates/cards/_contact.html:15 templates/cards/_contact.html:51
 msgid "Website"
 msgstr ""
 
-#: apps/cards/models.py:50 apps/dashboard/forms.py:57
+#: apps/cards/models.py:50 apps/dashboard/forms.py:60
 msgid "Physical address"
 msgstr ""
 
@@ -862,7 +862,7 @@ msgstr ""
 msgid "Map location"
 msgstr ""
 
-#: apps/cards/models.py:53 apps/dashboard/forms.py:53
+#: apps/cards/models.py:53 apps/dashboard/forms.py:56
 msgid "Short bio"
 msgstr ""
 
@@ -962,7 +962,7 @@ msgstr ""
 msgid "Location click"
 msgstr ""
 
-#: apps/cards/models.py:392 apps/dashboard/views.py:359
+#: apps/cards/models.py:392 apps/dashboard/views.py:362
 msgid "Direct link"
 msgstr ""
 
@@ -986,7 +986,7 @@ msgstr ""
 msgid "Offensive content"
 msgstr ""
 
-#: apps/cards/models.py:433 apps/dashboard/forms.py:299 apps/support/models.py:17 templates/cards/business.html:67 templates/marketing/shops.html:36
+#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:119 templates/marketing/shops.html:36
 msgid "Other"
 msgstr ""
 
@@ -1043,39 +1043,39 @@ msgstr ""
 msgid "That link is already taken."
 msgstr ""
 
-#: apps/cards/views.py:135 apps/cards/views.py:159
+#: apps/cards/views.py:136 apps/cards/views.py:160
 #, python-format
 msgid "Thank you. %(name)s has your details."
 msgstr ""
 
-#: apps/cards/views.py:144
+#: apps/cards/views.py:145
 msgid "You have already sent your details. Try again in an hour."
 msgstr ""
 
-#: apps/cards/views.py:153
+#: apps/cards/views.py:154
 #, python-format
 msgid "%(name)s shared their details with you"
 msgstr ""
 
-#: apps/cards/views.py:249
+#: apps/cards/views.py:263
 #, python-format
 msgid "Thank you. %(name)s has your enquiry."
 msgstr ""
 
-#: apps/cards/views.py:258
+#: apps/cards/views.py:272
 msgid "You have already sent an enquiry. Try again in an hour."
 msgstr ""
 
-#: apps/cards/views.py:268
+#: apps/cards/views.py:282
 #, python-format
 msgid "New enquiry from %(name)s"
 msgstr ""
 
-#: apps/cards/views.py:307
+#: apps/cards/views.py:321
 msgid "You have sent several reports already. Try again later."
 msgstr ""
 
-#: apps/cards/views.py:317
+#: apps/cards/views.py:331
 msgid "Thank you. Our support team will review this card."
 msgstr ""
 
@@ -1215,11 +1215,11 @@ msgstr ""
 msgid "j M, H:i"
 msgstr ""
 
-#: apps/core/dynamic_strings.py:51 apps/dashboard/views.py:340
+#: apps/core/dynamic_strings.py:51 apps/dashboard/views.py:343
 msgid "d M"
 msgstr ""
 
-#: apps/core/dynamic_strings.py:52 apps/dashboard/views.py:344
+#: apps/core/dynamic_strings.py:52 apps/dashboard/views.py:347
 msgid "M Y"
 msgstr ""
 
@@ -1294,7 +1294,7 @@ msgstr ""
 msgid "%(count)d NFC cards"
 msgstr ""
 
-#: apps/core/jsstrings.py:30 apps/nfc/forms.py:17 templates/marketing/nfc.html:39 templates/nfc/detail.html:83
+#: apps/core/jsstrings.py:30 apps/nfc/forms.py:18 templates/marketing/nfc.html:39 templates/nfc/detail.html:83
 msgid "Free"
 msgstr ""
 
@@ -1304,6 +1304,38 @@ msgstr ""
 
 #: apps/core/jsstrings.py:32 apps/nfc/views.py:35 templates/nfc/detail.html:83
 msgid "Shipping and delivery"
+msgstr ""
+
+#: apps/core/jsstrings.py:33 apps/nfc/forms.py:55
+msgid "Country"
+msgstr ""
+
+#: apps/core/jsstrings.py:34
+msgid "Fit your picture"
+msgstr ""
+
+#: apps/core/jsstrings.py:35
+msgid "Drag the box to choose what shows. Pull a corner to make it bigger or smaller."
+msgstr ""
+
+#: apps/core/jsstrings.py:36
+msgid "Drag the box, and pull its corners and sides, to keep only the part you want."
+msgstr ""
+
+#: apps/core/jsstrings.py:37
+msgid "Crop box"
+msgstr ""
+
+#: apps/core/jsstrings.py:38
+msgid "Use this crop"
+msgstr ""
+
+#: apps/core/jsstrings.py:39
+msgid "Use the whole picture"
+msgstr ""
+
+#: apps/core/jsstrings.py:40
+msgid "Cancel"
 msgstr ""
 
 #: apps/core/management/commands/run_daily_jobs.py:103
@@ -1328,439 +1360,515 @@ msgstr ""
 msgid "Your card details will be deleted soon"
 msgstr ""
 
-#: apps/core/utils.py:113
+#: apps/core/utils.py:117
 msgid "Enter a phone number."
 msgstr ""
 
-#: apps/core/utils.py:123
+#: apps/core/utils.py:127
 msgid "A Ghanaian number has 10 digits, for example 024 412 3456."
 msgstr ""
 
-#: apps/core/utils.py:128
+#: apps/core/utils.py:134
 msgid "Enter a Ghanaian number such as 024 412 3456, or an international number starting with +."
 msgstr ""
 
-#: apps/core/utils.py:189
+#: apps/core/utils.py:198
 #, python-format
 msgid "That image is larger than %(mb)d MB."
 msgstr ""
 
-#: apps/core/utils.py:195 apps/core/utils.py:197
+#: apps/core/utils.py:204 apps/core/utils.py:206
 msgid "Upload a picture such as a JPG, PNG, HEIC or WebP file."
 msgstr ""
 
-#: apps/core/utils.py:227
+#: apps/core/utils.py:247
 msgid "That SVG file could not be read."
 msgstr ""
 
-#: apps/core/utils.py:233
+#: apps/core/utils.py:253
 msgid "That file is not an SVG image."
 msgstr ""
 
-#: apps/core/utils.py:261
+#: apps/core/utils.py:281
 msgid "Design files can be up to 10 MB."
 msgstr ""
 
-#: apps/core/utils.py:273 apps/core/utils.py:275
+#: apps/core/utils.py:293 apps/core/utils.py:295
 msgid "Upload a JPG, PNG, WebP, SVG or PDF file."
 msgstr ""
 
-#: apps/dashboard/forms.py:24
+#: apps/dashboard/forms.py:27
 msgid "Profile photo"
 msgstr ""
 
-#: apps/dashboard/forms.py:24
+#: apps/dashboard/forms.py:27
 msgid "JPG, PNG, HEIC, WebP and more, up to 10 MB. We resize it for fast loading."
 msgstr ""
 
-#: apps/dashboard/forms.py:26
+#: apps/dashboard/forms.py:29
 msgid "Remove photo"
 msgstr ""
 
-#: apps/dashboard/forms.py:27
+#: apps/dashboard/forms.py:30
 msgid "Business logo"
 msgstr ""
 
-#: apps/dashboard/forms.py:27
+#: apps/dashboard/forms.py:30
 msgid "PNG with a transparent background works best."
 msgstr ""
 
-#: apps/dashboard/forms.py:28
+#: apps/dashboard/forms.py:31
 msgid "Remove logo"
 msgstr ""
 
-#: apps/dashboard/forms.py:29
+#: apps/dashboard/forms.py:32
 msgid "Background image"
 msgstr ""
 
-#: apps/dashboard/forms.py:30
+#: apps/dashboard/forms.py:33
 msgid "Remove background"
 msgstr ""
 
-#: apps/dashboard/forms.py:32 templates/dashboard/editor.html:116
+#: apps/dashboard/forms.py:35 templates/dashboard/editor.html:116
 msgid "Card colour"
 msgstr ""
 
-#: apps/dashboard/forms.py:32
+#: apps/dashboard/forms.py:35
 msgid "Custom"
 msgstr ""
 
-#: apps/dashboard/forms.py:35 templates/dashboard/editor.html:121
+#: apps/dashboard/forms.py:38 templates/dashboard/editor.html:121
 msgid "Custom colour"
 msgstr ""
 
-#: apps/dashboard/forms.py:36
+#: apps/dashboard/forms.py:39
 msgid "Band colour"
 msgstr ""
 
-#: apps/dashboard/forms.py:38
+#: apps/dashboard/forms.py:41
 msgid "Show on my public card"
 msgstr ""
 
-#: apps/dashboard/forms.py:51 apps/nfc/forms.py:27
+#: apps/dashboard/forms.py:54 apps/nfc/forms.py:28
 msgid "Position / job title"
 msgstr ""
 
-#: apps/dashboard/forms.py:52 apps/nfc/forms.py:26
+#: apps/dashboard/forms.py:55 apps/nfc/forms.py:27
 msgid "Business name"
 msgstr ""
 
-#: apps/dashboard/forms.py:54
+#: apps/dashboard/forms.py:57
 msgid "WhatsApp number"
 msgstr ""
 
-#: apps/dashboard/forms.py:58
+#: apps/dashboard/forms.py:61
 msgid "Ghana Post GPS address"
 msgstr ""
 
-#: apps/dashboard/forms.py:59
+#: apps/dashboard/forms.py:62
 msgid "Layout"
 msgstr ""
 
-#: apps/dashboard/forms.py:60
+#: apps/dashboard/forms.py:63
 msgid "Button style"
 msgstr ""
 
-#: apps/dashboard/forms.py:61 templates/dashboard/_shell.html:34 templates/dashboard/analytics.html:63 templates/dashboard/links.html:6
+#: apps/dashboard/forms.py:64 templates/dashboard/_shell.html:34 templates/dashboard/analytics.html:63 templates/dashboard/links.html:6
 msgid "Social links"
 msgstr ""
 
-#: apps/dashboard/forms.py:63
+#: apps/dashboard/forms.py:66
 msgid "Let search engines show my card"
 msgstr ""
 
-#: apps/dashboard/forms.py:64
+#: apps/dashboard/forms.py:67
 msgid "Let visitors send me their details"
 msgstr ""
 
-#: apps/dashboard/forms.py:65
+#: apps/dashboard/forms.py:68
 msgid "Card is visible to the public"
 msgstr ""
 
-#: apps/dashboard/forms.py:68
+#: apps/dashboard/forms.py:71
 msgid "Up to 300 characters."
 msgstr ""
 
-#: apps/dashboard/forms.py:69
+#: apps/dashboard/forms.py:72
 msgid "Can differ from your call number."
 msgstr ""
 
-#: apps/dashboard/forms.py:70
+#: apps/dashboard/forms.py:73
 msgid "For example GA-123-4567."
 msgstr ""
 
-#: apps/dashboard/forms.py:71
+#: apps/dashboard/forms.py:74
 msgid "Off by default, so your card only reaches people you share it with."
 msgstr ""
 
-#: apps/dashboard/forms.py:125
+#: apps/dashboard/forms.py:128
 msgid "Use the format GA-123-4567."
 msgstr ""
 
-#: apps/dashboard/forms.py:131 apps/dashboard/forms.py:137
+#: apps/dashboard/forms.py:134 apps/dashboard/forms.py:140
 msgid "Choose a colour."
 msgstr ""
 
-#: apps/dashboard/forms.py:197
+#: apps/dashboard/forms.py:200
 msgid "Phone number"
 msgstr ""
 
-#: apps/dashboard/forms.py:197
+#: apps/dashboard/forms.py:200
 msgid "Label"
 msgstr ""
 
-#: apps/dashboard/forms.py:200
+#: apps/dashboard/forms.py:203
 msgid "MTN, Telecel, Office…"
 msgstr ""
 
-#: apps/dashboard/forms.py:215 templates/dashboard/editor.html:208 templates/dashboard/home.html:34 templates/dashboard/share.html:17
+#: apps/dashboard/forms.py:218 templates/dashboard/editor.html:208 templates/dashboard/home.html:34 templates/dashboard/share.html:17
 msgid "Your card link"
 msgstr ""
 
-#: apps/dashboard/forms.py:216
+#: apps/dashboard/forms.py:219
 msgid "3 to 40 lowercase letters, numbers and hyphens."
 msgstr ""
 
-#: apps/dashboard/forms.py:224
+#: apps/dashboard/forms.py:227
 msgid "Platform"
 msgstr ""
 
-#: apps/dashboard/forms.py:224 templates/dashboard/cards.html:17
+#: apps/dashboard/forms.py:227 templates/dashboard/cards.html:17
 msgid "Link"
 msgstr ""
 
-#: apps/dashboard/forms.py:229
+#: apps/dashboard/forms.py:232
 msgid "Full name on the new card"
 msgstr ""
 
-#: apps/dashboard/forms.py:230
+#: apps/dashboard/forms.py:233 apps/dashboard/forms.py:288 apps/dashboard/forms.py:330
 msgid "Position"
 msgstr ""
 
-#: apps/dashboard/forms.py:243
+#: apps/dashboard/forms.py:262 templates/dashboard/business.html:31
+msgid "Cover picture"
+msgstr ""
+
+#: apps/dashboard/forms.py:263
+msgid "The wide picture across the top of your page. You choose which part of it shows."
+msgstr ""
+
+#: apps/dashboard/forms.py:265
+msgid "Remove the cover picture"
+msgstr ""
+
+#: apps/dashboard/forms.py:266
+msgid "Photo"
+msgstr ""
+
+#: apps/dashboard/forms.py:267 apps/dashboard/forms.py:325
+msgid "Remove the photo"
+msgstr ""
+
+#: apps/dashboard/forms.py:282
 msgid "Show my business page to everyone"
 msgstr ""
 
-#: apps/dashboard/forms.py:244
+#: apps/dashboard/forms.py:283
 msgid "List my shop in the AD Smart marketplace"
 msgstr ""
 
-#: apps/dashboard/forms.py:245
+#: apps/dashboard/forms.py:284
 msgid "Tagline"
 msgstr ""
 
-#: apps/dashboard/forms.py:246
+#: apps/dashboard/forms.py:285
 msgid "About your business"
 msgstr ""
 
-#: apps/dashboard/forms.py:247 templates/cards/business.html:127
+#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:227
 msgid "Opening hours"
 msgstr ""
 
-#: apps/dashboard/forms.py:250
-msgid "When it is on, an “Explore Business” button appears on your card."
-msgstr ""
-
-#: apps/dashboard/forms.py:251
-msgid "Shoppers can find your products on our shops page and our home page, and message you on WhatsApp. Untick it to stay out."
-msgstr ""
-
-#: apps/dashboard/forms.py:252
-msgid "One short line under your business name."
-msgstr ""
-
-#: apps/dashboard/forms.py:253
-msgid "One line for each day or group of days, for example Mon–Fri 8am–6pm."
-msgstr ""
-
-#: apps/dashboard/forms.py:277
-msgid "Picture"
-msgstr ""
-
-#: apps/dashboard/forms.py:277
-msgid "JPG, PNG, HEIC, WebP and more. This one is the cover."
-msgstr ""
-
-#: apps/dashboard/forms.py:279
-msgid "More pictures (optional)"
-msgstr ""
-
-#: apps/dashboard/forms.py:280
-msgid "A product can have up to 5 pictures. Shoppers see the others with arrows when they open the product."
-msgstr ""
-
-#: apps/dashboard/forms.py:287 apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/dashboard/forms.py:287 apps/dashboard/forms.py:330 apps/dashboard/forms.py:402 apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Name"
 msgstr ""
 
-#: apps/dashboard/forms.py:287
-msgid "Price (optional)"
-msgstr ""
-
-#: apps/dashboard/forms.py:287
-msgid "Category"
-msgstr ""
-
-#: apps/dashboard/forms.py:288 apps/dashboard/forms.py:329
-msgid "Description (optional)"
-msgstr ""
-
-#: apps/dashboard/forms.py:291
-msgid "Write it the way you want it shown, for example GHS 120 or From GHS 50."
+#: apps/dashboard/forms.py:289
+msgid "A few lines about them"
 msgstr ""
 
 #: apps/dashboard/forms.py:292
+msgid "When it is on, an “Explore Business” button appears on your card."
+msgstr ""
+
+#: apps/dashboard/forms.py:293
+msgid "Shoppers can find your products on our shops page and our home page, and message you on WhatsApp. Untick it to stay out."
+msgstr ""
+
+#: apps/dashboard/forms.py:294
+msgid "One short line under your business name."
+msgstr ""
+
+#: apps/dashboard/forms.py:295
+msgid "One line for each day or group of days, for example Mon–Fri 8am–6pm."
+msgstr ""
+
+#: apps/dashboard/forms.py:296
+msgid "The leader section shows on your page once you write a name here."
+msgstr ""
+
+#: apps/dashboard/forms.py:324
+msgid "Photo (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py:330
+msgid "One line about them or their work (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py:352 apps/dashboard/forms.py:392 templates/dashboard/business.html:79
+msgid "Picture"
+msgstr ""
+
+#: apps/dashboard/forms.py:352
+msgid "A product or an event. JPG, PNG, HEIC, WebP and more."
+msgstr ""
+
+#: apps/dashboard/forms.py:357
+msgid "Caption (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py:357
+msgid "This is a"
+msgstr ""
+
+#: apps/dashboard/forms.py:358
+msgid "Shown under the picture when it is opened."
+msgstr ""
+
+#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126 templates/partials/site_footer.html:13
+msgid "Product"
+msgstr ""
+
+#: apps/dashboard/forms.py:362 apps/marketing/demo.py:126
+msgid "Event"
+msgstr ""
+
+#: apps/dashboard/forms.py:392
+msgid "JPG, PNG, HEIC, WebP and more. This one is the cover."
+msgstr ""
+
+#: apps/dashboard/forms.py:394
+msgid "More pictures (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py:395
+msgid "A product can have up to 5 pictures. Shoppers see the others with arrows when they open the product."
+msgstr ""
+
+#: apps/dashboard/forms.py:402
+msgid "Price (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py:402
+msgid "Category"
+msgstr ""
+
+#: apps/dashboard/forms.py:403 apps/dashboard/forms.py:444
+msgid "Description (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py:406
+msgid "Write it the way you want it shown, for example GHS 120 or From GHS 50."
+msgstr ""
+
+#: apps/dashboard/forms.py:407
 msgid "Where shoppers find it in the marketplace."
 msgstr ""
 
-#: apps/dashboard/forms.py:314
+#: apps/dashboard/forms.py:429
 #, python-format
 msgid "A product can have %(max)d pictures. You can add %(room)d more here."
 msgstr ""
 
-#: apps/dashboard/forms.py:329
+#: apps/dashboard/forms.py:444
 msgid "Service"
 msgstr ""
 
-#: apps/dashboard/forms.py:335
+#: apps/dashboard/forms.py:450
 msgid "Stars (optional)"
 msgstr ""
 
-#: apps/dashboard/forms.py:342
+#: apps/dashboard/forms.py:457 apps/marketing/demo.py:189
 msgid "Customer name"
 msgstr ""
 
-#: apps/dashboard/forms.py:342
+#: apps/dashboard/forms.py:457
 msgid "What they said"
 msgstr ""
 
-#: apps/dashboard/forms.py:343
+#: apps/dashboard/forms.py:458
 msgid "Only add words your customer has agreed to share."
 msgstr ""
 
-#: apps/dashboard/views.py:133
+#: apps/dashboard/views.py:136
 msgid "Some details need fixing. Look for the messages in red."
 msgstr ""
 
-#: apps/dashboard/views.py:184
+#: apps/dashboard/views.py:187
 #, python-format
 msgid "Your card (%(card)s) was declined. You have not been charged. You can pay another way below."
 msgstr ""
 
-#: apps/dashboard/views.py:217
+#: apps/dashboard/views.py:220
 msgid "The changes that were waiting have been thrown away."
 msgstr ""
 
-#: apps/dashboard/views.py:233
+#: apps/dashboard/views.py:236
 #, python-format
 msgid "Your link is now /c/%(slug)s. The old link redirects here."
 msgstr ""
 
-#: apps/dashboard/views.py:237
+#: apps/dashboard/views.py:240
 msgid "Enter a link between 3 and 40 characters."
 msgstr ""
 
-#: apps/dashboard/views.py:257
+#: apps/dashboard/views.py:260
 #, python-format
 msgid "The %(plan)s plan includes %(limit)s social links. Upgrade for unlimited links."
 msgstr ""
 
-#: apps/dashboard/views.py:263
+#: apps/dashboard/views.py:266
 #, python-format
 msgid "%(label)s added."
 msgstr ""
 
-#: apps/dashboard/views.py:281
+#: apps/dashboard/views.py:284
 msgid "Link removed."
 msgstr ""
 
-#: apps/dashboard/views.py:357
+#: apps/dashboard/views.py:360
 msgid "QR code scans"
 msgstr ""
 
-#: apps/dashboard/views.py:358
+#: apps/dashboard/views.py:361
 msgid "NFC taps"
 msgstr ""
 
-#: apps/dashboard/views.py:397 templates/billing/receipts.html:11
+#: apps/dashboard/views.py:400 templates/billing/receipts.html:11
 msgid "Date"
 msgstr ""
 
-#: apps/dashboard/views.py:397 templates/dashboard/leads.html:15
+#: apps/dashboard/views.py:400 templates/dashboard/leads.html:15
 msgid "Came via"
 msgstr ""
 
-#: apps/dashboard/views.py:410
+#: apps/dashboard/views.py:413
 msgid "Contact removed."
 msgstr ""
 
-#: apps/dashboard/views.py:433
+#: apps/dashboard/views.py:436
 #, python-format
 msgid "All %(limit)d place on your plan is in use. Switch off or delete a card you no longer need, or add people to your plan."
 msgid_plural "All %(limit)d places on your plan are in use. Switch off or delete a card you no longer need, or add people to your plan."
 msgstr ""
 
-#: apps/dashboard/views.py:441
+#: apps/dashboard/views.py:444
 msgid "New card created. Fill in the details."
 msgstr ""
 
-#: apps/dashboard/views.py:455
+#: apps/dashboard/views.py:458
 msgid "Switch another card off first, or add people to your plan."
 msgstr ""
 
-#: apps/dashboard/views.py:461
+#: apps/dashboard/views.py:464
 #, python-format
 msgid "%(name)s is now live."
 msgstr ""
 
-#: apps/dashboard/views.py:461
+#: apps/dashboard/views.py:464
 #, python-format
 msgid "%(name)s is now switched off."
 msgstr ""
 
-#: apps/dashboard/views.py:471
+#: apps/dashboard/views.py:474
 msgid "You need at least one card. Edit this one instead."
 msgstr ""
 
-#: apps/dashboard/views.py:475
+#: apps/dashboard/views.py:478
 #, python-format
 msgid "%(name)s's card was deleted. Its link will show that the card no longer exists."
 msgstr ""
 
-#: apps/dashboard/views.py:508
+#: apps/dashboard/views.py:520
 msgid "Business page saved."
 msgstr ""
 
-#: apps/dashboard/views.py:543
+#: apps/dashboard/views.py:558
 #, python-format
 msgid "You have used all %(limit)d places here. Remove one to add another."
 msgstr ""
 
-#: apps/dashboard/views.py:557 apps/dashboard/views.py:614
+#: apps/dashboard/views.py:573 apps/dashboard/views.py:633
 msgid "Saved."
 msgstr ""
 
-#: apps/dashboard/views.py:560
+#: apps/dashboard/views.py:576
 msgid "Add a product"
 msgstr ""
 
-#: apps/dashboard/views.py:560
+#: apps/dashboard/views.py:576
 msgid "Edit product"
 msgstr ""
 
-#: apps/dashboard/views.py:561
+#: apps/dashboard/views.py:577
+msgid "Add a gallery picture"
+msgstr ""
+
+#: apps/dashboard/views.py:577
+msgid "Edit gallery picture"
+msgstr ""
+
+#: apps/dashboard/views.py:578
+msgid "Add a team member"
+msgstr ""
+
+#: apps/dashboard/views.py:578
+msgid "Edit team member"
+msgstr ""
+
+#: apps/dashboard/views.py:579
 msgid "Add a service"
 msgstr ""
 
-#: apps/dashboard/views.py:561
+#: apps/dashboard/views.py:579
 msgid "Edit service"
 msgstr ""
 
-#: apps/dashboard/views.py:562
+#: apps/dashboard/views.py:580
 msgid "Add a customer review"
 msgstr ""
 
-#: apps/dashboard/views.py:562
+#: apps/dashboard/views.py:580
 msgid "Edit customer review"
 msgstr ""
 
-#: apps/dashboard/views.py:583
+#: apps/dashboard/views.py:602
 msgid "Removed."
 msgstr ""
 
-#: apps/dashboard/views.py:634
+#: apps/dashboard/views.py:653
 msgid "Account details saved."
 msgstr ""
 
-#: apps/dashboard/views.py:645
+#: apps/dashboard/views.py:664
 msgid "Type your email address exactly to confirm."
 msgstr ""
 
-#: apps/dashboard/views.py:653
+#: apps/dashboard/views.py:672
 msgid "We received your account deletion request"
 msgstr ""
 
-#: apps/dashboard/views.py:657
+#: apps/dashboard/views.py:676
 msgid "Your deletion request is recorded. Your data will be removed within 30 days."
 msgstr ""
 
@@ -2043,136 +2151,248 @@ msgstr ""
 msgid "Design and print studio in Cape Coast"
 msgstr ""
 
-#: apps/marketing/views.py:169 templates/base.html:38
+#: apps/marketing/demo.py:119
+msgid "A card in the hand"
+msgstr ""
+
+#: apps/marketing/demo.py:120
+msgid "Scan to open the card"
+msgstr ""
+
+#: apps/marketing/demo.py:121
+msgid "A card on a phone"
+msgstr ""
+
+#: apps/marketing/demo.py:122
+msgid "The page on a phone"
+msgstr ""
+
+#: apps/marketing/demo.py:130
+msgid "Printed business cards"
+msgstr ""
+
+#: apps/marketing/demo.py:131
+msgid "Roll-up banner"
+msgstr ""
+
+#: apps/marketing/demo.py:132
+msgid "Branded mugs"
+msgstr ""
+
+#: apps/marketing/demo.py:133
+msgid "Logo and brand identity"
+msgstr ""
+
+#: apps/marketing/demo.py:134
+msgid "Flyer design"
+msgstr ""
+
+#: apps/marketing/demo.py:135
+msgid "NFC business card"
+msgstr ""
+
+#: apps/marketing/demo.py:136
+msgid "Social media pack"
+msgstr ""
+
+#: apps/marketing/demo.py:137
+msgid "Printed T-shirts"
+msgstr ""
+
+#: apps/marketing/demo.py:142
+msgid "A short line about this product."
+msgstr ""
+
+#: apps/marketing/demo.py:153
+msgid "Print"
+msgstr ""
+
+#: apps/marketing/demo.py:153
+msgid "Design"
+msgstr ""
+
+#: apps/marketing/demo.py:156
+msgid "A few lines from the founder about the business and what it stands for."
+msgstr ""
+
+#: apps/marketing/demo.py:159
+msgid "Team member"
+msgstr ""
+
+#: apps/marketing/demo.py:159
+msgid "Role"
+msgstr ""
+
+#: apps/marketing/demo.py:159
+msgid "One line about them or their work."
+msgstr ""
+
+#: apps/marketing/demo.py:164
+msgid "Branding for events"
+msgstr ""
+
+#: apps/marketing/demo.py:164
+msgid "Banners, programmes and badges for your day."
+msgstr ""
+
+#: apps/marketing/demo.py:165
+msgid "Delivery across Ghana"
+msgstr ""
+
+#: apps/marketing/demo.py:165
+msgid "Your order brought to your door."
+msgstr ""
+
+#: apps/marketing/demo.py:179
+msgid "A short comment from a customer goes here."
+msgstr ""
+
+#: apps/marketing/demo.py:180
+msgid "A longer comment from a customer goes here. It can run to two or three lines, so the card grows a little taller."
+msgstr ""
+
+#: apps/marketing/demo.py:181
+msgid "One line from a customer."
+msgstr ""
+
+#: apps/marketing/demo.py:182
+msgid "A comment from a customer goes here, about what they bought or how it was to deal with the shop."
+msgstr ""
+
+#: apps/marketing/demo.py:183
+msgid "Short comment."
+msgstr ""
+
+#: apps/marketing/demo.py:184
+msgid "A medium comment from a customer goes here, about a product or the service they got."
+msgstr ""
+
+#: apps/marketing/views.py:176 templates/base.html:38
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr ""
 
-#: apps/nfc/forms.py:18
+#: apps/nfc/forms.py:19
 msgid "shipping and delivery"
 msgstr ""
 
-#: apps/nfc/forms.py:25
+#: apps/nfc/forms.py:26
 msgid "Name on the card"
 msgstr ""
 
-#: apps/nfc/forms.py:28
+#: apps/nfc/forms.py:29
 msgid "Email on the card"
 msgstr ""
 
-#: apps/nfc/forms.py:29
+#: apps/nfc/forms.py:30
 msgid "Phone on the card"
 msgstr ""
 
-#: apps/nfc/forms.py:32
+#: apps/nfc/forms.py:33
 msgid "Logo"
 msgstr ""
 
-#: apps/nfc/forms.py:33
+#: apps/nfc/forms.py:34
 msgid "JPG, PNG, SVG or PDF up to 10 MB. We print from this file, so send the best quality you have."
 msgstr ""
 
-#: apps/nfc/forms.py:36
+#: apps/nfc/forms.py:37
 msgid "Reference design (optional)"
 msgstr ""
 
-#: apps/nfc/forms.py:37
+#: apps/nfc/forms.py:38
 msgid "A card or style you like. JPG, PNG, SVG or PDF up to 10 MB."
 msgstr ""
 
-#: apps/nfc/forms.py:40
+#: apps/nfc/forms.py:41
 msgid "Describe the design you want"
 msgstr ""
 
-#: apps/nfc/forms.py:42
+#: apps/nfc/forms.py:43
 msgid "Colours, layout, what goes on the front and back."
 msgstr ""
 
-#: apps/nfc/forms.py:44
+#: apps/nfc/forms.py:45
 msgid "Anything else?"
 msgstr ""
 
-#: apps/nfc/forms.py:47
+#: apps/nfc/forms.py:48
 msgid "Choose how you get your cards"
 msgstr ""
 
-#: apps/nfc/forms.py:49
+#: apps/nfc/forms.py:50
 msgid "Recipient’s name"
 msgstr ""
 
-#: apps/nfc/forms.py:51
+#: apps/nfc/forms.py:52
 msgid "Recipient’s phone"
 msgstr ""
 
-#: apps/nfc/forms.py:52
+#: apps/nfc/forms.py:53
 msgid "Outside Ghana, include the country code, for example +44 7700 900123."
 msgstr ""
 
-#: apps/nfc/forms.py:54
-msgid "Country"
-msgstr ""
-
-#: apps/nfc/forms.py:55
+#: apps/nfc/forms.py:56
 msgid "Street address"
 msgstr ""
 
-#: apps/nfc/forms.py:56
+#: apps/nfc/forms.py:57
 msgid "Town or city"
 msgstr ""
 
-#: apps/nfc/forms.py:57
+#: apps/nfc/forms.py:58
 msgid "Postcode / ZIP (if your country uses one)"
 msgstr ""
 
-#: apps/nfc/forms.py:59
+#: apps/nfc/forms.py:60
 msgid "Ghana Post GPS (optional)"
 msgstr ""
 
-#: apps/nfc/forms.py:62
+#: apps/nfc/forms.py:63
 msgid "Landmark or directions"
 msgstr ""
 
-#: apps/nfc/forms.py:65 templates/nfc/order.html:115
+#: apps/nfc/forms.py:66 templates/nfc/order.html:115
 msgid "Digital card plan"
 msgstr ""
 
-#: apps/nfc/forms.py:66
+#: apps/nfc/forms.py:67
 msgid "NFC cards open your digital card, which needs an active plan. Buy both together here."
 msgstr ""
 
-#: apps/nfc/forms.py:68 templates/billing/checkout.html:69
+#: apps/nfc/forms.py:69 templates/billing/checkout.html:69
 msgid "Promo code"
 msgstr ""
 
-#: apps/nfc/forms.py:70
+#: apps/nfc/forms.py:71
 msgid "I have read and accept the Refund Policy and Terms of Service"
 msgstr ""
 
-#: apps/nfc/forms.py:71
+#: apps/nfc/forms.py:72
 msgid "Please accept the Refund Policy before paying."
 msgstr ""
 
-#: apps/nfc/forms.py:79
+#: apps/nfc/forms.py:80
 msgid "Choose a country"
 msgstr ""
 
-#: apps/nfc/forms.py:89
+#: apps/nfc/forms.py:90
 #, python-format
 msgid "Cards for %(name)s (/c/%(slug)s)"
 msgstr ""
 
-#: apps/nfc/forms.py:115
+#: apps/nfc/forms.py:116
 msgid "Choose how many NFC cards you would like."
 msgstr ""
 
-#: apps/nfc/forms.py:125
+#: apps/nfc/forms.py:126
 msgid "Needed for delivery."
 msgstr ""
 
-#: apps/nfc/forms.py:142
+#: apps/nfc/forms.py:143
 msgid "What should we change?"
 msgstr ""
 
-#: apps/nfc/forms.py:147
+#: apps/nfc/forms.py:148
 msgid "Why are you cancelling? (optional)"
 msgstr ""
 
@@ -3036,7 +3256,7 @@ msgstr ""
 msgid "About %(first)s"
 msgstr ""
 
-#: templates/cards/_card.html:41 templates/cards/business.html:163
+#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:266
 msgid "Social media"
 msgstr ""
 
@@ -3045,7 +3265,7 @@ msgstr ""
 msgid "Share your details with %(first)s"
 msgstr ""
 
-#: templates/cards/_card.html:58 templates/cards/business.html:180
+#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:283
 msgid "Leave empty"
 msgstr ""
 
@@ -3061,11 +3281,11 @@ msgstr ""
 msgid "Let someone scan this to open the card."
 msgstr ""
 
-#: templates/cards/_card.html:76 templates/cards/business.html:195
+#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:295
 msgid "Powered by AD Smart"
 msgstr ""
 
-#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/report.html:7
+#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:298 templates/cards/report.html:7
 msgid "Report this card"
 msgstr ""
 
@@ -3094,105 +3314,149 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: templates/cards/business.html:27
-msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
-msgstr ""
-
-#: templates/cards/business.html:44 templates/cards/business.html:177
-msgid "Send an enquiry"
-msgstr ""
-
-#: templates/cards/business.html:46 templates/cards/business.html:189
-msgid "Contact card"
-msgstr ""
-
-#: templates/cards/business.html:48
-msgid "Share this page"
-msgstr ""
-
-#: templates/cards/business.html:58 templates/dashboard/business.html:47
-msgid "Products"
-msgstr ""
-
-#: templates/cards/business.html:59
-msgid "Search this shop"
-msgstr ""
-
-#: templates/cards/business.html:65 templates/marketing/shops.html:29 templates/marketing/shops.html:31
-msgid "Categories"
-msgstr ""
-
-#: templates/cards/business.html:66
-msgid "All"
-msgstr ""
-
-#: templates/cards/business.html:85 templates/marketing/shops.html:65
-msgid "Buy"
-msgstr ""
-
-#: templates/cards/business.html:92
-msgid "No products match your search."
-msgstr ""
-
-#: templates/cards/business.html:95 templates/marketing/_lightbox.html:5
-msgid "Close"
-msgstr ""
-
-#: templates/cards/business.html:99
-msgid "Previous picture"
-msgstr ""
-
-#: templates/cards/business.html:100
-msgid "Next picture"
-msgstr ""
-
-#: templates/cards/business.html:115
-msgid "About us"
-msgstr ""
-
-#: templates/cards/business.html:121 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
-msgid "Contact"
-msgstr ""
-
-#: templates/cards/business.html:134 templates/dashboard/business.html:47
-msgid "Services"
-msgstr ""
-
-#: templates/cards/business.html:148
-msgid "What customers say"
-msgstr ""
-
-#: templates/cards/business.html:152
+#: templates/cards/_review.html:2 templates/cards/business.html:152
 #, python-format
 msgid "%(rating)s out of 5 stars"
 msgstr ""
 
-#: templates/cards/business.html:183
+#: templates/cards/business.html:27 templates/cards/business_v2.html:20
+msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
+msgstr ""
+
+#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:40 templates/cards/business_v2.html:280
+msgid "Send an enquiry"
+msgstr ""
+
+#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:42 templates/cards/business_v2.html:292
+msgid "Contact card"
+msgstr ""
+
+#: templates/cards/business.html:48 templates/cards/business_v2.html:33
+msgid "Share this page"
+msgstr ""
+
+#: templates/cards/business.html:58 templates/cards/business_v2.html:108 templates/cards/business_v2.html:245 templates/dashboard/business.html:62
+msgid "Products"
+msgstr ""
+
+#: templates/cards/business.html:59 templates/cards/business_v2.html:111
+msgid "Search this shop"
+msgstr ""
+
+#: templates/cards/business.html:65 templates/cards/business_v2.html:117 templates/marketing/shops.html:29 templates/marketing/shops.html:31
+msgid "Categories"
+msgstr ""
+
+#: templates/cards/business.html:66 templates/cards/business_v2.html:118 templates/cards/business_v2.html:244
+msgid "All"
+msgstr ""
+
+#: templates/cards/business.html:85 templates/cards/business_v2.html:137 templates/marketing/shops.html:65
+msgid "Buy"
+msgstr ""
+
+#: templates/cards/business.html:92 templates/cards/business_v2.html:144
+msgid "No products match your search."
+msgstr ""
+
+#: templates/cards/business.html:95 templates/cards/business_v2.html:147 templates/cards/business_v2.html:256 templates/marketing/_lightbox.html:5
+msgid "Close"
+msgstr ""
+
+#: templates/cards/business.html:99 templates/cards/business_v2.html:151 templates/cards/business_v2.html:258
+msgid "Previous picture"
+msgstr ""
+
+#: templates/cards/business.html:100 templates/cards/business_v2.html:152 templates/cards/business_v2.html:260
+msgid "Next picture"
+msgstr ""
+
+#: templates/cards/business.html:115 templates/cards/business_v2.html:217
+msgid "About us"
+msgstr ""
+
+#: templates/cards/business.html:121 templates/cards/business_v2.html:223 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
+msgid "Contact"
+msgstr ""
+
+#: templates/cards/business.html:134 templates/cards/business_v2.html:169 templates/dashboard/business.html:62
+msgid "Services"
+msgstr ""
+
+#: templates/cards/business.html:148 templates/cards/business_v2.html:193
+msgid "What customers say"
+msgstr ""
+
+#: templates/cards/business.html:183 templates/cards/business_v2.html:286
 msgid "Send enquiry"
 msgstr ""
 
-#: templates/cards/business.html:204 templates/dashboard/business.html:79
+#: templates/cards/business.html:204 templates/cards/business_v2.html:304 templates/dashboard/business.html:99
 msgid "Add"
 msgstr ""
 
-#: templates/cards/business.html:204
+#: templates/cards/business.html:204 templates/cards/business_v2.html:304
 msgid "One less"
 msgstr ""
 
-#: templates/cards/business.html:204
+#: templates/cards/business.html:204 templates/cards/business_v2.html:304
 msgid "One more"
 msgstr ""
 
-#: templates/cards/business.html:207 templates/nfc/order.html:111
+#: templates/cards/business.html:207 templates/cards/business_v2.html:307 templates/nfc/order.html:111
 msgid "Your order"
 msgstr ""
 
-#: templates/cards/business.html:208
+#: templates/cards/business.html:208 templates/cards/business_v2.html:308
 msgid "Clear"
 msgstr ""
 
-#: templates/cards/business.html:209
+#: templates/cards/business.html:209 templates/cards/business_v2.html:309
 msgid "Send order"
+msgstr ""
+
+#: templates/cards/business_v2.html:19
+msgid "Design review: sample pictures, names and prices. Nothing here is saved."
+msgstr ""
+
+#: templates/cards/business_v2.html:51 templates/cards/business_v2.html:256 templates/dashboard/business.html:62
+msgid "Gallery"
+msgstr ""
+
+#: templates/cards/business_v2.html:54
+msgid "Open the picture"
+msgstr ""
+
+#: templates/cards/business_v2.html:62
+msgid "See every picture"
+msgstr ""
+
+#: templates/cards/business_v2.html:71
+msgid "Leadership"
+msgstr ""
+
+#: templates/cards/business_v2.html:71
+msgid "Our team"
+msgstr ""
+
+#: templates/cards/business_v2.html:173 templates/marketing/shops.html:94
+msgid "Previous"
+msgstr ""
+
+#: templates/cards/business_v2.html:183 templates/marketing/shops.html:96
+msgid "Next"
+msgstr ""
+
+#: templates/cards/business_v2.html:239
+msgid "Every picture"
+msgstr ""
+
+#: templates/cards/business_v2.html:243
+msgid "Show"
+msgstr ""
+
+#: templates/cards/business_v2.html:246
+msgid "Events"
 msgstr ""
 
 #: templates/cards/claim_attach.html:2
@@ -3497,7 +3761,7 @@ msgstr ""
 msgid "Turn off Face ID and fingerprint sign-in for this device?"
 msgstr ""
 
-#: templates/components/passkeys.html:14 templates/dashboard/business.html:69 templates/dashboard/business_item.html:16 templates/dashboard/business_item.html:22
+#: templates/components/passkeys.html:14 templates/dashboard/business.html:89 templates/dashboard/business_item.html:19 templates/dashboard/business_item.html:25
 msgid "Remove"
 msgstr ""
 
@@ -3537,7 +3801,7 @@ msgstr ""
 msgid "Edit card"
 msgstr ""
 
-#: templates/dashboard/_shell.html:35 templates/dashboard/business.html:6
+#: templates/dashboard/_shell.html:35 templates/dashboard/business.html:9
 msgid "Business page"
 msgstr ""
 
@@ -3593,7 +3857,7 @@ msgstr ""
 msgid "<strong>Your card is a draft.</strong> Only you can see it. Choose a plan to give it its permanent link and switch it on."
 msgstr ""
 
-#: templates/dashboard/_status_banner.html:8 templates/dashboard/business.html:17 templates/dashboard/editor.html:185
+#: templates/dashboard/_status_banner.html:8 templates/dashboard/business.html:20 templates/dashboard/editor.html:185
 msgid "Choose a plan"
 msgstr ""
 
@@ -3709,134 +3973,154 @@ msgstr ""
 msgid "Clicks by button"
 msgstr ""
 
-#: templates/dashboard/business.html:2
+#: templates/dashboard/business.html:5
 #, python-format
 msgid "Business page · %(SITE_NAME)s"
 msgstr ""
 
-#: templates/dashboard/business.html:7
+#: templates/dashboard/business.html:10
 msgid "A page for your business with your products, services and a way for customers to contact you."
 msgstr ""
 
-#: templates/dashboard/business.html:9
+#: templates/dashboard/business.html:12
 msgid "View page"
 msgstr ""
 
-#: templates/dashboard/business.html:9
+#: templates/dashboard/business.html:12
 msgid "Preview page"
 msgstr ""
 
-#: templates/dashboard/business.html:15
+#: templates/dashboard/business.html:18
 msgid "Business pages come with Professional and Business"
 msgstr ""
 
-#: templates/dashboard/business.html:16
+#: templates/dashboard/business.html:19
 msgid "Show up to 50 products on Professional and any number on Business, with your services, customer reviews and an enquiry form. An “Explore Business” button appears on your card."
 msgstr ""
 
-#: templates/dashboard/business.html:22
+#: templates/dashboard/business.html:25
 msgid "Page details"
 msgstr ""
 
-#: templates/dashboard/business.html:26 templates/dashboard/business_item.html:30 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
+#: templates/dashboard/business.html:34
+msgid "Leader"
+msgstr ""
+
+#: templates/dashboard/business.html:35
+msgid "The person who leads the business, shown large above your team."
+msgstr ""
+
+#: templates/dashboard/business.html:41 templates/dashboard/business_item.html:35 templates/partials/lang_switch.html:9 templates/partials/prefs.html:13
 msgid "Save"
 msgstr ""
 
-#: templates/dashboard/business.html:30
+#: templates/dashboard/business.html:45
 msgid "Your page link"
 msgstr ""
 
-#: templates/dashboard/business.html:32 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "On"
 msgstr ""
 
-#: templates/dashboard/business.html:32 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
+#: templates/dashboard/business.html:47 templates/dashboard/cards.html:23 templates/dashboard/home.html:72
 msgid "Off"
 msgstr ""
 
-#: templates/dashboard/business.html:34
+#: templates/dashboard/business.html:49
 msgid "Our team has hidden your shop from the marketplace. Contact support if you think this is a mistake."
 msgstr ""
 
-#: templates/dashboard/business.html:35
+#: templates/dashboard/business.html:50
 msgid "Listed in the marketplace"
 msgstr ""
 
-#: templates/dashboard/business.html:35
+#: templates/dashboard/business.html:50
 msgid "View the marketplace"
 msgstr ""
 
-#: templates/dashboard/business.html:36
+#: templates/dashboard/business.html:51
 msgid "Your shop joins the marketplace as soon as your page is on."
 msgstr ""
 
-#: templates/dashboard/business.html:37
+#: templates/dashboard/business.html:52
 msgid "Not in the marketplace"
 msgstr ""
 
-#: templates/dashboard/business.html:39
+#: templates/dashboard/business.html:54
 #, python-format
 msgid "Last 30 days: %(views)s page visits, %(products)s products opened, %(buys)s WhatsApp buy taps, %(enquiries)s enquiries."
 msgstr ""
 
-#: templates/dashboard/business.html:40
+#: templates/dashboard/business.html:55
 msgid "Your page uses the logo from your card, or your photo if you have no logo. Change it under Edit card."
 msgstr ""
 
-#: templates/dashboard/business.html:47
+#: templates/dashboard/business.html:62
+msgid "Team"
+msgstr ""
+
+#: templates/dashboard/business.html:62
 msgid "Customer reviews"
 msgstr ""
 
-#: templates/dashboard/business.html:48
+#: templates/dashboard/business.html:63
 #, python-format
 msgid "%(used)s added, no limit"
 msgstr ""
 
-#: templates/dashboard/business.html:48
+#: templates/dashboard/business.html:63
 #, python-format
 msgid "%(used)s of %(limit)s used"
 msgstr ""
 
-#: templates/dashboard/business.html:50
+#: templates/dashboard/business.html:65
 msgid "Each product can have up to 5 pictures."
 msgstr ""
 
-#: templates/dashboard/business.html:52
+#: templates/dashboard/business.html:66
+msgid "Pictures of your products and events. They run along a line at the top of your page and fill a grid at the bottom."
+msgstr ""
+
+#: templates/dashboard/business.html:67
+msgid "The people who work with you, shown in a row under the leader."
+msgstr ""
+
+#: templates/dashboard/business.html:69
 #, python-format
 msgid "Your plan shows the first %(limit)s products on your page."
 msgstr ""
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:83
 #, python-format
 msgid "%(views)s opened, %(buys)s WhatsApp taps in 30 days"
 msgstr ""
 
-#: templates/dashboard/business.html:63
+#: templates/dashboard/business.html:83
 msgid "Hidden by our team"
 msgstr ""
 
-#: templates/dashboard/business.html:68 templates/dashboard/cards.html:25
+#: templates/dashboard/business.html:88 templates/dashboard/cards.html:25
 msgid "Edit"
 msgstr ""
 
-#: templates/dashboard/business.html:69
+#: templates/dashboard/business.html:89
 msgid "Remove this?"
 msgstr ""
 
-#: templates/dashboard/business.html:77
+#: templates/dashboard/business.html:97
 #, python-format
 msgid "You have used all %(limit)s places here. Remove one to add another."
 msgstr ""
 
-#: templates/dashboard/business_item.html:7
+#: templates/dashboard/business_item.html:10
 msgid "Back to your business page"
 msgstr ""
 
-#: templates/dashboard/business_item.html:15
+#: templates/dashboard/business_item.html:18
 msgid "Cover"
 msgstr ""
 
-#: templates/dashboard/business_item.html:21
+#: templates/dashboard/business_item.html:24
 msgid "Make cover"
 msgstr ""
 
@@ -5745,17 +6029,9 @@ msgstr ""
 msgid "Pages"
 msgstr ""
 
-#: templates/marketing/shops.html:94
-msgid "Previous"
-msgstr ""
-
 #: templates/marketing/shops.html:95
 #, python-format
 msgid "Page %(number)s of %(total)s"
-msgstr ""
-
-#: templates/marketing/shops.html:96
-msgid "Next"
 msgstr ""
 
 #: templates/nfc/detail.html:2
@@ -6041,10 +6317,6 @@ msgstr ""
 
 #: templates/partials/site_footer.html:10
 msgid "Digital and NFC business cards by AD Graphics. Designed, printed, encoded and tested in Ghana."
-msgstr ""
-
-#: templates/partials/site_footer.html:13
-msgid "Product"
 msgstr ""
 
 #: templates/partials/site_footer.html:19
