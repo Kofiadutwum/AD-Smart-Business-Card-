@@ -18,6 +18,10 @@ from apps.cards.colors import palette
 from apps.cards.services import CRLF, _escape, _fold
 
 
+# The sample phone wears the site's own gilt, not the blue a new card starts with; owners' real cards keep their colours.
+GILT = palette("#9c7a35", "#7a5c1f")
+
+
 def demo_card(site):
     card = SimpleNamespace(
         slug="kofi-adutwum",
@@ -56,7 +60,7 @@ def demo_card(site):
     return {
         "card": card,
         "eff": effective,
-        "pal": palette("#0048A9", "#0A0E9C"),
+        "pal": GILT,
         "card_url": settings.SITE_URL + "/",
         "vcf_url": reverse("marketing:demo_vcf"),
         "demo": True,
@@ -67,7 +71,7 @@ def company_demo(card):
     """The company card as the landing page's phone shows it: the real card, in sample mode (no tracking, no forms)."""
     from apps.cards.views import card_context
 
-    return card_context(card) | {"demo": True, "lead_form": None, "qr_svg": None, "business_url": ""}
+    return card_context(card) | {"demo": True, "pal": GILT, "lead_form": None, "qr_svg": None, "business_url": ""}
 
 
 def demo_business(site, gallery):

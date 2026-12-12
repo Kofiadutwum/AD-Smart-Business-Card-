@@ -1,0 +1,227 @@
+/* site2.css — the ivory and gold look every page shares: marketing, sign-in, dashboard, staff.
+ * The page body carries .ivory and .shop2 (templates/base.html), so the colours are shop2.css's tokens and follow its dark theme;
+ * the site's own tokens are pointed at them here. The owner's coloured card pages switch it off (blocks look and look_css).
+ * The landing page adds home2.css on top. Every rule hangs off body.ivory. */
+
+/* ---------- colours: the site's tokens point at the shop page's ---------- */
+body.ivory {
+  --bg: var(--s-paper);
+  --bg-alt: var(--s-paper-2);
+  --surface: var(--s-paper-2); /* cards sit one step off the page; marketing sections swap it (see below) */
+  --surface-raised: var(--s-paper-2);
+  --ink: var(--s-ink);
+  --ink-soft: var(--s-soft);
+  --muted: var(--s-soft);
+  --border: var(--s-line);
+  --border-strong: color-mix(in srgb, var(--s-gilt) 70%, transparent);
+  --primary: var(--s-gilt-2);
+  --primary-hover: var(--s-gilt);
+  --on-primary: var(--s-on-gold);
+  --primary-soft: color-mix(in srgb, var(--s-gilt-2) 20%, var(--s-paper));
+  --link: var(--s-gilt-text);
+  --accent: var(--s-gilt-text);
+  --accent-soft: color-mix(in srgb, var(--s-gilt-2) 24%, var(--s-paper));
+  --focus: var(--s-gilt);
+  --radius-sm: 0.25rem;
+  --radius: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --pc-radius: 0.375rem;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: 0 28px 48px -26px var(--s-shadow);
+  --section-y: clamp(4rem, 2rem + 5vw, 7.5rem);
+  --wave-h: clamp(2.25rem, 5vw, 4.5rem);
+  --h-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 12'%3E%3Cpath d='M2 6c6-8 12-8 18 0s12 8 18 0 12-8 18 0 12 8 18 0 12-8 18 0 12 8 18 0 12-8 18 0 12 8 18 0' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* the staff graphs: grid and axes in gilt, the series keep their validated colours */
+  --chart-grid: color-mix(in srgb, var(--s-gilt) 18%, transparent);
+  --chart-axis: color-mix(in srgb, var(--s-gilt) 45%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ivory { color-scheme: dark; }
+}
+:root[data-theme="dark"] body.ivory { color-scheme: dark; }
+html:has(body.ivory), body.ivory { overflow-x: clip; }
+
+/* ---------- header: ivory with a gilt hairline and the gold sign-up button ---------- */
+/* over the hero it is clear with dark writing; once the page scrolls or the menu opens it turns ivory */
+.ivory .site-header:not(.site-header--hero),
+.ivory .site-header--hero.is-scrolled,
+.ivory .site-header--hero.menu-open { background: color-mix(in srgb, var(--s-paper) 90%, transparent); border-bottom-color: var(--s-line); }
+.ivory .site-header--hero .brand,
+.ivory .site-header--hero .shops-link,
+.ivory .site-header--hero .theme-toggle,
+.ivory .site-header--hero .menu-toggle,
+.ivory .site-header--hero .btn--ghost { color: var(--ink); }
+.ivory .site-header--hero .shops-link:hover,
+.ivory .site-header--hero .theme-toggle:hover,
+.ivory .site-header--hero .menu-toggle:hover,
+.ivory .site-header--hero .btn--ghost:hover { background: var(--s-paper-2); color: var(--ink); }
+.ivory .brand__mark { box-shadow: 0 0 0 1px var(--s-gilt-2), 0 6px 14px -6px var(--s-shadow); }
+.ivory .brand__text span { color: var(--s-gilt-text); }
+.ivory .mobile-menu li a[aria-current="page"] { color: var(--s-gilt-text); }
+
+/* ---------- buttons: gold when it is the one thing to press, outlined otherwise ---------- */
+.ivory .ihb,
+.ivory .btn { border-radius: var(--radius-sm); }
+.ivory .ihb { --ihb-bg: transparent; --ihb-fg: var(--ink); --ihb-border: var(--s-gilt); --ihb-fill: var(--s-gilt); --ihb-on-fill: var(--s-paper); }
+.ivory .ihb--light,
+.ivory .ihb--primary,
+.ivory .ihb--ink { --ihb-bg: var(--s-gold); --ihb-fg: var(--s-on-gold); --ihb-border: var(--s-gilt-2); --ihb-fill: var(--s-night); --ihb-on-fill: var(--s-gilt-2); }
+.ivory .btn { background: var(--s-paper); border-color: var(--border-strong); }
+.ivory .btn:hover { background: var(--s-paper-2); border-color: var(--s-gilt); }
+.ivory .btn--ghost { background: transparent; border-color: transparent; }
+.ivory .btn--ghost:hover { background: var(--s-paper-2); border-color: transparent; }
+.ivory .btn--primary { background: var(--s-gold); border-color: var(--s-gilt-2); color: var(--s-on-gold); }
+.ivory .btn--primary:hover { background: var(--s-gold); border-color: var(--s-gilt-2); filter: brightness(1.06); }
+.ivory .btn--danger { background: transparent; }
+.ivory .btn--danger:hover { background: var(--danger-soft); }
+.ivory main .btn--on-dark { background: transparent; color: var(--ink); border: 1px solid var(--s-gilt); }
+.ivory main .btn--on-dark:hover { background: var(--s-gilt); color: var(--s-paper); border-color: var(--s-gilt); }
+.ivory .badge { border-radius: var(--radius-sm); }
+.ivory .badge--accent { background: var(--s-gold); color: var(--s-on-gold); }
+.ivory .link-btn { color: var(--s-gilt-text); }
+
+/* ---------- forms ---------- */
+.ivory .input,
+.ivory .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]),
+.ivory .field select,
+.ivory .field textarea,
+.ivory .prefs select { background: var(--s-paper); border-color: var(--border-strong); border-radius: var(--radius-sm); color: var(--ink); }
+.ivory .field input:focus,
+.ivory .field select:focus,
+.ivory .field textarea:focus,
+.ivory .input:focus { border-color: var(--s-gilt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-gilt-2) 40%, transparent); outline: none; }
+.ivory .field .input-affix,
+.ivory .stepper,
+.ivory .stepper button,
+.ivory .stepper input { border-color: var(--s-gilt-2); background: var(--s-paper); color: var(--ink); }
+.ivory .check--option,
+.ivory .choice-grid label,
+.ivory .swatches label,
+.ivory .zone-option { border-color: var(--s-line); background: var(--s-paper); }
+.ivory .check--option:has(input:checked),
+.ivory .choice-grid label:has(input:checked),
+.ivory .swatches label:has(input:checked),
+.ivory .zone-option:has(input:checked) { border-color: var(--s-gilt); background: color-mix(in srgb, var(--s-gilt-2) 16%, var(--s-paper)); }
+
+/* ---------- panels, tables, notices ---------- */
+.ivory .panel { border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: none; }
+.ivory .table th { color: var(--s-gilt-text); font-weight: 600; background: transparent; }
+.ivory .table td,
+.ivory .table th { border-color: var(--s-line); }
+.ivory .table tbody tr:hover { background: color-mix(in srgb, var(--s-gilt-2) 12%, transparent); }
+.ivory .tabs a[aria-current="page"] { color: var(--s-gilt-text); border-color: var(--s-gilt); }
+.ivory .progress span,
+.ivory .meter span { background: var(--s-gold); }
+.ivory .empty { border-color: var(--s-line); }
+.ivory .alert,
+.ivory .banner { border-radius: var(--radius-sm); }
+
+/* ---------- sections: paper and paper-2 take turns, with a wavy edge between them ---------- */
+.ivory main > section { --sec-bg: var(--s-paper); --surface: var(--s-paper-2); position: relative; overflow-x: clip; background: var(--sec-bg); }
+.ivory main > section:nth-child(even) { --sec-bg: var(--s-paper-2); --surface: var(--s-paper); }
+.ivory .section { padding-block: var(--section-y); }
+.ivory .section--tight { padding-block: calc(var(--section-y) * 0.6); }
+.ivory main > section + section::before,
+.ivory main > section + section::after {
+  content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); z-index: 1; width: 200%; height: var(--wave-h); pointer-events: none; background: var(--sec-bg);
+  -webkit-mask: var(--s-wave) repeat-x 0 100% / 50% 100%; mask: var(--s-wave) repeat-x 0 100% / 50% 100%;
+}
+.ivory main > section + section::after { bottom: calc(100% - 1px + var(--wave-h) * 0.32); opacity: 0.42; }
+
+/* the heading words: big, tight, a gilt squiggle beneath */
+.ivory main :is(.section-head, .nfc, .cta-band, .about, .share-showcase) h2 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; overflow-wrap: break-word; min-width: 0; }
+.ivory main > section h3 { font-weight: 600; letter-spacing: -0.02em; }
+.ivory .lead { color: var(--s-soft); }
+.ivory .eyebrow { display: block; margin: 0; padding: 0; border: 0; background: none; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: var(--s-gilt-text); }
+.ivory .eyebrow::before { display: none; }
+.ivory main :is(.section-head h2, .nfc h2, .cta-band h2, .about h2, .share-showcase h2, .page-hero h1)::after {
+  content: ""; display: block; width: 10.5rem; height: 0.75rem; margin: 0.9rem auto 0; background: var(--s-gilt);
+  -webkit-mask: var(--h-squiggle) center / 100% 100% no-repeat; mask: var(--h-squiggle) center / 100% 100% no-repeat;
+}
+.ivory main :is(.about h2, .share-showcase h2, .nfc h2)::after { margin-left: 0; }
+.ivory .section-head,
+.ivory .section-head--center { display: block; max-width: 46rem; margin: 0 auto clamp(1.75rem, 4vw, 3rem); text-align: center; }
+.ivory .section-head > h2 { margin-top: 0.5rem; }
+.ivory .section-head .lead { max-width: 38rem; margin-inline: auto; }
+
+/* the top of a content page: centred, with a gold glow behind the words */
+.ivory .page-hero { padding: clamp(3.5rem, 2rem + 5vw, 6rem) 0 clamp(3rem, 2rem + 3vw, 5rem); background: radial-gradient(40rem 22rem at 50% 0%, color-mix(in srgb, var(--s-gilt-2) 30%, transparent), transparent 70%); text-align: center; }
+.ivory .page-hero .container { display: grid; justify-items: center; }
+.ivory .page-hero h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.ivory .page-hero .lead { margin-inline: auto; }
+.ivory .prose h2 { font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.ivory .prose a { color: var(--s-gilt-text); }
+
+/* ---------- sign-in and message pages ---------- */
+.ivory .auth-shell { background: radial-gradient(40rem 24rem at 50% 18%, color-mix(in srgb, var(--s-gilt-2) 28%, transparent), transparent 70%); }
+.ivory .auth-card { position: relative; border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--s-paper-2); box-shadow: var(--shadow-lg); }
+.ivory .auth-card::before { content: ""; position: absolute; inset: -1px auto auto -1px; width: 3rem; height: 2px; background: var(--s-gilt); }
+.ivory .auth-card h1 { font-weight: 700; letter-spacing: -0.035em; }
+.ivory .auth-alt a,
+.ivory .auth-card a:not(.btn):not(.ihb) { color: var(--s-gilt-text); }
+.ivory .divider::before,
+.ivory .divider::after { background: var(--s-line); }
+.ivory .state-page { background: radial-gradient(40rem 26rem at 50% 20%, color-mix(in srgb, var(--s-gilt-2) 28%, transparent), transparent 70%), var(--s-paper) !important; color: var(--ink) !important; }
+
+/* ---------- cards: plans, calculator ---------- */
+.ivory .plan,
+.ivory .calc { position: relative; border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: none; color: var(--ink); }
+.ivory .plan::before { content: ""; position: absolute; inset: -1px auto auto -1px; width: 3rem; height: 2px; background: var(--s-gilt); }
+.ivory .plan__head h3 { font-size: var(--text-2xl); }
+.ivory .plan__usd { font-weight: 600; letter-spacing: -0.035em; }
+.ivory .plan__blurb,
+.ivory .plan__ghs { color: var(--s-soft); }
+.ivory .plan__features li { border-top: 1px solid var(--s-line); }
+.ivory .plan--featured { border-color: var(--s-gilt); box-shadow: 0 0 0 1px var(--s-gilt), 0 30px 50px -34px var(--s-shadow); }
+.ivory .plan--featured::before { width: calc(100% + 2px); height: 3px; background: var(--s-gold); }
+.ivory .nfc-points li { border-top: 1px solid var(--s-line); }
+
+/* ---------- FAQ: hairline rows ---------- */
+.ivory .accordion details { background: transparent; border: 0; border-bottom: 1px solid var(--s-line); border-radius: 0; box-shadow: none; }
+.ivory .accordion details:first-child { border-top: 1px solid var(--s-line); }
+.ivory .accordion summary { font-weight: 500; font-size: var(--text-lg); }
+.ivory .accordion .answer { color: var(--s-soft); }
+
+/* ---------- closing band: the one big gold surface ---------- */
+.ivory .cta-band { background: var(--s-gold); border: 0; border-radius: var(--radius-sm); color: var(--s-on-gold); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45), 0 30px 50px -34px var(--s-shadow); }
+.ivory .cta-band::before { display: none; }
+.ivory .cta-band h2 { color: var(--s-on-gold); max-width: 18ch; }
+.ivory .cta-band h2::after { background: var(--s-on-gold); }
+.ivory .cta-band .ihb { --ihb-bg: var(--s-night); --ihb-fg: var(--s-gilt-2); --ihb-border: var(--s-night); --ihb-fill: #f0dfb0; --ihb-on-fill: var(--s-on-gold); }
+.ivory .cta-band .btn { background: transparent; border-color: var(--s-night); color: var(--s-on-gold); }
+.ivory .cta-band .btn:hover { background: var(--s-night); border-color: var(--s-night); color: var(--s-gilt-2); }
+
+/* ---------- footer: night-black with a gold line and grain, as on the shop pages ---------- */
+.ivory .site-footer {
+  --ink: #f3eee3; --muted: #b9bcc6; --border: rgb(255 255 255 / 0.12);
+  position: relative; isolation: isolate; border-top: 0; background: var(--s-night); color: var(--ink);
+}
+.ivory .site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--s-gilt-2), transparent); }
+.ivory .site-footer::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--s-noise); background-size: 160px; opacity: var(--s-grain); }
+.ivory .site-footer h2 { color: var(--s-gilt-2); }
+.ivory .site-footer .brand__mark { box-shadow: 0 0 0 1px var(--s-gilt-2); }
+.ivory .site-footer .brand__text span { color: var(--muted); }
+
+/* ---------- the signed-in shells: customer dashboard and staff ---------- */
+.ivory .app { background: var(--s-paper); }
+.ivory .app-side { background: var(--s-paper-2); border-right: 1px solid var(--s-line); }
+.ivory .app-top { background: color-mix(in srgb, var(--s-paper) 92%, transparent); border-bottom: 1px solid var(--s-line); }
+.ivory .app-side__foot { border-top-color: var(--s-line); }
+.ivory .app-nav__group p { color: var(--s-gilt-text); }
+.ivory .app-nav a:hover { background: var(--s-paper); color: var(--ink); }
+.ivory .app-nav a[aria-current="page"] { background: var(--s-paper); color: var(--ink); font-weight: 650; box-shadow: inset 2px 0 0 var(--s-gilt); }
+.ivory .app-nav a[aria-current="page"] .icon { color: var(--s-gilt-text); }
+.ivory .app-nav .count { background: var(--s-gold); color: var(--s-on-gold); }
+.ivory .avatar-sm { background: var(--s-gold); color: var(--s-on-gold); }
+.ivory .page-head h1 { font-weight: 700; letter-spacing: -0.035em; }
+
+/* ---------- movement: only when the visitor has not asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ivory main > section + section::before { animation: s2-drift 40s linear infinite; }
+  .ivory main > section + section::after { animation: s2-drift 62s linear infinite reverse; }
+}

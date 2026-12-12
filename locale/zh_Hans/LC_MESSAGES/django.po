@@ -609,7 +609,7 @@ msgstr "欺诈或骗局"
 msgid "Offensive content"
 msgstr "冒犯性内容"
 
-#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:118 templates/marketing/shops.html:36
+#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:68 templates/cards/business_v2.html:82 templates/marketing/shops.html:37
 msgid "Other"
 msgstr "其他"
 
@@ -1579,7 +1579,7 @@ msgstr "重新发送验证码"
 msgid "Step 2 of 3"
 msgstr "第 2 步（共 3 步）"
 
-#: templates/base.html:45
+#: templates/base.html:49
 msgid "Skip to main content"
 msgstr "跳到主要内容"
 
@@ -1873,7 +1873,7 @@ msgstr "联系方式"
 msgid "About %(first)s"
 msgstr "关于 %(first)s"
 
-#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:265
+#: templates/cards/_card.html:41 templates/cards/business.html:164 templates/cards/business_v2.html:266
 msgid "Social media"
 msgstr "社交媒体"
 
@@ -1882,7 +1882,7 @@ msgstr "社交媒体"
 msgid "Share your details with %(first)s"
 msgstr "与 %(first)s 分享您的联系方式"
 
-#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:282
+#: templates/cards/_card.html:58 templates/cards/business.html:181 templates/cards/business_v2.html:283
 msgid "Leave empty"
 msgstr "请留空"
 
@@ -1898,11 +1898,11 @@ msgstr "显示二维码"
 msgid "Let someone scan this to open the card."
 msgstr "让对方扫描此码即可打开名片。"
 
-#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:294
+#: templates/cards/_card.html:76 templates/cards/business.html:196 templates/cards/business_v2.html:295
 msgid "Powered by AD Smart"
 msgstr "由 AD Smart 提供技术支持"
 
-#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:297 templates/cards/report.html:7
+#: templates/cards/_card.html:79 templates/cards/business.html:199 templates/cards/business_v2.html:298 templates/cards/report.html:7
 msgid "Report this card"
 msgstr "举报这张名片"
 
@@ -3090,7 +3090,7 @@ msgstr "政策"
 msgid "Last updated 25 September 2026."
 msgstr "最后更新于 2026 年 9 月 25 日。"
 
-#: templates/cards/business.html:95 templates/cards/business_v2.html:146 templates/cards/business_v2.html:255 templates/marketing/_lightbox.html:5
+#: templates/cards/business.html:96 templates/cards/business_v2.html:110 templates/cards/business_v2.html:256 templates/marketing/_lightbox.html:5
 msgid "Close"
 msgstr "关闭"
 
@@ -3241,11 +3241,11 @@ msgstr "%(SITE_NAME)s —— 您的名片，轻触即达"
 msgid "Your business card, <span class=\"glow\">one tap away.</span>"
 msgstr "您的名片，<span class=\"glow\">轻触即达。</span>"
 
-#: templates/marketing/home.html:27 templates/marketing/home.html:194 templates/partials/site_header.html:51
+#: templates/marketing/home.html:27 templates/marketing/home.html:193 templates/partials/site_header.html:51
 msgid "Create my card"
 msgstr "创建我的名片"
 
-#: templates/marketing/home.html:28 templates/marketing/shops.html:86
+#: templates/marketing/home.html:28 templates/marketing/shops.html:89
 msgid "See plans and prices"
 msgstr "查看套餐与价格"
 
@@ -3301,52 +3301,52 @@ msgstr "全球"
 msgid "delivery across Ghana, shipping abroad, or free pickup"
 msgstr "加纳全境配送、国际邮寄或免费自取"
 
-#: templates/marketing/home.html:103 templates/partials/site_header.html:33
+#: templates/marketing/home.html:102 templates/partials/site_header.html:33
 msgid "How it works"
 msgstr "使用流程"
 
-#: templates/marketing/home.html:104
+#: templates/marketing/home.html:103
 msgid "From sign-up to shared in four steps."
 msgstr "从注册到分享，只需四步。"
 
-#: templates/marketing/home.html:135
+#: templates/marketing/home.html:134
 msgid "Sample digital card for Kofi Adutwum, CEO of AD Graphics. The buttons work."
 msgstr "示例电子名片：AD Graphics 首席执行官 Kofi Adutwum。按钮均可使用。"
 
-#: templates/marketing/home.html:150
+#: templates/marketing/home.html:149
 msgid "Our work"
 msgstr "我们的作品"
 
-#: templates/marketing/home.html:151
+#: templates/marketing/home.html:150
 msgid "Recent designs from the AD Graphics studio."
 msgstr "AD Graphics 工作室的近期设计。"
 
-#: templates/marketing/home.html:162 templates/marketing/pricing.html:7 templates/partials/site_footer.html:15 templates/partials/site_header.html:34
+#: templates/marketing/home.html:161 templates/marketing/pricing.html:7 templates/partials/site_footer.html:15 templates/partials/site_header.html:34
 msgid "Pricing"
 msgstr "价格"
 
-#: templates/marketing/home.html:163 templates/marketing/pricing.html:8
+#: templates/marketing/home.html:162 templates/marketing/pricing.html:8
 msgid "One simple yearly price."
 msgstr "简单明了的年费。"
 
-#: templates/marketing/home.html:180
+#: templates/marketing/home.html:179
 msgid "Questions"
 msgstr "常见疑问"
 
-#: templates/marketing/home.html:181
+#: templates/marketing/home.html:180
 msgid "Good to know."
 msgstr "了解一下。"
 
-#: templates/marketing/home.html:184
+#: templates/marketing/home.html:183
 #, python-format
 msgid "<a href=\"%(url_3)s\">Read all questions</a> or <a href=\"%(url_4)s\">ask us directly</a>."
 msgstr "<a href=\"%(url_3)s\">查看全部问题</a>，或<a href=\"%(url_4)s\">直接向我们提问</a>。"
 
-#: templates/marketing/home.html:192
+#: templates/marketing/home.html:191
 msgid "Your next introduction deserves better than paper."
 msgstr "您的下一次自我介绍，值得比纸张更好的方式。"
 
-#: templates/marketing/home.html:195
+#: templates/marketing/home.html:194
 msgid "Talk to us on WhatsApp"
 msgstr "通过 WhatsApp 联系我们"
 
@@ -3436,7 +3436,7 @@ msgstr "您的选择"
 msgid "You can edit or hide any detail on your card, download your contacts, and ask us to delete your account from Settings. We remove personal data within 30 days, except records we must keep for accounting."
 msgstr "您可以编辑或隐藏名片上的任何信息、下载联系人，并在“设置”中申请删除账户。我们会在 30 天内删除个人数据，但因会计需要必须保留的记录除外。"
 
-#: templates/cards/business.html:121 templates/cards/business_v2.html:222 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
+#: templates/cards/business.html:122 templates/cards/business_v2.html:186 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
 msgid "Contact"
 msgstr "联系我们"
 
@@ -3893,7 +3893,7 @@ msgstr "<strong>加纳以外地区邮寄。</strong>该费用包含国际运输�
 msgid "5. Your digital card plan"
 msgstr "5. 您的电子名片套餐"
 
-#: templates/cards/business.html:207 templates/cards/business_v2.html:306 templates/nfc/order.html:111
+#: templates/cards/business.html:208 templates/cards/business_v2.html:307 templates/nfc/order.html:111
 msgid "Your order"
 msgstr "您的订单"
 
@@ -4495,19 +4495,19 @@ msgstr "二维码扫描"
 msgid "NFC taps"
 msgstr "NFC 轻触"
 
-#: apps/marketing/demo.py:25
+#: apps/marketing/demo.py:29
 msgid "CEO"
 msgstr "首席执行官"
 
-#: apps/marketing/demo.py:27
+#: apps/marketing/demo.py:31
 msgid "Brand identity, print and digital design for businesses, churches, schools and events across Ghana."
 msgstr "为加纳各地的企业、教堂、学校和活动提供品牌形象、印刷与数字设计。"
 
-#: apps/marketing/demo.py:31
+#: apps/marketing/demo.py:35
 msgid "AD Graphics logo"
 msgstr "AD Graphics 标志"
 
-#: apps/marketing/demo.py:48
+#: apps/marketing/demo.py:52
 msgid "Office"
 msgstr "办公室"
 
@@ -4632,7 +4632,7 @@ msgstr "Y年n月"
 msgid "Digital business cards you share by link, QR code or NFC tap. Recipients save you to their phone in one tap, and you can update your details any time."
 msgstr "通过链接、二维码或 NFC 轻触分享的电子名片。对方一键即可存入手机，您也可以随时更新资料。"
 
-#: apps/marketing/views.py:169 templates/base.html:38
+#: apps/marketing/views.py:169 templates/base.html:42
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr "通过链接、二维码或 NFC 轻触分享您的联系方式。"
 
@@ -4828,7 +4828,7 @@ msgstr "宣传语"
 msgid "About your business"
 msgstr "关于您的业务"
 
-#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:226
+#: apps/dashboard/forms.py:286 templates/cards/business.html:128 templates/cards/business_v2.html:190
 msgid "Opening hours"
 msgstr "营业时间"
 
@@ -4925,44 +4925,44 @@ msgstr "已删除。"
 msgid "Explore Business"
 msgstr "了解业务"
 
-#: templates/cards/business.html:27 templates/cards/business_v2.html:19
+#: templates/cards/business.html:28 templates/cards/business_v2.html:20
 msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
 msgstr "只有您能看到此页面。请在控制台中开启，让所有人都能看到。"
 
-#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:39 templates/cards/business_v2.html:279
+#: templates/cards/business.html:45 templates/cards/business.html:178 templates/cards/business_v2.html:40 templates/cards/business_v2.html:280
 msgid "Send an enquiry"
 msgstr "发送咨询"
 
-#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:41 templates/cards/business_v2.html:291
+#: templates/cards/business.html:47 templates/cards/business.html:190 templates/cards/business_v2.html:42 templates/cards/business_v2.html:292
 msgid "Contact card"
 msgstr "联系名片"
 
-#: templates/cards/business.html:48 templates/cards/business_v2.html:32
+#: templates/cards/business.html:49 templates/cards/business_v2.html:33
 msgid "Share this page"
 msgstr "分享此页面"
 
-#: templates/cards/business.html:115 templates/cards/business_v2.html:216
+#: templates/cards/business.html:116 templates/cards/business_v2.html:180
 msgid "About us"
 msgstr "关于我们"
 
-#: templates/cards/business.html:58 templates/cards/business_v2.html:107 templates/cards/business_v2.html:244 templates/dashboard/business.html:61
+#: templates/cards/business.html:59 templates/cards/business_v2.html:71 templates/cards/business_v2.html:245 templates/dashboard/business.html:61
 msgid "Products"
 msgstr "产品"
 
-#: templates/cards/business.html:134 templates/cards/business_v2.html:168 templates/dashboard/business.html:61
+#: templates/cards/business.html:135 templates/cards/business_v2.html:132 templates/dashboard/business.html:61
 msgid "Services"
 msgstr "服务"
 
-#: templates/cards/business.html:148 templates/cards/business_v2.html:192
+#: templates/cards/business.html:149 templates/cards/business_v2.html:156
 msgid "What customers say"
 msgstr "客户评价"
 
-#: templates/cards/_review.html:2 templates/cards/business.html:152
+#: templates/cards/_review.html:2 templates/cards/business.html:153
 #, python-format
 msgid "%(rating)s out of 5 stars"
 msgstr "5 星中的 %(rating)s 星"
 
-#: templates/cards/business.html:183 templates/cards/business_v2.html:285
+#: templates/cards/business.html:184 templates/cards/business_v2.html:286
 msgid "Send enquiry"
 msgstr "发送咨询"
 
@@ -5030,7 +5030,7 @@ msgstr "删除"
 msgid "You have used all %(limit)s places here. Remove one to add another."
 msgstr "这里的 %(limit)s 个名额已全部用完。请先删除一个再添加新的。"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:303 templates/dashboard/business.html:98
+#: templates/cards/business.html:205 templates/cards/business_v2.html:304 templates/dashboard/business.html:98
 msgid "Add"
 msgstr "添加"
 
@@ -5100,39 +5100,39 @@ msgstr "我的客户需要安装应用或注册账户才能查看我的商家主
 msgid "No. It is an ordinary web page. It opens from the button on your card, or from its own link, on any phone."
 msgstr "不需要。它只是一个普通网页，可通过名片上的按钮或它自己的链接在任何手机上打开。"
 
-#: apps/marketing/demo.py:88
+#: apps/marketing/demo.py:92
 msgid "Logos and brand identity"
 msgstr "标志与品牌形象设计"
 
-#: apps/marketing/demo.py:88
+#: apps/marketing/demo.py:92
 msgid "A mark and a look your customers remember."
 msgstr "让客户记住的标志与风格。"
 
-#: apps/marketing/demo.py:89
+#: apps/marketing/demo.py:93
 msgid "Flyers, posters and social media designs"
 msgstr "传单、海报与社交媒体设计"
 
-#: apps/marketing/demo.py:89
+#: apps/marketing/demo.py:93
 msgid "Ready for print and for your feed."
 msgstr "可用于印刷，也可用于社交媒体。"
 
-#: apps/marketing/demo.py:90
+#: apps/marketing/demo.py:94
 msgid "Printing and packaging"
 msgstr "印刷与包装"
 
-#: apps/marketing/demo.py:90
+#: apps/marketing/demo.py:94
 msgid "T-shirts, packaging and printed materials."
 msgstr "T 恤、包装及各类印刷品。"
 
-#: apps/marketing/demo.py:91
+#: apps/marketing/demo.py:95
 msgid "Digital and NFC business cards"
 msgstr "数字名片与 NFC 名片"
 
-#: apps/marketing/demo.py:91
+#: apps/marketing/demo.py:95
 msgid "Made, printed and tap-tested in our studio."
 msgstr "由我们工作室设计、印刷，并经过轻触测试。"
 
-#: apps/marketing/demo.py:96
+#: apps/marketing/demo.py:100
 msgid "Design and print studio in Cape Coast"
 msgstr "位于开普海岸的设计与印刷工作室"
 
@@ -5580,20 +5580,20 @@ msgstr "热门商品"
 msgid "View businesses"
 msgstr "查看商家"
 
-#: templates/marketing/shops.html:3
+#: templates/marketing/shops.html:4
 #, python-format
 msgid "Shops on %(SITE_NAME)s"
 msgstr "%(SITE_NAME)s 上的店铺"
 
-#: templates/marketing/shops.html:4
+#: templates/marketing/shops.html:5
 msgid "Browse what businesses on AD Smart sell, and message the seller on WhatsApp to buy and agree the price."
 msgstr "浏览 AD Smart 商家出售的商品，并通过 WhatsApp 联系卖家购买并商定价格。"
 
-#: templates/marketing/shops.html:15
+#: templates/marketing/shops.html:14
 msgid "Marketplace"
 msgstr "商城"
 
-#: templates/marketing/shops.html:16
+#: templates/marketing/shops.html:15
 msgid "Shop from businesses on AD Smart"
 msgstr "向 AD Smart 的商家购物"
 
@@ -5617,52 +5617,52 @@ msgstr "搜索"
 msgid "AD Smart does not take payment or deliver. You deal with the seller directly, so check the product and agree the price before you pay."
 msgstr "AD Smart 不代收款项，也不负责配送。您直接与卖家交易，请在付款前核实商品并商定价格。"
 
-#: templates/cards/business.html:65 templates/cards/business_v2.html:116 templates/marketing/shops.html:29 templates/marketing/shops.html:31
+#: templates/cards/business.html:66 templates/cards/business_v2.html:80 templates/marketing/shops.html:32
 msgid "Categories"
 msgstr "分类"
 
-#: templates/marketing/shops.html:34
+#: templates/marketing/shops.html:35
 msgid "All products"
 msgstr "全部商品"
 
-#: templates/marketing/shops.html:51
+#: templates/marketing/shops.html:52
 msgid "Visit shop"
 msgstr "访问店铺"
 
-#: templates/marketing/shops.html:74
+#: templates/marketing/shops.html:77
 msgid "Report this shop"
 msgstr "举报此店铺"
 
-#: templates/marketing/shops.html:81
+#: templates/marketing/shops.html:84
 msgid "No shops match your search."
 msgstr "没有符合搜索条件的店铺。"
 
-#: templates/marketing/shops.html:82
+#: templates/marketing/shops.html:85
 msgid "Show all shops"
 msgstr "显示全部店铺"
 
-#: templates/marketing/shops.html:84
+#: templates/marketing/shops.html:87
 msgid "No shops are listed yet."
 msgstr "暂无上架的店铺。"
 
-#: templates/marketing/shops.html:85
+#: templates/marketing/shops.html:88
 msgid "Businesses on a Professional or Business plan appear here once their page is on."
 msgstr "使用 Professional 或 Business 套餐的商家，页面开启后会显示在这里。"
 
-#: templates/marketing/shops.html:92
+#: templates/marketing/shops.html:95
 msgid "Pages"
 msgstr "页码"
 
-#: templates/cards/business_v2.html:172 templates/marketing/shops.html:94
+#: templates/cards/business_v2.html:136 templates/marketing/shops.html:97
 msgid "Previous"
 msgstr "上一页"
 
-#: templates/marketing/shops.html:95
+#: templates/marketing/shops.html:98
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr "第 %(number)s 页，共 %(total)s 页"
 
-#: templates/cards/business_v2.html:182 templates/marketing/shops.html:96
+#: templates/cards/business_v2.html:146 templates/marketing/shops.html:99
 msgid "Next"
 msgstr "下一页"
 
@@ -5670,7 +5670,7 @@ msgstr "下一页"
 msgid "Shops"
 msgstr "店铺"
 
-#: templates/cards/business.html:85 templates/cards/business_v2.html:136 templates/marketing/shops.html:65
+#: templates/cards/business.html:86 templates/cards/business_v2.html:100 templates/marketing/shops.html:67
 msgid "Buy"
 msgstr "购买"
 
@@ -5679,31 +5679,31 @@ msgstr "购买"
 msgid "Hi %(shop)s, I would like to order:"
 msgstr "您好 %(shop)s，我想订购："
 
-#: templates/cards/business.html:59 templates/cards/business_v2.html:110
+#: templates/cards/business.html:60 templates/cards/business_v2.html:74
 msgid "Search this shop"
 msgstr "在本店中搜索"
 
-#: templates/cards/business.html:66 templates/cards/business_v2.html:117 templates/cards/business_v2.html:243
+#: templates/cards/business.html:67 templates/cards/business_v2.html:81 templates/cards/business_v2.html:244
 msgid "All"
 msgstr "全部"
 
-#: templates/cards/business.html:92 templates/cards/business_v2.html:143
+#: templates/cards/business.html:93 templates/cards/business_v2.html:107
 msgid "No products match your search."
 msgstr "没有符合您搜索的商品。"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:303
+#: templates/cards/business.html:205 templates/cards/business_v2.html:304
 msgid "One less"
 msgstr "减少一件"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:303
+#: templates/cards/business.html:205 templates/cards/business_v2.html:304
 msgid "One more"
 msgstr "增加一件"
 
-#: templates/cards/business.html:208 templates/cards/business_v2.html:307
+#: templates/cards/business.html:209 templates/cards/business_v2.html:308
 msgid "Clear"
 msgstr "清空"
 
-#: templates/cards/business.html:209 templates/cards/business_v2.html:308
+#: templates/cards/business.html:210 templates/cards/business_v2.html:309
 msgid "Send order"
 msgstr "发送订单"
 
@@ -5720,11 +5720,11 @@ msgstr "每件商品最多可有 5 张图片。买家打开商品后可用箭头
 msgid "A product can have %(max)d pictures. You can add %(room)d more here."
 msgstr "每件商品最多可有 %(max)d 张图片。您在这里还可以添加 %(room)d 张。"
 
-#: templates/cards/business.html:99 templates/cards/business_v2.html:150 templates/cards/business_v2.html:257
+#: templates/cards/business.html:100 templates/cards/business_v2.html:114 templates/cards/business_v2.html:258
 msgid "Previous picture"
 msgstr "上一张图片"
 
-#: templates/cards/business.html:100 templates/cards/business_v2.html:151 templates/cards/business_v2.html:259
+#: templates/cards/business.html:101 templates/cards/business_v2.html:115 templates/cards/business_v2.html:260
 msgid "Next picture"
 msgstr "下一张图片"
 
@@ -5776,11 +5776,11 @@ msgstr "通过链接、二维码或 NFC 轻触分享，随时更新您的信息�
 msgid "A service of AD Graphics, a Ghanaian design studio with over 2,500 designs delivered."
 msgstr "AD Graphics 旗下服务，加纳设计工作室，已交付 2,500 多件设计作品。"
 
-#: templates/marketing/home.html:105
+#: templates/marketing/home.html:104
 msgid "Build and preview for free. Pay only when you are happy."
 msgstr "免费创建并预览，满意后再付款。"
 
-#: templates/marketing/home.html:120
+#: templates/marketing/home.html:119
 msgid "Share it any way you like."
 msgstr "随心分享。"
 
@@ -5834,7 +5834,7 @@ msgstr "上一组产品"
 msgid "Next products"
 msgstr "下一组产品"
 
-#: templates/marketing/shops.html:73
+#: templates/marketing/shops.html:76
 #, python-format
 msgid "See all %(name)s products"
 msgstr "查看 %(name)s 的全部产品"
@@ -5928,7 +5928,7 @@ msgstr "选择一个套餐来启用您的名片。只需付款一次，可使用
 msgid "Your %(plan)s plan is paid once and never ends. Changes to your card's details are free for 12 months, then paid for card by card."
 msgstr "您的 %(plan)s 套餐一次付清，永不到期。名片资料的修改在 12 个月内免费，之后按每张名片付费。"
 
-#: templates/marketing/home.html:163 templates/marketing/pricing.html:8
+#: templates/marketing/home.html:162 templates/marketing/pricing.html:8
 msgid "Pay once. Keep your card."
 msgstr "一次付清，名片长久使用。"
 
@@ -6165,17 +6165,9 @@ msgstr "在此设备上开启"
 msgid "This browser or device cannot use Face ID or fingerprint sign-in."
 msgstr "此浏览器或设备无法使用 Face ID 或指纹登录。"
 
-#: templates/marketing/_nfc_section.html:54
-msgid "A hand holding Kofi Adutwum’s printed AD Graphics business card"
-msgstr "一只手拿着 Kofi Adutwum 的 AD Graphics 印刷名片"
-
 #: templates/marketing/home.html:18
 msgid "A phone showing Kofi Adutwum’s AD Smart contact card, with his printed NFC card and QR code card on a cord beside it"
 msgstr "一部手机显示着 Kofi Adutwum 的 AD Smart 联系人名片，旁边是挂在挂绳上的印刷 NFC 卡和二维码卡"
-
-#: templates/marketing/home.html:131
-msgid "A hand holding a printed card with a QR code"
-msgstr "一只手拿着一张印有二维码的卡片"
 
 #: templates/cards/claim_pin.html:12
 msgid "Your card is ready and its plan is already paid for, once and for good. Enter the PIN printed on the back of the card to begin."
@@ -6290,35 +6282,35 @@ msgstr "添加团队成员"
 msgid "Edit team member"
 msgstr "编辑团队成员"
 
-#: templates/cards/business_v2.html:50 templates/cards/business_v2.html:255 templates/dashboard/business.html:61
+#: templates/cards/business_v2.html:51 templates/cards/business_v2.html:256 templates/dashboard/business.html:61
 msgid "Gallery"
 msgstr "图库"
 
-#: templates/cards/business_v2.html:53
+#: templates/cards/business_v2.html:54
 msgid "Open the picture"
 msgstr "打开图片"
 
-#: templates/cards/business_v2.html:61
+#: templates/cards/business_v2.html:62
 msgid "See every picture"
 msgstr "查看所有图片"
 
-#: templates/cards/business_v2.html:70
+#: templates/cards/business_v2.html:202
 msgid "Leadership"
 msgstr "领导团队"
 
-#: templates/cards/business_v2.html:70
+#: templates/cards/business_v2.html:202
 msgid "Our team"
 msgstr "我们的团队"
 
-#: templates/cards/business_v2.html:238
+#: templates/cards/business_v2.html:239
 msgid "Every picture"
 msgstr "所有图片"
 
-#: templates/cards/business_v2.html:242
+#: templates/cards/business_v2.html:243
 msgid "Show"
 msgstr "显示"
 
-#: templates/cards/business_v2.html:245
+#: templates/cards/business_v2.html:246
 msgid "Events"
 msgstr "活动"
 
@@ -6341,6 +6333,20 @@ msgstr "您的产品和活动图片。它们在页面顶部沿一条线滚动，
 #: templates/dashboard/business.html:66
 msgid "The people who work with you, shown in a row under the leader."
 msgstr "与您共事的人，以一排形式显示在负责人下方。"
+
+#: templates/marketing/_nfc_section.html:54
+msgid "Kofi Adutwum’s printed AD Graphics business card"
+msgstr "Kofi Adutwum 的 AD Graphics 印刷名片"
+
+#: templates/marketing/home.html:130
+msgid "A printed card with a QR code"
+msgstr "印有二维码的印刷卡片"
+
+#~ msgid "A hand holding Kofi Adutwum’s printed AD Graphics business card"
+#~ msgstr "一只手拿着 Kofi Adutwum 的 AD Graphics 印刷名片"
+
+#~ msgid "A hand holding a printed card with a QR code"
+#~ msgstr "一只手拿着一张印有二维码的卡片"
 
 #~ msgid "A card in the hand"
 #~ msgstr "手中的名片"

@@ -612,7 +612,7 @@ msgstr "Fraude ou arnaque"
 msgid "Offensive content"
 msgstr "Contenu choquant"
 
-#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:67 templates/cards/business_v2.html:118 templates/marketing/shops.html:36
+#: apps/cards/models.py:433 apps/dashboard/forms.py:414 apps/support/models.py:17 templates/cards/business.html:68 templates/cards/business_v2.html:82 templates/marketing/shops.html:37
 msgid "Other"
 msgstr "Autre"
 
@@ -1588,7 +1588,7 @@ msgstr "Envoyer un nouveau code"
 msgid "Step 2 of 3"
 msgstr "Étape 2 sur 3"
 
-#: templates/base.html:45
+#: templates/base.html:49
 msgid "Skip to main content"
 msgstr "Aller au contenu principal"
 
@@ -1882,7 +1882,7 @@ msgstr "Coordonnées"
 msgid "About %(first)s"
 msgstr "À propos de %(first)s"
 
-#: templates/cards/_card.html:41 templates/cards/business.html:163 templates/cards/business_v2.html:265
+#: templates/cards/_card.html:41 templates/cards/business.html:164 templates/cards/business_v2.html:266
 msgid "Social media"
 msgstr "Réseaux sociaux"
 
@@ -1891,7 +1891,7 @@ msgstr "Réseaux sociaux"
 msgid "Share your details with %(first)s"
 msgstr "Partagez vos coordonnées avec %(first)s"
 
-#: templates/cards/_card.html:58 templates/cards/business.html:180 templates/cards/business_v2.html:282
+#: templates/cards/_card.html:58 templates/cards/business.html:181 templates/cards/business_v2.html:283
 msgid "Leave empty"
 msgstr "Laisser vide"
 
@@ -1907,11 +1907,11 @@ msgstr "Afficher le code QR"
 msgid "Let someone scan this to open the card."
 msgstr "Faites scanner ceci pour ouvrir la carte."
 
-#: templates/cards/_card.html:76 templates/cards/business.html:195 templates/cards/business_v2.html:294
+#: templates/cards/_card.html:76 templates/cards/business.html:196 templates/cards/business_v2.html:295
 msgid "Powered by AD Smart"
 msgstr "Propulsé par AD Smart"
 
-#: templates/cards/_card.html:79 templates/cards/business.html:198 templates/cards/business_v2.html:297 templates/cards/report.html:7
+#: templates/cards/_card.html:79 templates/cards/business.html:199 templates/cards/business_v2.html:298 templates/cards/report.html:7
 msgid "Report this card"
 msgstr "Signaler cette carte"
 
@@ -3104,7 +3104,7 @@ msgstr "Politiques"
 msgid "Last updated 25 September 2026."
 msgstr "Dernière mise à jour le 25 septembre 2026."
 
-#: templates/cards/business.html:95 templates/cards/business_v2.html:146 templates/cards/business_v2.html:255 templates/marketing/_lightbox.html:5
+#: templates/cards/business.html:96 templates/cards/business_v2.html:110 templates/cards/business_v2.html:256 templates/marketing/_lightbox.html:5
 msgid "Close"
 msgstr "Fermer"
 
@@ -3255,11 +3255,11 @@ msgstr "%(SITE_NAME)s — votre carte de visite, à portée de main"
 msgid "Your business card, <span class=\"glow\">one tap away.</span>"
 msgstr "Votre carte de visite, <span class=\"glow\">à portée de main.</span>"
 
-#: templates/marketing/home.html:27 templates/marketing/home.html:194 templates/partials/site_header.html:51
+#: templates/marketing/home.html:27 templates/marketing/home.html:193 templates/partials/site_header.html:51
 msgid "Create my card"
 msgstr "Créer ma carte"
 
-#: templates/marketing/home.html:28 templates/marketing/shops.html:86
+#: templates/marketing/home.html:28 templates/marketing/shops.html:89
 msgid "See plans and prices"
 msgstr "Voir les formules et les prix"
 
@@ -3315,52 +3315,52 @@ msgstr "Dans le monde entier"
 msgid "delivery across Ghana, shipping abroad, or free pickup"
 msgstr "livraison partout au Ghana, expédition à l’étranger ou retrait gratuit"
 
-#: templates/marketing/home.html:103 templates/partials/site_header.html:33
+#: templates/marketing/home.html:102 templates/partials/site_header.html:33
 msgid "How it works"
 msgstr "Comment ça marche"
 
-#: templates/marketing/home.html:104
+#: templates/marketing/home.html:103
 msgid "From sign-up to shared in four steps."
 msgstr "De l’inscription au partage en quatre étapes."
 
-#: templates/marketing/home.html:135
+#: templates/marketing/home.html:134
 msgid "Sample digital card for Kofi Adutwum, CEO of AD Graphics. The buttons work."
 msgstr "Exemple de carte numérique de Kofi Adutwum, PDG d’AD Graphics. Les boutons fonctionnent."
 
-#: templates/marketing/home.html:150
+#: templates/marketing/home.html:149
 msgid "Our work"
 msgstr "Nos réalisations"
 
-#: templates/marketing/home.html:151
+#: templates/marketing/home.html:150
 msgid "Recent designs from the AD Graphics studio."
 msgstr "Créations récentes du studio AD Graphics."
 
-#: templates/marketing/home.html:162 templates/marketing/pricing.html:7 templates/partials/site_footer.html:15 templates/partials/site_header.html:34
+#: templates/marketing/home.html:161 templates/marketing/pricing.html:7 templates/partials/site_footer.html:15 templates/partials/site_header.html:34
 msgid "Pricing"
 msgstr "Tarifs"
 
-#: templates/marketing/home.html:163 templates/marketing/pricing.html:8
+#: templates/marketing/home.html:162 templates/marketing/pricing.html:8
 msgid "One simple yearly price."
 msgstr "Un seul tarif annuel, simple."
 
-#: templates/marketing/home.html:180
+#: templates/marketing/home.html:179
 msgid "Questions"
 msgstr "Questions"
 
-#: templates/marketing/home.html:181
+#: templates/marketing/home.html:180
 msgid "Good to know."
 msgstr "Bon à savoir."
 
-#: templates/marketing/home.html:184
+#: templates/marketing/home.html:183
 #, python-format
 msgid "<a href=\"%(url_3)s\">Read all questions</a> or <a href=\"%(url_4)s\">ask us directly</a>."
 msgstr "<a href=\"%(url_3)s\">Lisez toutes les questions</a> ou <a href=\"%(url_4)s\">posez-nous la vôtre directement</a>."
 
-#: templates/marketing/home.html:192
+#: templates/marketing/home.html:191
 msgid "Your next introduction deserves better than paper."
 msgstr "Votre prochaine présentation mérite mieux que du papier."
 
-#: templates/marketing/home.html:195
+#: templates/marketing/home.html:194
 msgid "Talk to us on WhatsApp"
 msgstr "Écrivez-nous sur WhatsApp"
 
@@ -3450,7 +3450,7 @@ msgstr "Vos choix"
 msgid "You can edit or hide any detail on your card, download your contacts, and ask us to delete your account from Settings. We remove personal data within 30 days, except records we must keep for accounting."
 msgstr "Vous pouvez modifier ou masquer n’importe quelle information de votre carte, télécharger vos contacts et nous demander de supprimer votre compte depuis les paramètres. Nous supprimons les données personnelles sous 30 jours, sauf les documents que nous devons conserver à des fins comptables."
 
-#: templates/cards/business.html:121 templates/cards/business_v2.html:222 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
+#: templates/cards/business.html:122 templates/cards/business_v2.html:186 templates/marketing/legal_privacy.html:29 templates/partials/site_footer.html:23 templates/partials/site_header.html:37 templates/support/contact.html:6
 msgid "Contact"
 msgstr "Contact"
 
@@ -3907,7 +3907,7 @@ msgstr "<strong>Expédition hors du Ghana.</strong> Les frais couvrent l’expé
 msgid "5. Your digital card plan"
 msgstr "5. Votre formule de carte numérique"
 
-#: templates/cards/business.html:207 templates/cards/business_v2.html:306 templates/nfc/order.html:111
+#: templates/cards/business.html:208 templates/cards/business_v2.html:307 templates/nfc/order.html:111
 msgid "Your order"
 msgstr "Votre commande"
 
@@ -4518,19 +4518,19 @@ msgstr "Scans du code QR"
 msgid "NFC taps"
 msgstr "Appuis NFC"
 
-#: apps/marketing/demo.py:25
+#: apps/marketing/demo.py:29
 msgid "CEO"
 msgstr "PDG"
 
-#: apps/marketing/demo.py:27
+#: apps/marketing/demo.py:31
 msgid "Brand identity, print and digital design for businesses, churches, schools and events across Ghana."
 msgstr "Identité de marque, design imprimé et numérique pour entreprises, églises, écoles et événements dans tout le Ghana."
 
-#: apps/marketing/demo.py:31
+#: apps/marketing/demo.py:35
 msgid "AD Graphics logo"
 msgstr "Logo d’AD Graphics"
 
-#: apps/marketing/demo.py:48
+#: apps/marketing/demo.py:52
 msgid "Office"
 msgstr "Bureau"
 
@@ -4657,7 +4657,7 @@ msgstr "M Y"
 msgid "Digital business cards you share by link, QR code or NFC tap. Recipients save you to their phone in one tap, and you can update your details any time."
 msgstr "Cartes de visite numériques que vous partagez par lien, code QR ou NFC. Vos contacts vous enregistrent dans leur téléphone en un geste, et vous pouvez mettre à jour vos informations à tout moment."
 
-#: apps/marketing/views.py:169 templates/base.html:38
+#: apps/marketing/views.py:169 templates/base.html:42
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr "Partagez vos coordonnées par lien, code QR ou NFC."
 
@@ -4853,7 +4853,7 @@ msgstr "Slogan"
 msgid "About your business"
 msgstr "À propos de votre entreprise"
 
-#: apps/dashboard/forms.py:286 templates/cards/business.html:127 templates/cards/business_v2.html:226
+#: apps/dashboard/forms.py:286 templates/cards/business.html:128 templates/cards/business_v2.html:190
 msgid "Opening hours"
 msgstr "Horaires d’ouverture"
 
@@ -4950,44 +4950,44 @@ msgstr "Supprimé."
 msgid "Explore Business"
 msgstr "Découvrir l’entreprise"
 
-#: templates/cards/business.html:27 templates/cards/business_v2.html:19
+#: templates/cards/business.html:28 templates/cards/business_v2.html:20
 msgid "Only you can see this page. Switch it on in your dashboard to show it to everyone."
 msgstr "Vous seul pouvez voir cette page. Activez-la dans votre tableau de bord pour la montrer à tout le monde."
 
-#: templates/cards/business.html:44 templates/cards/business.html:177 templates/cards/business_v2.html:39 templates/cards/business_v2.html:279
+#: templates/cards/business.html:45 templates/cards/business.html:178 templates/cards/business_v2.html:40 templates/cards/business_v2.html:280
 msgid "Send an enquiry"
 msgstr "Envoyer une demande"
 
-#: templates/cards/business.html:46 templates/cards/business.html:189 templates/cards/business_v2.html:41 templates/cards/business_v2.html:291
+#: templates/cards/business.html:47 templates/cards/business.html:190 templates/cards/business_v2.html:42 templates/cards/business_v2.html:292
 msgid "Contact card"
 msgstr "Carte de contact"
 
-#: templates/cards/business.html:48 templates/cards/business_v2.html:32
+#: templates/cards/business.html:49 templates/cards/business_v2.html:33
 msgid "Share this page"
 msgstr "Partager cette page"
 
-#: templates/cards/business.html:115 templates/cards/business_v2.html:216
+#: templates/cards/business.html:116 templates/cards/business_v2.html:180
 msgid "About us"
 msgstr "À propos de nous"
 
-#: templates/cards/business.html:58 templates/cards/business_v2.html:107 templates/cards/business_v2.html:244 templates/dashboard/business.html:61
+#: templates/cards/business.html:59 templates/cards/business_v2.html:71 templates/cards/business_v2.html:245 templates/dashboard/business.html:61
 msgid "Products"
 msgstr "Produits"
 
-#: templates/cards/business.html:134 templates/cards/business_v2.html:168 templates/dashboard/business.html:61
+#: templates/cards/business.html:135 templates/cards/business_v2.html:132 templates/dashboard/business.html:61
 msgid "Services"
 msgstr "Services"
 
-#: templates/cards/business.html:148 templates/cards/business_v2.html:192
+#: templates/cards/business.html:149 templates/cards/business_v2.html:156
 msgid "What customers say"
 msgstr "Ce que disent nos clients"
 
-#: templates/cards/_review.html:2 templates/cards/business.html:152
+#: templates/cards/_review.html:2 templates/cards/business.html:153
 #, python-format
 msgid "%(rating)s out of 5 stars"
 msgstr "%(rating)s étoiles sur 5"
 
-#: templates/cards/business.html:183 templates/cards/business_v2.html:285
+#: templates/cards/business.html:184 templates/cards/business_v2.html:286
 msgid "Send enquiry"
 msgstr "Envoyer la demande"
 
@@ -5055,7 +5055,7 @@ msgstr "Supprimer"
 msgid "You have used all %(limit)s places here. Remove one to add another."
 msgstr "Vous avez utilisé les %(limit)s places disponibles ici. Supprimez-en une pour en ajouter une autre."
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:303 templates/dashboard/business.html:98
+#: templates/cards/business.html:205 templates/cards/business_v2.html:304 templates/dashboard/business.html:98
 msgid "Add"
 msgstr "Ajouter"
 
@@ -5125,39 +5125,39 @@ msgstr "Mes clients ont-ils besoin d’une application ou d’un compte pour voi
 msgid "No. It is an ordinary web page. It opens from the button on your card, or from its own link, on any phone."
 msgstr "Non. C’est une page web ordinaire. Elle s’ouvre depuis le bouton de votre carte, ou depuis son propre lien, sur n’importe quel téléphone."
 
-#: apps/marketing/demo.py:88
+#: apps/marketing/demo.py:92
 msgid "Logos and brand identity"
 msgstr "Logos et identité de marque"
 
-#: apps/marketing/demo.py:88
+#: apps/marketing/demo.py:92
 msgid "A mark and a look your customers remember."
 msgstr "Un logo et une image que vos clients retiennent."
 
-#: apps/marketing/demo.py:89
+#: apps/marketing/demo.py:93
 msgid "Flyers, posters and social media designs"
 msgstr "Flyers, affiches et visuels pour les réseaux sociaux"
 
-#: apps/marketing/demo.py:89
+#: apps/marketing/demo.py:93
 msgid "Ready for print and for your feed."
 msgstr "Prêts pour l’impression et pour votre fil d’actualité."
 
-#: apps/marketing/demo.py:90
+#: apps/marketing/demo.py:94
 msgid "Printing and packaging"
 msgstr "Impression et emballages"
 
-#: apps/marketing/demo.py:90
+#: apps/marketing/demo.py:94
 msgid "T-shirts, packaging and printed materials."
 msgstr "T-shirts, emballages et supports imprimés."
 
-#: apps/marketing/demo.py:91
+#: apps/marketing/demo.py:95
 msgid "Digital and NFC business cards"
 msgstr "Cartes de visite numériques et NFC"
 
-#: apps/marketing/demo.py:91
+#: apps/marketing/demo.py:95
 msgid "Made, printed and tap-tested in our studio."
 msgstr "Conçues, imprimées et testées au contact dans notre studio."
 
-#: apps/marketing/demo.py:96
+#: apps/marketing/demo.py:100
 msgid "Design and print studio in Cape Coast"
 msgstr "Studio de design et d’impression à Cape Coast"
 
@@ -5605,20 +5605,20 @@ msgstr "Produits populaires"
 msgid "View businesses"
 msgstr "Voir les entreprises"
 
-#: templates/marketing/shops.html:3
+#: templates/marketing/shops.html:4
 #, python-format
 msgid "Shops on %(SITE_NAME)s"
 msgstr "Boutiques sur %(SITE_NAME)s"
 
-#: templates/marketing/shops.html:4
+#: templates/marketing/shops.html:5
 msgid "Browse what businesses on AD Smart sell, and message the seller on WhatsApp to buy and agree the price."
 msgstr "Parcourez ce que vendent les entreprises d’AD Smart et écrivez au vendeur sur WhatsApp pour acheter et convenir du prix."
 
-#: templates/marketing/shops.html:15
+#: templates/marketing/shops.html:14
 msgid "Marketplace"
 msgstr "Place de marché"
 
-#: templates/marketing/shops.html:16
+#: templates/marketing/shops.html:15
 msgid "Shop from businesses on AD Smart"
 msgstr "Achetez auprès des entreprises d’AD Smart"
 
@@ -5642,52 +5642,52 @@ msgstr "Rechercher"
 msgid "AD Smart does not take payment or deliver. You deal with the seller directly, so check the product and agree the price before you pay."
 msgstr "AD Smart n’encaisse aucun paiement et ne livre pas. Vous traitez directement avec le vendeur : vérifiez le produit et convenez du prix avant de payer."
 
-#: templates/cards/business.html:65 templates/cards/business_v2.html:116 templates/marketing/shops.html:29 templates/marketing/shops.html:31
+#: templates/cards/business.html:66 templates/cards/business_v2.html:80 templates/marketing/shops.html:32
 msgid "Categories"
 msgstr "Catégories"
 
-#: templates/marketing/shops.html:34
+#: templates/marketing/shops.html:35
 msgid "All products"
 msgstr "Tous les produits"
 
-#: templates/marketing/shops.html:51
+#: templates/marketing/shops.html:52
 msgid "Visit shop"
 msgstr "Voir la boutique"
 
-#: templates/marketing/shops.html:74
+#: templates/marketing/shops.html:77
 msgid "Report this shop"
 msgstr "Signaler cette boutique"
 
-#: templates/marketing/shops.html:81
+#: templates/marketing/shops.html:84
 msgid "No shops match your search."
 msgstr "Aucune boutique ne correspond à votre recherche."
 
-#: templates/marketing/shops.html:82
+#: templates/marketing/shops.html:85
 msgid "Show all shops"
 msgstr "Voir toutes les boutiques"
 
-#: templates/marketing/shops.html:84
+#: templates/marketing/shops.html:87
 msgid "No shops are listed yet."
 msgstr "Aucune boutique n’est encore listée."
 
-#: templates/marketing/shops.html:85
+#: templates/marketing/shops.html:88
 msgid "Businesses on a Professional or Business plan appear here once their page is on."
 msgstr "Les entreprises ayant une formule Professional ou Business apparaissent ici dès que leur page est activée."
 
-#: templates/marketing/shops.html:92
+#: templates/marketing/shops.html:95
 msgid "Pages"
 msgstr "Pages"
 
-#: templates/cards/business_v2.html:172 templates/marketing/shops.html:94
+#: templates/cards/business_v2.html:136 templates/marketing/shops.html:97
 msgid "Previous"
 msgstr "Précédent"
 
-#: templates/marketing/shops.html:95
+#: templates/marketing/shops.html:98
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr "Page %(number)s sur %(total)s"
 
-#: templates/cards/business_v2.html:182 templates/marketing/shops.html:96
+#: templates/cards/business_v2.html:146 templates/marketing/shops.html:99
 msgid "Next"
 msgstr "Suivant"
 
@@ -5695,7 +5695,7 @@ msgstr "Suivant"
 msgid "Shops"
 msgstr "Boutiques"
 
-#: templates/cards/business.html:85 templates/cards/business_v2.html:136 templates/marketing/shops.html:65
+#: templates/cards/business.html:86 templates/cards/business_v2.html:100 templates/marketing/shops.html:67
 msgid "Buy"
 msgstr "Acheter"
 
@@ -5704,31 +5704,31 @@ msgstr "Acheter"
 msgid "Hi %(shop)s, I would like to order:"
 msgstr "Bonjour %(shop)s, je voudrais commander :"
 
-#: templates/cards/business.html:59 templates/cards/business_v2.html:110
+#: templates/cards/business.html:60 templates/cards/business_v2.html:74
 msgid "Search this shop"
 msgstr "Rechercher dans cette boutique"
 
-#: templates/cards/business.html:66 templates/cards/business_v2.html:117 templates/cards/business_v2.html:243
+#: templates/cards/business.html:67 templates/cards/business_v2.html:81 templates/cards/business_v2.html:244
 msgid "All"
 msgstr "Tout"
 
-#: templates/cards/business.html:92 templates/cards/business_v2.html:143
+#: templates/cards/business.html:93 templates/cards/business_v2.html:107
 msgid "No products match your search."
 msgstr "Aucun produit ne correspond à votre recherche."
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:303
+#: templates/cards/business.html:205 templates/cards/business_v2.html:304
 msgid "One less"
 msgstr "Un de moins"
 
-#: templates/cards/business.html:204 templates/cards/business_v2.html:303
+#: templates/cards/business.html:205 templates/cards/business_v2.html:304
 msgid "One more"
 msgstr "Un de plus"
 
-#: templates/cards/business.html:208 templates/cards/business_v2.html:307
+#: templates/cards/business.html:209 templates/cards/business_v2.html:308
 msgid "Clear"
 msgstr "Vider"
 
-#: templates/cards/business.html:209 templates/cards/business_v2.html:308
+#: templates/cards/business.html:210 templates/cards/business_v2.html:309
 msgid "Send order"
 msgstr "Envoyer la commande"
 
@@ -5745,11 +5745,11 @@ msgstr "Un produit peut avoir jusqu’à 5 photos. Les acheteurs voient les autr
 msgid "A product can have %(max)d pictures. You can add %(room)d more here."
 msgstr "Un produit peut avoir %(max)d photos. Vous pouvez en ajouter %(room)d de plus ici."
 
-#: templates/cards/business.html:99 templates/cards/business_v2.html:150 templates/cards/business_v2.html:257
+#: templates/cards/business.html:100 templates/cards/business_v2.html:114 templates/cards/business_v2.html:258
 msgid "Previous picture"
 msgstr "Photo précédente"
 
-#: templates/cards/business.html:100 templates/cards/business_v2.html:151 templates/cards/business_v2.html:259
+#: templates/cards/business.html:101 templates/cards/business_v2.html:115 templates/cards/business_v2.html:260
 msgid "Next picture"
 msgstr "Photo suivante"
 
@@ -5801,11 +5801,11 @@ msgstr "Partagez par lien, QR code ou contact NFC. Mettez vos informations à jo
 msgid "A service of AD Graphics, a Ghanaian design studio with over 2,500 designs delivered."
 msgstr "Un service d’AD Graphics, un studio de design ghanéen avec plus de 2 500 créations livrées."
 
-#: templates/marketing/home.html:105
+#: templates/marketing/home.html:104
 msgid "Build and preview for free. Pay only when you are happy."
 msgstr "Créez et prévisualisez gratuitement. Ne payez que lorsque vous êtes satisfait."
 
-#: templates/marketing/home.html:120
+#: templates/marketing/home.html:119
 msgid "Share it any way you like."
 msgstr "Partagez-la comme vous voulez."
 
@@ -5859,7 +5859,7 @@ msgstr "Produits précédents"
 msgid "Next products"
 msgstr "Produits suivants"
 
-#: templates/marketing/shops.html:73
+#: templates/marketing/shops.html:76
 #, python-format
 msgid "See all %(name)s products"
 msgstr "Voir tous les produits de %(name)s"
@@ -5953,7 +5953,7 @@ msgstr "Choisissez une formule pour activer votre carte. Vous payez une seule fo
 msgid "Your %(plan)s plan is paid once and never ends. Changes to your card's details are free for 12 months, then paid for card by card."
 msgstr "Votre formule %(plan)s est payée une seule fois et ne se termine jamais. Les modifications des informations de votre carte sont gratuites pendant 12 mois, puis payantes carte par carte."
 
-#: templates/marketing/home.html:163 templates/marketing/pricing.html:8
+#: templates/marketing/home.html:162 templates/marketing/pricing.html:8
 msgid "Pay once. Keep your card."
 msgstr "Payez une fois. Gardez votre carte."
 
@@ -6190,17 +6190,9 @@ msgstr "Activer sur cet appareil"
 msgid "This browser or device cannot use Face ID or fingerprint sign-in."
 msgstr "Ce navigateur ou cet appareil ne peut pas utiliser la connexion par Face ID ou empreinte digitale."
 
-#: templates/marketing/_nfc_section.html:54
-msgid "A hand holding Kofi Adutwum’s printed AD Graphics business card"
-msgstr "Une main tenant la carte de visite imprimée AD Graphics de Kofi Adutwum"
-
 #: templates/marketing/home.html:18
 msgid "A phone showing Kofi Adutwum’s AD Smart contact card, with his printed NFC card and QR code card on a cord beside it"
 msgstr "Un téléphone affichant la carte de contact AD Smart de Kofi Adutwum, avec à côté sa carte NFC imprimée et sa carte à code QR au bout d’un cordon"
-
-#: templates/marketing/home.html:131
-msgid "A hand holding a printed card with a QR code"
-msgstr "Une main tenant une carte imprimée avec un code QR"
 
 #: templates/cards/claim_pin.html:12
 msgid "Your card is ready and its plan is already paid for, once and for good. Enter the PIN printed on the back of the card to begin."
@@ -6315,35 +6307,35 @@ msgstr "Ajouter un membre de l’équipe"
 msgid "Edit team member"
 msgstr "Modifier le membre de l’équipe"
 
-#: templates/cards/business_v2.html:50 templates/cards/business_v2.html:255 templates/dashboard/business.html:61
+#: templates/cards/business_v2.html:51 templates/cards/business_v2.html:256 templates/dashboard/business.html:61
 msgid "Gallery"
 msgstr "Galerie"
 
-#: templates/cards/business_v2.html:53
+#: templates/cards/business_v2.html:54
 msgid "Open the picture"
 msgstr "Ouvrir l’image"
 
-#: templates/cards/business_v2.html:61
+#: templates/cards/business_v2.html:62
 msgid "See every picture"
 msgstr "Voir toutes les images"
 
-#: templates/cards/business_v2.html:70
+#: templates/cards/business_v2.html:202
 msgid "Leadership"
 msgstr "Direction"
 
-#: templates/cards/business_v2.html:70
+#: templates/cards/business_v2.html:202
 msgid "Our team"
 msgstr "Notre équipe"
 
-#: templates/cards/business_v2.html:238
+#: templates/cards/business_v2.html:239
 msgid "Every picture"
 msgstr "Toutes les images"
 
-#: templates/cards/business_v2.html:242
+#: templates/cards/business_v2.html:243
 msgid "Show"
 msgstr "Afficher"
 
-#: templates/cards/business_v2.html:245
+#: templates/cards/business_v2.html:246
 msgid "Events"
 msgstr "Événements"
 
@@ -6366,6 +6358,20 @@ msgstr "Images de vos produits et de vos événements. Elles défilent sur une l
 #: templates/dashboard/business.html:66
 msgid "The people who work with you, shown in a row under the leader."
 msgstr "Les personnes qui travaillent avec vous, affichées en rangée sous le dirigeant."
+
+#: templates/marketing/_nfc_section.html:54
+msgid "Kofi Adutwum’s printed AD Graphics business card"
+msgstr "La carte de visite imprimée AD Graphics de Kofi Adutwum"
+
+#: templates/marketing/home.html:130
+msgid "A printed card with a QR code"
+msgstr "Une carte imprimée avec un code QR"
+
+#~ msgid "A hand holding Kofi Adutwum’s printed AD Graphics business card"
+#~ msgstr "Une main tenant la carte de visite imprimée AD Graphics de Kofi Adutwum"
+
+#~ msgid "A hand holding a printed card with a QR code"
+#~ msgstr "Une main tenant une carte imprimée avec un code QR"
 
 #~ msgid "A card in the hand"
 #~ msgstr "Une carte dans la main"

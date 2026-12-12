@@ -23,50 +23,26 @@
   /* motion: playful, by the owner's choice; reduced motion holds everything still (end of file) */
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --spring-soft: cubic-bezier(0.22, 1.25, 0.36, 1);
-  /* graph series, in fixed order (validated: dataviz palette, light surface) */
-  --chart-1: #2a78d6;
-  --chart-2: #eb6834;
-  --chart-3: #1baf7a;
+  /* graph series, in fixed order: gilt, teal, deep red (checked on the ivory surfaces: 4:1 or more, 10 or more apart under colour-blind simulation) */
+  --chart-1: #8f6d22;
+  --chart-2: #1f7a74;
+  --chart-3: #7a2f2f;
   --chart-grid: #eceef2;
   --chart-axis: #c9cdd7;
 }
-/* Dark unless the person picks Light with the theme button, like the homepage. */
-:root:not([data-theme="light"]) {
-  --bg: #131417;
-  --bg-alt: #18191d;
-  --surface: #1c1d22;
-  --surface-raised: #23252b;
-  --ink: #f2f3f6;
-  --ink-soft: #d5d8e0;
-  --muted: #a4a9b6;
-  --border: #2d2f37;
-  --border-strong: #3e414b;
-  --primary: #2a6cd6;
-  --primary-hover: #235fbe;
-  --primary-soft: #16233b;
-  --on-primary: #fafbfd;
-  --link: #8ab8ff;
-  --accent: #c98cf0;
-  --accent-soft: #2a1733;
-  --highlight-ink: #f6c453;
-  --highlight-soft: #2c2310;
-  --success: #4cc794;
-  --success-soft: #11291f;
-  --warning: #f1c35a;
-  --warning-soft: #2c230f;
-  --danger: #ff8b80;
-  --danger-soft: #2f1512;
-  --info: #6cc0f2;
-  --info-soft: #102533;
-  --focus: #8ab8ff;
-  --scrim: rgb(0 0 0 / 0.66);
-  /* graph series on the dark surface (validated) */
-  --chart-1: #3987e5;
-  --chart-2: #d95926;
-  --chart-3: #199e70;
-  --chart-grid: #26282f;
-  --chart-axis: #3e414b;
-  color-scheme: dark;
+/* The page colours are the shared ivory and gold look (site2.css), which follows the device's light or dark setting like the shop pages.
+   Only the graph series need their own steps for the dark surface (gilt, teal, coral: 8.8 or more apart under colour-blind simulation, 5.5:1 or more on the dark surface). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --chart-1: #d6b878;
+    --chart-2: #4fb3aa;
+    --chart-3: #d9726b;
+  }
+}
+:root[data-theme="dark"] {
+  --chart-1: #d6b878;
+  --chart-2: #4fb3aa;
+  --chart-3: #d9726b;
 }
 
 html:has(body.staff),

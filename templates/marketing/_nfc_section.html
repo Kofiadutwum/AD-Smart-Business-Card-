@@ -51,7 +51,7 @@
   <div class="nfc__side">
     {% if hand_photo %}
     <figure class="nfc-hand nfc-hand--front" data-loop>
-      {% trans "A hand holding Kofi Adutwum’s printed AD Graphics business card" as t_front %}<img src="{% static 'brand/hand-ad-card-900.webp' %}" srcset="{% static 'brand/hand-ad-card-560.webp' %} 560w, {% static 'brand/hand-ad-card-900.webp' %} 900w" sizes="(min-width: 64rem) 40vw, 90vw" width="900" height="680" loading="lazy" decoding="async" alt="{{ t_front }}">
+      {% trans "Kofi Adutwum’s printed AD Graphics business card" as t_front %}<img src="{% static 'brand/card-ad.webp' %}" width="510" height="296" loading="lazy" decoding="async" alt="{{ t_front }}">
     </figure>
     {% else %}
     <div class="nfc-card-stage" aria-hidden="true">

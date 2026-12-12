@@ -21,6 +21,10 @@
   <link rel="stylesheet" href="{% static 'css/components.css' %}{{ ASSET_Q }}">
   <link rel="stylesheet" href="{% static 'css/site.css' %}{{ ASSET_Q }}">
   {% block css %}{% endblock %}
+  {# The ivory and gold look every page shares (the owner's coloured card pages switch it off). #}
+  {% block look_css %}<link rel="stylesheet" href="{% static 'css/shop2.css' %}{{ ASSET_Q }}">
+  <link rel="stylesheet" href="{% static 'css/site2.css' %}{{ ASSET_Q }}">{% endblock %}
+  {% block css_late %}{% endblock %}
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'brand/favicon-32.png' %}">
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/apple-touch-icon.png' %}">
   <meta name="theme-color" content="#1f1f1f">
@@ -41,7 +45,7 @@
   {% endblock %}
   {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block look %}ivory shop2{% endblock %} {% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main">{% trans "Skip to main content" %}</a>
   {% block header %}{% include "partials/site_header.html" %}{% endblock %}
   {% include "partials/messages.html" %}

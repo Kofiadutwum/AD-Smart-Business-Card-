@@ -1,7 +1,7 @@
 /* market2.css — the /shops marketplace in the shop page's style (see shop2.css).
  * Ivory paper, gilt hairlines, wavy dividers, gold buttons, and each shop's own colour on its product rows.
  * Everything hangs off .mk2, which also carries .shop2 so the tokens, waves and gold buttons come from shop2.css.
- * The site header and footer keep the homepage's dark look (home-luxe.css); only the content below them changes. */
+ * The header and footer are the shared ivory ones from site2.css. */
 
 body.page-shops main { padding: 0; }
 
