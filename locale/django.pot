@@ -1694,7 +1694,7 @@ msgstr ""
 msgid "Service"
 msgstr ""
 
-#: apps/dashboard/forms.py:450
+#: apps/dashboard/forms.py:450 apps/marketing/forms.py:11
 msgid "Stars (optional)"
 msgstr ""
 
@@ -2151,7 +2151,23 @@ msgstr ""
 msgid "Design and print studio in Cape Coast"
 msgstr ""
 
-#: apps/marketing/views.py:169 templates/base.html:42
+#: apps/marketing/forms.py:18
+msgid "Your review"
+msgstr ""
+
+#: apps/marketing/views.py:129
+msgid "A customer"
+msgstr ""
+
+#: apps/marketing/views.py:132
+msgid "Thank you. Your review will show on this page once our team has read it."
+msgstr ""
+
+#: apps/marketing/views.py:134
+msgid "Your review needs some words, up to 400 characters."
+msgstr ""
+
+#: apps/marketing/views.py:215 templates/base.html:42
 msgid "Share your contact details by link, QR code or NFC tap."
 msgstr ""
 
@@ -3198,7 +3214,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: templates/cards/_review.html:2 templates/cards/business.html:153
+#: templates/cards/_review.html:2 templates/cards/business.html:153 templates/marketing/_review.html:2
 #, python-format
 msgid "%(rating)s out of 5 stars"
 msgstr ""
@@ -3267,7 +3283,7 @@ msgstr ""
 msgid "Services"
 msgstr ""
 
-#: templates/cards/business.html:149 templates/cards/business_v2.html:156
+#: templates/cards/business.html:149 templates/cards/business_v2.html:156 templates/marketing/home.html:193
 msgid "What customers say"
 msgstr ""
 
@@ -5316,7 +5332,7 @@ msgstr ""
 msgid "Share by link, QR code or NFC tap. Update your details any time."
 msgstr ""
 
-#: templates/marketing/home.html:27 templates/marketing/home.html:193 templates/partials/site_header.html:51
+#: templates/marketing/home.html:27 templates/marketing/home.html:226 templates/partials/site_header.html:51
 msgid "Create my card"
 msgstr ""
 
@@ -5457,12 +5473,49 @@ msgstr ""
 msgid "<a href=\"%(url_3)s\">Read all questions</a> or <a href=\"%(url_4)s\">ask us directly</a>."
 msgstr ""
 
-#: templates/marketing/home.html:191
+#: templates/marketing/home.html:192
+msgid "Reviews"
+msgstr ""
+
+#: templates/marketing/home.html:207
+msgid "Write your review"
+msgstr ""
+
+#: templates/marketing/home.html:208
+msgid "Your review is showing on this page. You can change it below."
+msgstr ""
+
+#: templates/marketing/home.html:208
+msgid "Our team has not read your review yet. It will show here once they have."
+msgstr ""
+
+#: templates/marketing/home.html:210
+msgid "Your name shows next to your review. Our team reads each one before it goes up."
+msgstr ""
+
+#: templates/marketing/home.html:211
+msgid "Send review"
+msgstr ""
+
+#: templates/marketing/home.html:214
+#, python-format
+msgid "Have an AD Smart card? <a href=\"%(login_url)s?next=/%%23reviews\">Sign in</a> to write a review."
+msgstr ""
+
+#: templates/marketing/home.html:224
 msgid "Your next introduction deserves better than paper."
 msgstr ""
 
-#: templates/marketing/home.html:194
+#: templates/marketing/home.html:227
 msgid "Talk to us on WhatsApp"
+msgstr ""
+
+#: templates/marketing/home.html:239
+msgid "More designs"
+msgstr ""
+
+#: templates/marketing/home.html:240
+msgid "Find a style you like."
 msgstr ""
 
 #: templates/marketing/legal_privacy.html:2

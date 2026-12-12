@@ -6,6 +6,7 @@ from apps.billing.models import Plan, PromoCode, SeatBand
 from apps.core.fields import PictureField
 from apps.core.models import SiteSettings
 from apps.core.utils import ghs_to_minor, process_image, validate_design_file
+from apps.marketing.forms import ReviewForm
 from apps.marketing.models import GalleryImage
 from apps.nfc.models import DeliveryZone, NFCOrder, PriceTier
 
@@ -396,3 +397,12 @@ class StaffMessageForm(forms.Form):
 
 class StaffReplyForm(forms.Form):
     body = forms.CharField(label="Your reply", max_length=5000, widget=forms.Textarea(attrs={"rows": 4}))
+
+
+class StaffReviewForm(ReviewForm):
+    """Staff type a review a customer gave them; it shows on the homepage straight away."""
+
+    class Meta(ReviewForm.Meta):
+        fields = ["author", "text", "rating"]
+        labels = {"author": "Customer name", "text": "What they said"}
+        help_texts = {"text": "Only add words your customer has agreed to share."}

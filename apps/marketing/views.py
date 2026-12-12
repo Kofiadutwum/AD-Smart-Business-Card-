@@ -2,19 +2,23 @@
 
 import hashlib
 import json
+import random
 from urllib.parse import urlencode
 
 from django.conf import settings
+from django.contrib import messages
 from django.core.paginator import Paginator
 from django.contrib.staticfiles import finders
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.translation import get_language, gettext
+from django.views.decorators.http import require_POST
 from django.views.decorators.clickjacking import xframe_options_sameorigin
 
+from apps.accounts.decorators import customer_required
 from apps.billing.fx import latest_rate
 from apps.billing.services import TEAM_MAX_SEATS, active_plans
 from apps.cards import marketplace
@@ -27,7 +31,8 @@ from apps.nfc.models import DeliveryZone
 
 from .content import HOW_IT_WORKS, SHARING, faq
 from .demo import company_demo, demo_business, demo_card, demo_vcard
-from .models import GalleryImage
+from .forms import ReviewForm
+from .models import GalleryImage, SiteReview
 
 EXAMPLE_QUANTITIES = [1, 4, 5, 10, 20, 21, 30, 50]
 
@@ -52,6 +57,22 @@ def _pricing_context(request):
     }
 
 
+REVIEW_LANE_CARDS = 6  # a row needs about this many cards to be wider than any screen
+
+
+def _review_lanes(reviews):
+    """Two rows of customer words running in opposite directions (one row when there are few).
+
+    Each row is repeated an even number of times so the loop never shows a gap.
+    """
+    rows = [reviews[0::2], reviews[1::2]] if len(reviews) >= 4 else [reviews]
+    lanes = []
+    for row in rows:
+        copies = -(-REVIEW_LANE_CARDS // len(row))
+        lanes.append({"items": row, "repeat": range(2 * copies), "seconds": len(row) * copies * 10})
+    return lanes
+
+
 def _company():
     """The company card when it exists and is live: the landing page's phones then show it, not the fixed sample."""
     card = company_card()
@@ -63,14 +84,20 @@ def home(request):
     company = _company()
     context = _pricing_context(request)
     gallery = list(GalleryImage.objects.filter(is_published=True))
+    reviews = list(SiteReview.objects.filter(is_published=True)[:40])
+    owner = request.user.is_authenticated and not request.user.is_staff
+    my_review = SiteReview.objects.filter(user=request.user).first() if owner else None
     context.update(
         {
+            "review_lanes": _review_lanes(reviews) if reviews else [],
+            "review_form": ReviewForm(instance=my_review) if owner else None,
+            "my_review": my_review,
             "gallery": gallery,
+            "gallery_grid": random.sample(gallery, min(10, len(gallery))),  # a fresh ten on every visit
             "gallery_json": [
                 {
                     "id": image.pk,
                     "title": image.title,
-                    "description": image.description,
                     "image": image.image.url,
                     "imageAlt": image.alt_text or image.title,
                     "overlay": image.caption,
@@ -87,6 +114,25 @@ def home(request):
         }
     )
     return render(request, "marketing/home.html", context)
+
+
+@customer_required
+@require_POST
+def review_submit(request):
+    """A card owner writes (or rewrites) their review; staff read it before it shows on the landing page."""
+    review = SiteReview.objects.filter(user=request.user).first()
+    form = ReviewForm(request.POST, instance=review)
+    if form.is_valid():
+        review = form.save(commit=False)
+        review.user = request.user
+        name = request.user.display_name
+        review.author = (gettext("A customer") if "@" in name else name)[:120]  # never show an email address
+        review.is_published = False
+        review.save()
+        messages.success(request, gettext("Thank you. Your review will show on this page once our team has read it."))
+    else:
+        messages.error(request, gettext("Your review needs some words, up to 400 characters."))
+    return redirect(f"{reverse('marketing:home')}#reviews")
 
 
 SHOPS_PER_PAGE = 8

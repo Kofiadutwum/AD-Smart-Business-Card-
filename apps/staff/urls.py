@@ -62,6 +62,8 @@ urlpatterns = [
     path("gallery/", content.gallery, name="gallery"),
     path("gallery/<int:pk>/", content.gallery_edit, name="gallery_edit"),
     path("gallery/<int:pk>/action/", content.gallery_action, name="gallery_action"),
+    path("reviews/", content.reviews, name="reviews"),
+    path("reviews/<int:pk>/action/", content.review_action, name="review_action"),
     path("email/", content.email_subscribers, name="email"),
     # the shop marketplace
     path("marketplace/", marketplace.shops, name="marketplace"),

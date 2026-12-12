@@ -12,11 +12,11 @@ from apps.accounts.models import User
 from apps.cards.models import CardReport
 from apps.core.emails import send_email
 from apps.core.models import AuditLog, SiteSettings
-from apps.marketing.models import GalleryImage
+from apps.marketing.models import GalleryImage, SiteReview
 from apps.support.forms import ReplyForm
 from apps.support.models import SupportMessage, SupportRequest
 
-from ..forms import BulkEmailForm, GalleryForm
+from ..forms import BulkEmailForm, GalleryForm, StaffReviewForm
 from ..permissions import staff_required
 
 # --------------------------------------------------------------------------
@@ -150,6 +150,36 @@ def gallery_action(request, pk):
         image.delete()
         messages.info(request, "Slide deleted.")
     return redirect("staff:gallery")
+
+
+@staff_required("reviews")
+def reviews(request):
+    form = StaffReviewForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        review = form.save(commit=False)
+        review.is_published = True
+        review.save()
+        AuditLog.record(request.user, "review_added", review)
+        messages.success(request, f"{review.author}’s review is now on the homepage.")
+        return redirect("staff:reviews")
+    return render(request, "staff/reviews.html", {"form": form, "reviews": SiteReview.objects.all()})
+
+
+@staff_required("reviews")
+@require_POST
+def review_action(request, pk):
+    review = get_object_or_404(SiteReview, pk=pk)
+    action = request.POST.get("action")
+    if action == "toggle":
+        review.is_published = not review.is_published
+        review.save(update_fields=["is_published"])
+        AuditLog.record(request.user, "review_published" if review.is_published else "review_hidden", review)
+        messages.info(request, f"Review {'published' if review.is_published else 'hidden'}.")
+    elif action == "delete":
+        AuditLog.record(request.user, "review_deleted", review)
+        review.delete()
+        messages.info(request, "Review deleted.")
+    return redirect("staff:reviews")
 
 
 # --------------------------------------------------------------------------

@@ -84,6 +84,72 @@ body.page-home { --cut-shadow: drop-shadow(0 12px 16px rgb(10 12 20 / 0.2)) drop
 .page-home .sq__arrow { background: var(--s-paper); border: 1px solid var(--s-gilt-2); color: var(--ink); }
 .page-home .sq__arrow:hover { background: var(--s-gilt); color: var(--s-paper); }
 
+/* ---------- customer words: one or two rows of small cards that run all the time, the second row the other way ---------- */
+.page-home .rv { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.page-home .rv + .rv { margin-top: 0.25rem; }
+.page-home .rv__track { display: flex; width: max-content; margin: 0; padding: 0.5rem 0; list-style: none; animation: rv-run var(--rv-time, 60s) linear infinite; }
+.page-home .rv--back .rv__track { animation-direction: reverse; }
+.page-home .rv:hover .rv__track { animation-play-state: paused; }
+.page-home .rv__track > li { margin-right: 1rem; }
+@keyframes rv-run { to { transform: translateX(-50%); } }
+/* every card is 6 wide to 2 high (3:1): the name and stars on one line, the comment under them */
+.page-home .rv__card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 0.375rem 0.5rem;
+  width: clamp(18rem, 27vw, 22rem); aspect-ratio: 3 / 1; padding: 0.75rem 1rem; overflow: hidden;
+  border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--s-paper-2);
+}
+.page-home .rv__author { grid-area: 1 / 1; margin: 0; overflow: hidden; color: var(--s-gilt-text); font-size: var(--text-sm); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.page-home .rv__stars { grid-area: 1 / 2; margin: 0; color: var(--s-gilt); font-size: 0.75rem; letter-spacing: 0.12em; }
+.page-home .rv__card blockquote {
+  grid-area: 2 / 1 / 3 / 3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 0; overflow: hidden; margin: 0;
+  font-size: var(--text-sm); line-height: 1.4; color: var(--s-ink);
+}
+@media (min-width: 40rem) { .page-home .rv__card blockquote { -webkit-line-clamp: 3; } }
+.page-home .rv-form { margin-top: var(--space-8); padding: var(--space-6); border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--s-paper-2); }
+.page-home .rv-login { margin-top: var(--space-6); text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .page-home .rv__track { animation: none; }
+  .page-home .rv__card[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- more designs: ten random pictures. With ten, two are shown large and eight small, in a mat-framed bento;
+   with fewer the tiles are all one size. ---------- */
+.page-home .gg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.page-home .gg__item { position: relative; aspect-ratio: 3 / 2; }
+.page-home .gg__btn {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0.25rem; cursor: zoom-in;
+  border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--s-paper-2);
+  box-shadow: 0 18px 30px -24px var(--s-shadow); transition: border-color var(--dur-fast) var(--ease-out);
+}
+.page-home .gg__btn:hover { border-color: var(--s-gilt); }
+.page-home .gg__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.page-home .gg__frame { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 0.125rem; }
+.page-home .gg__frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.page-home .gg__item[data-focus="top"] img { object-position: 50% 0; }
+.page-home .gg__item[data-focus="bottom"] img { object-position: 50% 100%; }
+.page-home .gg__btn:hover img { transform: scale(1.05); }
+.page-home .gg__cap {
+  position: absolute; inset: auto 0 0; padding: 2rem 0.875rem 0.625rem; text-align: left; font-size: var(--text-sm); font-weight: 600; line-height: 1.25; color: var(--s-gilt-2);
+  background: linear-gradient(to top, color-mix(in srgb, var(--s-night) 84%, transparent), transparent);
+  opacity: 0; transition: opacity var(--dur-base, 250ms) var(--ease-out);
+}
+.page-home .gg__btn:hover .gg__cap,
+.page-home .gg__btn:focus-visible .gg__cap { opacity: 1; }
+@media (hover: none) { .page-home .gg__cap { display: none; } }
+
+/* two large tiles: the whole row on a phone, a 2 x 2 block on a computer (left first, then right) */
+.page-home .gg--mixed .gg__item:nth-child(1),
+.page-home .gg--mixed .gg__item:nth-child(6) { grid-column: 1 / -1; }
+@media (min-width: 56rem) {
+  .page-home .gg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .page-home .gg--mixed .gg__item:nth-child(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; aspect-ratio: auto; }
+  .page-home .gg--mixed .gg__item:nth-child(6) { grid-column: 3 / span 2; grid-row: 3 / span 2; aspect-ratio: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .gg__btn, .page-home .gg__frame img, .page-home .gg__cap { transition: none; }
+  .page-home .gg__btn:hover img { transform: none; }
+}
+
 /* ---------- the two printed cards (no hand), as flat cut-outs that sway ---------- */
 .page-home .nfc-hand,
 .page-home .share-hand { margin: var(--space-6) 0; max-width: 32rem; }

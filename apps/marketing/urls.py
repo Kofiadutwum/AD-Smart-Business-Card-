@@ -7,6 +7,7 @@ app_name = "marketing"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("review", views.review_submit, name="review"),
     path("shops", views.shops, name="shops"),
     path("shops/", RedirectView.as_view(url="/shops", permanent=True, query_string=True)),
     path("pricing", views.pricing, name="pricing"),

@@ -17,7 +17,6 @@
     <div class="sq__panel" role="tabpanel" aria-live="polite">
       {% for image in gallery %}
       <div class="sq__copy" aria-hidden="true">
-        <p class="sq__text"><span class="sq__title">{{ image.title }}</span>{% if image.description %} <span class="sq__desc">{{ image.description }}</span>{% endif %}</p>
         {% if image.action_label %}
           {% if image.action_url %}
             <a class="sq__action" href="{{ image.action_url }}" target="_blank" rel="noreferrer" tabindex="-1">{{ image.action_label }}
@@ -34,7 +33,7 @@
 
   <ul class="sq__fallback">
     {% for image in gallery %}
-      <li><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}" loading="lazy"><p><strong>{{ image.title }}</strong> <span class="muted">{{ image.description }}</span></p></li>
+      <li><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}" loading="lazy"></li>
     {% endfor %}
   </ul>
 </div>

@@ -1,0 +1,5 @@
+<li class="rv__card"{% if not forloop.parentloop.first %} aria-hidden="true"{% endif %}>
+  {% if review.rating %}{% blocktrans trimmed with rating=review.rating asvar t_stars %}{{ rating }} out of 5 stars{% endblocktrans %}<p class="rv__stars" role="img" aria-label="{{ t_stars }}">{{ review.stars }}</p>{% endif %}
+  <blockquote>{{ review.text|linebreaksbr }}</blockquote>
+  <p class="rv__author">{{ review.author }}</p>
+</li>

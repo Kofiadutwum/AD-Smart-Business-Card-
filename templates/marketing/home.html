@@ -184,6 +184,39 @@
   </div>
 </section>
 
+{# ========================== CUSTOMER WORDS =========================== #}
+{% if review_lanes or review_form %}
+<section class="section" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{% trans "Reviews" %}</p>
+      <h2 id="reviews-title">{% trans "What customers say" %}</h2>
+    </div>
+  </div>
+  {% for lane in review_lanes %}
+  <div class="rv{% if forloop.last and not forloop.first %} rv--back{% endif %}" style="--rv-time: {{ lane.seconds }}s">
+    <ul class="rv__track">
+      {% for copy in lane.repeat %}{% for review in lane.items %}{% include "marketing/_review.html" %}{% endfor %}{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <div class="container container--mid">
+    {% if review_form %}
+    <form method="post" action="{% url 'marketing:review' %}" class="form rv-form" novalidate>
+      {% csrf_token %}
+      <h3>{% trans "Write your review" %}</h3>
+      {% if my_review %}<p class="muted text-sm">{% if my_review.is_published %}{% trans "Your review is showing on this page. You can change it below." %}{% else %}{% trans "Our team has not read your review yet. It will show here once they have." %}{% endif %}</p>{% endif %}
+      {% include "components/form_fields.html" with form=review_form %}
+      <p class="muted text-sm">{% trans "Your name shows next to your review. Our team reads each one before it goes up." %}</p>
+      {% hover_button _("Send review") variant="ink" icon_name="send" %}
+    </form>
+    {% else %}
+    <p class="rv-login">{% url 'accounts:login' as login_url %}{% blocktrans trimmed %}Have an AD Smart card? <a href="{{ login_url }}?next=/%23reviews">Sign in</a> to write a review.{% endblocktrans %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
 {# ============================ FINAL CTA ============================= #}
 <section class="section section--tight">
   <div class="container">
@@ -196,6 +229,31 @@
     </div>
   </div>
 </section>
+
+{# ============================ MORE DESIGNS =========================== #}
+{# ten pictures from the gallery, picked at random on every visit; a click opens the full picture #}
+{% if gallery_grid %}
+<section class="section" id="more-designs" aria-labelledby="more-designs-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{% trans "More designs" %}</p>
+      <h2 id="more-designs-title">{% trans "Find a style you like." %}</h2>
+    </div>
+    <ul class="gg{% if gallery_grid|length == 10 %} gg--mixed{% endif %}">
+      {% for image in gallery_grid %}
+      <li class="gg__item" data-focus="{{ image.focus }}">
+        <button type="button" class="gg__btn" data-lightbox="{{ image.image.url }}" data-lightbox-alt="{{ image.alt_text|default:image.title }}" data-lightbox-title="{{ image.title }}">
+          <span class="gg__frame">
+            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}" loading="lazy" decoding="async">
+            <span class="gg__cap" aria-hidden="true">{{ image.title }}</span>
+          </span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 {% include "marketing/_lightbox.html" %}
 {% endblock %}

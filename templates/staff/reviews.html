@@ -1,0 +1,38 @@
+{% extends "staff/_shell.html" %}
+{% block main %}
+<div class="page-head">
+  <div><h1>Customer reviews</h1><p>The “What customers say” rows on the homepage. Card owners write their own and it waits here until you publish it; a review you type shows straight away.</p></div>
+  <a class="btn" href="{% url 'marketing:home' %}#reviews" target="_blank" rel="noopener">{% icon "external-link" 16 %}View on homepage</a>
+</div>
+<div class="split">
+  <div class="table-wrap">
+    <table class="table">
+      <caption class="visually-hidden">Customer reviews</caption>
+      <thead><tr><th>Review</th><th>From</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for review in reviews %}
+        <tr>
+          <td>{% if review.rating %}<span aria-label="{{ review.rating }} out of 5 stars">{{ review.stars }}</span><br>{% endif %}{{ review.text|linebreaksbr }}</td>
+          <td>{{ review.author }}<br><span class="muted text-xs">{% if review.user_id %}Card owner{% else %}Typed by staff{% endif %} · {{ review.created_at|date:"j M Y" }}</span></td>
+          <td>{% if review.is_published %}<span class="badge badge--success">Showing</span>{% else %}<span class="badge">Waiting</span>{% endif %}</td>
+          <td>
+            <form method="post" action="{% url 'staff:review_action' review.pk %}" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="toggle"><button class="btn btn--sm btn--ghost" type="submit">{% if review.is_published %}Hide{% else %}Publish{% endif %}</button></form>
+            <form method="post" action="{% url 'staff:review_action' review.pk %}" class="inline-form" data-confirm="Delete this review?">{% csrf_token %}<input type="hidden" name="action" value="delete"><button class="btn btn--sm btn--danger btn--icon" type="submit" aria-label="Delete">{% icon "trash-2" 16 %}</button></form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="muted">No reviews yet. Type one a customer gave you, or wait for card owners to write theirs.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <section class="panel">
+    <h2 style="font-size: var(--text-lg)">Add a customer’s review</h2>
+    <form method="post" class="form mt-4" novalidate>
+      {% csrf_token %}
+      {% include "components/form_fields.html" %}
+      <button class="btn btn--primary" type="submit">{% icon "check" 16 %}Add review</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
