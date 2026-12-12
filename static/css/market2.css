@@ -62,7 +62,8 @@ body.page-shops main { padding: 0; }
   .mk2-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; padding-top: clamp(2rem, 4vw, 3.5rem); padding-left: var(--s-gut); }
   .mk2-chips { position: sticky; top: 5.5rem; flex-direction: column; gap: 0.375rem; overflow: visible; padding: 0 1.5rem 2rem 0; -webkit-mask-image: none; mask-image: none; }
   .mk2-chips__title { display: block; }
-  .mk2-chip { justify-content: space-between; border-radius: var(--pc-radius); }
+  .mk2-chip { justify-content: space-between; border-radius: var(--pc-radius); white-space: normal; text-align: left; } /* long names wrap inside the bar */
+  .mk2-chip b { flex: none; }
 }
 
 /* ---------- one shop: a medallion and name, then its rows ---------- */
