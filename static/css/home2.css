@@ -1,0 +1,260 @@
+/* home2.css — the landing page (templates/marketing/home.html) in the shop page's look.
+ * Ivory paper, gilt hairlines, gold buttons, wavy dividers, a night-black footer. The page body also carries .shop2, so the
+ * colours are shop2.css's tokens (and follow its dark theme); the site's own tokens are pointed at them below.
+ * Every rule hangs off body.page-home, so no other page changes. */
+
+/* ---------- colours: the site's tokens point at the shop page's ---------- */
+body.page-home {
+  --bg: var(--s-paper);
+  --bg-alt: var(--s-paper-2);
+  --surface: var(--s-paper-2); /* cards sit one step off their section; odd sections are paper, even ones paper-2 (see below) */
+  --surface-raised: var(--s-paper-2);
+  --ink: var(--s-ink);
+  --ink-soft: var(--s-soft);
+  --muted: var(--s-soft);
+  --border: var(--s-line);
+  --border-strong: color-mix(in srgb, var(--s-gilt) 70%, transparent);
+  --primary: var(--s-gilt-2);
+  --primary-hover: var(--s-gilt);
+  --on-primary: var(--s-on-gold);
+  --primary-soft: color-mix(in srgb, var(--s-gilt-2) 20%, var(--s-paper));
+  --link: var(--s-gilt-text);
+  --accent: var(--s-gilt-text);
+  --accent-soft: color-mix(in srgb, var(--s-gilt-2) 24%, var(--s-paper));
+  --focus: var(--s-gilt);
+  --radius-sm: 0.25rem;
+  --radius: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --pc-radius: 0.375rem;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: 0 28px 48px -26px var(--s-shadow);
+  --section-y: clamp(4rem, 2rem + 5vw, 7.5rem);
+  --wave-h: clamp(2.25rem, 5vw, 4.5rem);
+  --cut-shadow: drop-shadow(0 12px 16px rgb(10 12 20 / 0.2)) drop-shadow(0 3px 6px rgb(10 12 20 / 0.14));
+  --h-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 12'%3E%3Cpath d='M2 6c6-8 12-8 18 0s12 8 18 0 12-8 18 0 12 8 18 0 12-8 18 0 12 8 18 0 12-8 18 0 12 8 18 0' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--bg);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.page-home { --cut-shadow: drop-shadow(0 24px 28px rgb(10 12 20 / 0.42)) drop-shadow(0 6px 10px rgb(10 12 20 / 0.3)); }
+}
+:root[data-theme="dark"] body.page-home { --cut-shadow: drop-shadow(0 24px 28px rgb(10 12 20 / 0.42)) drop-shadow(0 6px 10px rgb(10 12 20 / 0.3)); }
+html:has(body.page-home), body.page-home { overflow-x: clip; }
+
+/* ---------- header: ivory with a gilt hairline and the gold sign-up button ---------- */
+/* over the hero it is clear with dark writing; once the page scrolls or the menu opens it turns ivory */
+.page-home .site-header:not(.site-header--hero),
+.page-home .site-header--hero.is-scrolled,
+.page-home .site-header--hero.menu-open { background: color-mix(in srgb, var(--s-paper) 90%, transparent); border-bottom-color: var(--s-line); }
+.page-home .site-header--hero .brand,
+.page-home .site-header--hero .shops-link,
+.page-home .site-header--hero .theme-toggle,
+.page-home .site-header--hero .menu-toggle,
+.page-home .site-header--hero .btn--ghost { color: var(--ink); }
+.page-home .site-header--hero .shops-link:hover,
+.page-home .site-header--hero .theme-toggle:hover,
+.page-home .site-header--hero .menu-toggle:hover,
+.page-home .site-header--hero .btn--ghost:hover { background: var(--s-paper-2); color: var(--ink); }
+.page-home .brand__mark { box-shadow: 0 0 0 1px var(--s-gilt-2), 0 6px 14px -6px var(--s-shadow); }
+.page-home .brand__text span { color: var(--s-gilt-text); }
+.page-home .about__sign .brand__mark { box-shadow: 0 0 0 1px var(--s-gilt-2), 0 0 0 5px var(--s-paper-2), 0 0 0 6px var(--s-gilt-2); }
+
+/* ---------- type ---------- */
+.page-home main h2 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; overflow-wrap: break-word; min-width: 0; }
+.page-home main h3 { font-weight: 600; letter-spacing: -0.02em; }
+.page-home .lead { color: var(--s-soft); }
+.page-home .glow { background: none; color: var(--s-gilt-text); -webkit-text-fill-color: currentColor; }
+.page-home .eyebrow,
+.page-home .hero__eyebrow { display: block; margin: 0; padding: 0; border: 0; background: none; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: var(--s-gilt-text); }
+.page-home .eyebrow::before,
+.page-home .hero__eyebrow .pulse { display: none; }
+/* the gilt squiggle under every section heading, as on the shop pages */
+.page-home main h2::after {
+  content: ""; display: block; width: 10.5rem; height: 0.75rem; margin: 0.9rem auto 0; background: var(--s-gilt);
+  -webkit-mask: var(--h-squiggle) center / 100% 100% no-repeat; mask: var(--h-squiggle) center / 100% 100% no-repeat;
+}
+.page-home .about h2::after,
+.page-home .share-showcase h2::after,
+.page-home .nfc h2::after { margin-left: 0; }
+
+/* ---------- buttons: gold when it is the one thing to press, outlined otherwise ---------- */
+.page-home .ihb,
+.page-home .btn { border-radius: var(--radius-sm); }
+.page-home .ihb { --ihb-bg: transparent; --ihb-fg: var(--ink); --ihb-border: var(--s-gilt); --ihb-fill: var(--s-gilt); --ihb-on-fill: var(--s-paper); }
+.page-home .ihb--light,
+.page-home .ihb--primary,
+.page-home .ihb--ink { --ihb-bg: var(--s-gold); --ihb-fg: var(--s-on-gold); --ihb-border: var(--s-gilt-2); --ihb-fill: var(--s-night); --ihb-on-fill: var(--s-gilt-2); }
+.page-home main .btn--on-dark,
+.page-home main .btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--s-gilt); }
+.page-home main .btn--on-dark:hover,
+.page-home main .btn--ghost:hover { background: var(--s-gilt); color: var(--s-paper); border-color: var(--s-gilt); }
+.page-home .badge { border-radius: var(--radius-sm); background: var(--s-gold); color: var(--s-on-gold); }
+
+/* ---------- sections: paper and paper-2 take turns, with a wavy edge between them ---------- */
+.page-home main > section { --sec-bg: var(--s-paper); --surface: var(--s-paper-2); position: relative; overflow-x: clip; background: var(--sec-bg); }
+.page-home main > section:nth-child(even) { --sec-bg: var(--s-paper-2); --surface: var(--s-paper); }
+.page-home .section { padding-block: var(--section-y); }
+.page-home .section--tight { padding-block: calc(var(--section-y) * 0.6); }
+.page-home main > section + section::before,
+.page-home main > section + section::after {
+  content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); z-index: 1; width: 200%; height: var(--wave-h); pointer-events: none; background: var(--sec-bg);
+  -webkit-mask: var(--s-wave) repeat-x 0 100% / 50% 100%; mask: var(--s-wave) repeat-x 0 100% / 50% 100%;
+}
+.page-home main > section + section::after { bottom: calc(100% - 1px + var(--wave-h) * 0.32); opacity: 0.42; }
+.page-home .section-head,
+.page-home .section-head--center { display: block; max-width: 46rem; margin: 0 auto clamp(1.75rem, 4vw, 3rem); text-align: center; }
+.page-home .section-head > h2 { margin-top: 0.5rem; }
+.page-home .section-head .lead { max-width: 38rem; margin-inline: auto; }
+
+/* ---------- hero ---------- */
+.page-home .hero { background: radial-gradient(44rem 34rem at 28% 50%, color-mix(in srgb, var(--s-gilt-2) 34%, transparent), transparent 70%), var(--s-paper); color: var(--ink); }
+.page-home .hero::after { display: none; }
+.page-home .hero h1 { font-size: clamp(3rem, 1.6rem + 4.6vw, 6.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+.page-home .hero__lead { color: var(--s-soft); }
+.page-home .hero__eyebrow { margin-bottom: var(--space-6); }
+.page-home .hero__proof { border-top: 1px solid var(--s-line); color: var(--s-soft); }
+.page-home .hero__proof .icon { color: var(--s-gilt-text); }
+.page-home .hero__inner { padding-bottom: calc(var(--wave-h) + var(--space-8)); }
+.page-home .hero__media img { object-fit: contain; -webkit-mask-image: none; mask-image: none; pointer-events: auto; filter: var(--cut-shadow); }
+@media (min-width: 60rem) {
+  /* the phone fills most of the screen height; its box ends short of the headline column */
+  .page-home .hero__media { right: calc(50% + var(--space-16)); display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
+  .page-home .hero__media img { position: relative; top: auto; left: auto; transform: none; width: auto; height: min(78svh, 54rem); max-width: 100%; margin: 0; }
+}
+@media (max-width: 59.99rem) {
+  .page-home .hero__media { aspect-ratio: auto; max-height: none; padding-inline: var(--gutter); }
+  .page-home .hero__media img { width: min(100%, 30rem); height: auto; margin-inline: auto; }
+}
+
+/* ---------- cards: about figures, steps, plans, calculator ---------- */
+.page-home .about-stat,
+.page-home .step,
+.page-home .plan,
+.page-home .calc {
+  position: relative; border: 1px solid var(--s-line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: none; color: var(--ink);
+  transition: translate 0.6s var(--s-ease), box-shadow 0.6s var(--s-ease);
+}
+.page-home .about-stat::before,
+.page-home .step::before,
+.page-home .plan::before {
+  content: ""; position: absolute; inset: -1px auto auto -1px; width: 3rem; height: 2px; background: var(--s-gilt); transition: width 0.8s var(--s-ease);
+}
+.page-home .about-stat:hover,
+.page-home .step:hover { translate: 0 -6px; box-shadow: 0 26px 40px -26px var(--s-shadow); }
+.page-home .about-stat:hover::before,
+.page-home .step:hover::before { width: calc(100% + 2px); }
+.page-home .about-stat .icon { color: var(--s-gilt-text); }
+.page-home .about-stat__value { font-weight: 600; color: var(--ink); }
+.page-home .about-stat__label { color: var(--s-soft); }
+/* the first figure is the one gold card */
+.page-home .about-stat--brand { border-color: transparent; background: var(--s-gold); color: var(--s-on-gold); }
+.page-home .about-stat--brand::before { display: none; }
+.page-home .about-stat--brand .icon,
+.page-home .about-stat--brand .about-stat__value,
+.page-home .about-stat--brand .about-stat__label { color: var(--s-on-gold); }
+
+/* ---------- shop window ---------- */
+.page-home .slider { border-radius: var(--radius-sm); box-shadow: none; background: var(--s-paper); border-color: var(--s-line); }
+.page-home .slider::before { background: linear-gradient(to right, var(--s-paper) 0%, transparent 100%); }
+.page-home .slider::after { background: linear-gradient(to left, var(--s-paper) 0%, transparent 100%); }
+.page-home .slide img { padding: 0.25rem; border: 1px solid var(--s-line); border-radius: 0.125rem; background: var(--s-paper-2); }
+.page-home .slide__meta b { color: var(--s-gilt-text); }
+
+/* ---------- how it works ---------- */
+.page-home .step__num { color: var(--s-gilt-text); }
+.page-home .step__num > span:last-child { font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--s-gilt); opacity: 0.55; }
+.page-home .step__icon,
+.page-home .share-list .icon-tile { background: transparent; border: 1px solid var(--s-gilt-2); color: var(--s-gilt-text); box-shadow: none; }
+.page-home .step p,
+.page-home .share-list p { color: var(--s-soft); }
+.page-home .share-showcase { border-top: 1px solid var(--s-line); }
+.page-home .share-list li { border-bottom: 1px solid var(--s-line); }
+/* the live sample card keeps its own design; the drawn phone shell goes quiet */
+.page-home .share-visual::before { display: none; }
+.page-home .phone { background: var(--s-paper); border: 1px solid var(--s-gilt-2); box-shadow: 0 0 0 6px var(--s-paper-2), 0 0 0 7px var(--s-line), var(--shadow-lg); }
+.page-home .phone::before { display: none; }
+.page-home .phone--swing,
+.page-home .phone--swing:hover,
+.page-home .phone--swing:focus-within { transform: none; }
+
+/* ---------- gallery ---------- */
+.page-home .sq__arrow { background: var(--s-paper); border: 1px solid var(--s-gilt-2); color: var(--ink); }
+.page-home .sq__arrow:hover { background: var(--s-gilt); color: var(--s-paper); }
+
+/* ---------- prices ---------- */
+.page-home .plan__head h3 { font-size: var(--text-2xl); }
+.page-home .plan__usd { font-weight: 600; letter-spacing: -0.035em; }
+.page-home .plan__blurb,
+.page-home .plan__ghs { color: var(--s-soft); }
+.page-home .plan__features li { border-top: 1px solid var(--s-line); }
+.page-home .plan--featured { border-color: var(--s-gilt); box-shadow: 0 0 0 1px var(--s-gilt), 0 30px 50px -34px var(--s-shadow); }
+.page-home .plan--featured::before { width: calc(100% + 2px); height: 3px; background: var(--s-gold); }
+
+/* ---------- NFC ---------- */
+.page-home .table th { color: var(--s-gilt-text); font-weight: 600; background: transparent; }
+.page-home .table td,
+.page-home .table th { border-color: var(--s-line); }
+.page-home .table tbody tr:hover { background: var(--surface); }
+.page-home .stepper,
+.page-home .stepper button,
+.page-home .stepper input { border-color: var(--s-gilt-2); background: var(--s-paper); color: var(--ink); }
+.page-home .nfc-points li { border-top: 1px solid var(--s-line); }
+
+/* ---------- FAQ: hairline rows ---------- */
+.page-home .accordion details { background: transparent; border: 0; border-bottom: 1px solid var(--s-line); border-radius: 0; box-shadow: none; }
+.page-home .accordion details:first-child { border-top: 1px solid var(--s-line); }
+.page-home .accordion summary { font-weight: 500; font-size: var(--text-lg); }
+.page-home .accordion .answer { color: var(--s-soft); }
+
+/* ---------- closing band: the one big gold surface ---------- */
+.page-home .cta-band { background: var(--s-gold); border: 0; border-radius: var(--radius-sm); color: var(--s-on-gold); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45), 0 30px 50px -34px var(--s-shadow); }
+.page-home .cta-band::before { display: none; }
+.page-home .cta-band h2 { color: var(--s-on-gold); max-width: 18ch; }
+.page-home .cta-band h2::after { background: var(--s-on-gold); }
+.page-home .cta-band .ihb { --ihb-bg: var(--s-night); --ihb-fg: var(--s-gilt-2); --ihb-border: var(--s-night); --ihb-fill: #f0dfb0; --ihb-on-fill: var(--s-on-gold); }
+.page-home .cta-band .btn { border-color: var(--s-night); color: var(--s-on-gold); }
+.page-home .cta-band .btn:hover { background: var(--s-night); border-color: var(--s-night); color: var(--s-gilt-2); }
+
+/* ---------- cut-out pictures: the phone, the two hands ---------- */
+.page-home .nfc-hand,
+.page-home .share-hand { margin: var(--space-6) 0; }
+.page-home .nfc-hand img,
+.page-home .share-hand img { display: block; width: 100%; height: auto; filter: var(--cut-shadow); }
+.page-home .share-hand { max-width: 30rem; margin-top: var(--space-8); }
+/* the photos crop each arm in a straight line; fade the arm out toward that edge */
+.page-home .nfc-hand--front img { -webkit-mask-image: linear-gradient(to top right, transparent 4%, #000 32%); mask-image: linear-gradient(to top right, transparent 4%, #000 32%); }
+.page-home .share-hand img { -webkit-mask-image: linear-gradient(to top left, transparent 4%, #000 30%); mask-image: linear-gradient(to top left, transparent 4%, #000 30%); }
+
+/* self-rotation: a slow 3D sway, still off-screen and under reduced motion; a click, tap or Enter pauses it for 3 seconds */
+.page-home [data-loop] img { transform-origin: 50% 50%; animation: card-sway 10s var(--ease-in-out) infinite alternate; animation-play-state: paused; cursor: pointer; }
+.page-home [data-loop].is-running img { animation-play-state: running; }
+.page-home [data-loop] img:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+@keyframes card-sway {
+  from { transform: perspective(1100px) rotateY(-14deg) rotateX(4deg) rotateZ(-1.5deg); }
+  to { transform: perspective(1100px) rotateY(14deg) rotateX(-4deg) rotateZ(1.5deg); }
+}
+
+/* ---------- footer: night-black with a gold line and grain, as on the shop pages ---------- */
+.page-home .site-footer {
+  --ink: #f3eee3; --muted: #b9bcc6; --border: rgb(255 255 255 / 0.12);
+  position: relative; isolation: isolate; border-top: 0; background: var(--s-night); color: var(--ink);
+}
+.page-home .site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--s-gilt-2), transparent); }
+.page-home .site-footer::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--s-noise); background-size: 160px; opacity: var(--s-grain); }
+.page-home .site-footer h2 { color: var(--s-gilt-2); }
+.page-home .site-footer .brand__mark { box-shadow: 0 0 0 1px var(--s-gilt-2); }
+.page-home .site-footer .brand__text span { color: var(--muted); }
+
+/* ---------- movement: only when the visitor has not asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .page-home main > section + section::before { animation: s2-drift 40s linear infinite; }
+  .page-home main > section + section::after { animation: s2-drift 62s linear infinite reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home [data-loop] img { animation: none; cursor: auto; }
+  .page-home .phone--swing { transition: none; }
+  .page-home .about-stat,
+  .page-home .step { transition: none; }
+}

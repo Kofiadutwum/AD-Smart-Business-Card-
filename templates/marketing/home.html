@@ -5,10 +5,11 @@
   <link rel="stylesheet" href="{% static 'css/card.css' %}{{ ASSET_Q }}">
   <link rel="stylesheet" href="{% static 'css/carousel.css' %}{{ ASSET_Q }}">
   <link rel="stylesheet" href="{% static 'css/marketplace.css' %}{{ ASSET_Q }}">
-  <link rel="stylesheet" href="{% static 'css/home-luxe.css' %}{{ ASSET_Q }}">
+  <link rel="stylesheet" href="{% static 'css/shop2.css' %}{{ ASSET_Q }}">
+  <link rel="stylesheet" href="{% static 'css/home2.css' %}{{ ASSET_Q }}">
   <link rel="preload" as="image" href="{% static 'brand/hero-phone-908.webp' %}" imagesrcset="{% static 'brand/hero-phone-640.webp' %} 640w, {% static 'brand/hero-phone-908.webp' %} 908w" imagesizes="(min-width: 60rem) 50vw, 100vw">
 {% endblock %}
-{% block body_class %}page-home{% endblock %}
+{% block body_class %}page-home shop2{% endblock %}
 
 {% block content %}
 
@@ -75,7 +76,7 @@
 
 {# ========================== SHOP WINDOW ========================== #}
 {% if market_slides %}
-<section class="section section--alt" id="shop-window" aria-labelledby="shop-window-title">
+<section class="section" id="shop-window" aria-labelledby="shop-window-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">{% trans "Shop window" %}</p>
@@ -96,8 +97,7 @@
 {% endif %}
 
 {# ========================== HOW IT WORKS ========================== #}
-{# Grey only when no shop window sits above it, so neighbours always alternate. #}
-<section class="section{% if not market_slides %} section--alt{% endif %}" id="how-it-works" aria-labelledby="how-title">
+<section class="section" id="how-it-works" aria-labelledby="how-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">{% trans "How it works" %}</p>
@@ -156,7 +156,7 @@
 {% endif %}
 
 {# ============================== PRICING ============================ #}
-<section class="section section--alt" id="pricing" aria-labelledby="pricing-title">
+<section class="section" id="pricing" aria-labelledby="pricing-title">
   <div class="container">
     <div class="section-head section-head--center">
       <p class="eyebrow">{% trans "Pricing" %}</p>
@@ -174,7 +174,7 @@
 </section>
 
 {# ================================ FAQ =============================== #}
-<section class="section section--alt" id="faq" aria-labelledby="faq-title">
+<section class="section" id="faq" aria-labelledby="faq-title">
   <div class="container container--mid">
     <div class="section-head">
       <p class="eyebrow">{% trans "Questions" %}</p>
