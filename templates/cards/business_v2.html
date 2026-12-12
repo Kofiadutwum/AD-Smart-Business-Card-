@@ -62,43 +62,6 @@
     </section>
   {% endif %}
 
-  {# ---- the leader and the team ---- #}
-  {% if leader or team %}
-    <section class="s2-sec s2-sec--alt s2-team" aria-labelledby="s2-team-h">
-      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
-      <div class="s2-head s2-reveal">
-        <h2 id="s2-team-h">{% if leader %}{% trans "Leadership" %}{% else %}{% trans "Our team" %}{% endif %}</h2>
-        {% include "cards/_squiggle.html" %}
-      </div>
-      {% if leader %}
-      <div class="s2-leader s2-reveal">
-        <figure class="s2-arch s2-arch--lead s2-noise">
-          {% if leader.photo %}<img src="{{ leader.photo.url }}" alt="{{ leader.name }}" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">{{ leader.initials }}</span>{% endif %}
-        </figure>
-        <div class="s2-leader__text">
-          <h3>{{ leader.name }}</h3>
-          {% if leader.title %}<p class="s2-role">{{ leader.title }}</p>{% endif %}
-          {% if leader.bio %}<p class="s2-lead">{{ leader.bio|linebreaksbr }}</p>{% endif %}
-        </div>
-      </div>
-      {% endif %}
-      {% if team %}
-        <ul class="s2-crew" data-stagger>
-          {% for member in team %}
-            <li class="s2-reveal">
-              <figure class="s2-arch s2-noise">
-                {% if member.photo %}<img src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">{{ member.initials }}</span>{% endif %}
-              </figure>
-              <h3>{{ member.name }}</h3>
-              {% if member.role %}<p class="s2-role">{{ member.role }}</p>{% endif %}
-              {% if member.text %}<p class="s2-small">{{ member.text }}</p>{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    </section>
-  {% endif %}
-
   {# ---- the products: every row takes the other of two colours ---- #}
   {% if products %}
     <section class="s2-sec s2-products shop-products" aria-labelledby="s2-prod-h">
@@ -229,6 +192,43 @@
       </div>
     </div>
   </section>
+
+  {# ---- the leader and the team ---- #}
+  {% if leader or team %}
+    <section class="s2-sec s2-team" aria-labelledby="s2-team-h">
+      <div class="s2-wave s2-wave--top" aria-hidden="true"><span></span><span></span></div>
+      <div class="s2-head s2-reveal">
+        <h2 id="s2-team-h">{% if leader %}{% trans "Leadership" %}{% else %}{% trans "Our team" %}{% endif %}</h2>
+        {% include "cards/_squiggle.html" %}
+      </div>
+      {% if leader %}
+      <div class="s2-leader s2-reveal">
+        <figure class="s2-arch s2-arch--lead s2-noise">
+          {% if leader.photo %}<img src="{{ leader.photo.url }}" alt="{{ leader.name }}" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">{{ leader.initials }}</span>{% endif %}
+        </figure>
+        <div class="s2-leader__text">
+          <h3>{{ leader.name }}</h3>
+          {% if leader.title %}<p class="s2-role">{{ leader.title }}</p>{% endif %}
+          {% if leader.bio %}<p class="s2-lead">{{ leader.bio|linebreaksbr }}</p>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+      {% if team %}
+        <ul class="s2-crew" data-stagger>
+          {% for member in team %}
+            <li class="s2-reveal">
+              <figure class="s2-arch s2-noise">
+                {% if member.photo %}<img src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">{{ member.initials }}</span>{% endif %}
+              </figure>
+              <h3>{{ member.name }}</h3>
+              {% if member.role %}<p class="s2-role">{{ member.role }}</p>{% endif %}
+              {% if member.text %}<p class="s2-small">{{ member.text }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endif %}
 
   {# ---- every gallery picture, in a grid ---- #}
   {% if gallery %}
