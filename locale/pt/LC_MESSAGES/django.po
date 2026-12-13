@@ -8790,3 +8790,7 @@ msgstr ""
 #~ "Deram-lhe uma palavra-passe temporária por telefone. Funciona durante "
 #~ "%(hours)s horas e ser-lhe-á pedido que escolha a sua própria palavra-passe "
 #~ "no primeiro início de sessão."
+
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "Dourado"

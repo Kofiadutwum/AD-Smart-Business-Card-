@@ -6392,3 +6392,7 @@ msgstr ""
 #: templates/support/ticket.html:22
 msgid "Send reply"
 msgstr ""
+
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr ""

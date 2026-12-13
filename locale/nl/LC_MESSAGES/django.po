@@ -8785,3 +8785,7 @@ msgstr ""
 #~ "Ze hebben je telefonisch een tijdelijk wachtwoord gegeven. Het werkt "
 #~ "%(hours)s uur en je wordt gevraagd een eigen wachtwoord te kiezen bij je "
 #~ "eerste keer inloggen."
+
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "Goud"

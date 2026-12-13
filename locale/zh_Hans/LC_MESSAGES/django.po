@@ -7925,3 +7925,7 @@ msgstr "有 AD Smart 卡片吗？<a href=\"%(login_url)s?next=/%%23reviews\">登
 #~ "and you will be asked to choose your own password the first time you sign "
 #~ "in."
 #~ msgstr "他们通过电话给了您一个临时密码。该密码在 %(hours)s 小时内有效，您首次登录时需要设置自己的密码。"
+
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "金色"

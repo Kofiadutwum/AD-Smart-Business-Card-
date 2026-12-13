@@ -8757,3 +8757,7 @@ msgstr ""
 #~ "Te dieron una contraseña temporal por teléfono. Funciona durante %(hours)s "
 #~ "horas y se te pedirá que elijas tu propia contraseña la primera vez que "
 #~ "inicies sesión."
+
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "Dorado"

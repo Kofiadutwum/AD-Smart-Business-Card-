@@ -1061,3 +1061,186 @@
     padding: 0.85rem 0.25rem;
   }
 }
+
+/* --- the ivory and gold look (digital cards only; the shop pages have shop2.css) ---
+   It re-points the shared colour variables, so every part of the card follows. The owner's
+   colour stays on the banner and the small icons; "Save contact" is gold, as on the shop page. */
+.pcard--gilt {
+  --surface: #faf6ee;
+  --bg-alt: #f1eadc;
+  --ink: #17181c;
+  --ink-soft: #35373f;
+  --muted: #575a64;
+  --gilt: #9c7a35;
+  --gilt-2: #cfae6a;
+  --gilt-text: #7a5c1f;
+  --border: color-mix(in srgb, var(--gilt) 30%, var(--surface));
+  --border-strong: color-mix(in srgb, var(--gilt) 60%, var(--surface));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pcard--gilt {
+    --surface: #15161a;
+    --bg-alt: #1d1e23;
+    --ink: #f3eee3;
+    --ink-soft: #ded8cb;
+    --muted: #b9bcc6;
+    --gilt: #d6b878;
+    --gilt-2: #e6cf9c;
+    --gilt-text: #dcc189;
+  }
+}
+:root[data-theme="dark"] .pcard--gilt {
+  --surface: #15161a;
+  --bg-alt: #1d1e23;
+  --ink: #f3eee3;
+  --ink-soft: #ded8cb;
+  --muted: #b9bcc6;
+  --gilt: #d6b878;
+  --gilt-2: #e6cf9c;
+  --gilt-text: #dcc189;
+}
+.card-page:has(.pcard--gilt) {
+  background: #efe7d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card-page:has(.pcard--gilt) {
+    background: #0c0d11;
+  }
+}
+:root[data-theme="dark"] .card-page:has(.pcard--gilt) {
+  background: #0c0d11;
+}
+
+/* the banner: a little grain, and a wave where it meets the paper */
+.pcard--gilt .pcard__band {
+  height: 10rem;
+}
+.pcard--gilt.pcard--banner .pcard__band {
+  height: 12rem;
+}
+.pcard--gilt.pcard--minimal .pcard__band {
+  height: 0;
+}
+.pcard--gilt .pcard__band::before,
+.pcard--gilt .pcard__band::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.pcard--gilt .pcard__band::before {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.18;
+}
+.pcard--gilt .pcard__band::after {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40C120 0 240 0 360 40S600 80 720 40S960 0 1080 40S1320 80 1440 40V80H0Z'/%3E%3C/svg%3E");
+  inset: auto 0 -2px; /* the soft bottom row of the mask must fall past the banner, or a hairline shows */
+  height: 2.25rem;
+  background: var(--surface);
+  -webkit-mask: var(--wave) 0 100% / 100% 100% no-repeat;
+  mask: var(--wave) 0 100% / 100% 100% no-repeat;
+}
+.pcard--gilt.pcard--minimal .pcard__band::after {
+  display: none;
+}
+.pcard--gilt .pcard__logo {
+  z-index: 1;
+  border: 1px solid var(--gilt-2);
+}
+
+/* the photo sits in a gilt medallion */
+.pcard--gilt .pcard__avatar {
+  z-index: 1;
+  width: 8rem;
+  height: 8rem;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--gilt-2), 0 0 0 6px var(--surface), 0 0 0 7px var(--gilt-2), 0 22px 36px -18px rgb(0 0 0 / 0.55);
+}
+.pcard--gilt:not(.pcard--minimal) .pcard__avatar {
+  margin-top: -4.5rem;
+}
+.pcard--gilt .pcard__name {
+  margin-top: 1.375rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pcard--gilt .pcard__role {
+  margin-top: 0.5rem;
+  color: var(--gilt-text);
+}
+.pcard--gilt .pcard__org {
+  color: var(--ink);
+}
+.pcard--gilt .s2-squiggle {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  margin: 0.875rem auto 0;
+  color: var(--gilt);
+}
+.pcard--gilt .s2-squiggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.pcard--gilt.pcard--banner .s2-squiggle {
+  margin-left: 1.5rem;
+}
+
+/* buttons and rows */
+.pcard--gilt .pcard__save,
+.pcard--gilt .pcard__submit {
+  background: linear-gradient(135deg, #f0dfb0 0%, #d6b878 48%, #b8914a 100%);
+  color: #17181c;
+  box-shadow: 0 14px 26px -16px rgb(122 92 31 / 0.9);
+}
+.pcard--gilt .pcard__share {
+  border-color: var(--gilt);
+  background: transparent;
+}
+.pcard--gilt .pcard__explore {
+  border: 1px solid var(--gilt);
+  color: var(--ink);
+}
+.pcard--gilt .pcard__explore .icon {
+  color: var(--pc-link);
+}
+.pcard--gilt .pcard__share:hover,
+.pcard--gilt .pcard__explore:hover {
+  background: var(--bg-alt);
+}
+.pcard--gilt .pcard__quick a {
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.pcard--gilt .pcard__quick a:hover {
+  border-color: var(--gilt);
+  background: var(--bg-alt);
+}
+.pcard--gilt .pcard__details .pcard__ico {
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pc-accent) 8%, var(--surface));
+}
+.pcard--gilt .pcard__bio {
+  border: 1px solid var(--border);
+}
+.pcard--gilt .pcard__foot {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+
+/* one quiet entrance on the real card page, not in the editor's live preview */
+@media (prefers-reduced-motion: no-preference) {
+  .card-page .pcard--gilt .pcard__head {
+    animation: pcard-rise 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes pcard-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}

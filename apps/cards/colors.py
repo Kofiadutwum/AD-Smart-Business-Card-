@@ -63,7 +63,7 @@ def on_colour(background):
 
 
 def palette(accent, card_colour=""):
-    accent = accent if valid_hex(accent) else "#0048a9"
+    accent = accent if valid_hex(accent) else "#9c7a35"
     band = card_colour if valid_hex(card_colour) else accent
     return {
         "accent": accent,

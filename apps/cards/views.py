@@ -17,7 +17,7 @@ from apps.core.utils import rate_limited, visitor_hash
 from . import marketplace, services
 from .colors import palette
 from .forms import EnquiryForm, LeadForm, ReportForm
-from .models import BusinessEvent, CardEvent, initials_of
+from .models import BusinessEvent, CardEvent, initials_of, shop_accent
 from django.utils.translation import gettext as _
 
 
@@ -208,7 +208,7 @@ def business_context(page, form=None, **extra):
         "preview": not page.is_on,  # only the owner gets here while the page is off
         "card": card,
         "eff": eff,
-        "pal": palette(eff["accent"], eff["card_colour"]),
+        "pal": palette(shop_accent(eff), eff["card_colour"]),
         "logo": eff["logo"] or card.avatar or None,  # the page never asks for a second logo
         "page_url": page_url,
         "card_url": card.public_url(),

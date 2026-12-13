@@ -16,6 +16,7 @@ from apps.core.utils import keep_name
 from django.utils.translation import gettext_lazy as _
 
 ACCENT_PRESETS = {
+    "gold": "#9C7A35",  # the site's gilt, and what a new card starts with
     "blue": "#0048A9",
     "navy": "#0A0E9C",
     "sky": "#0270B4",
@@ -24,13 +25,21 @@ ACCENT_PRESETS = {
     "ink": "#1F2430",
 }
 ACCENT_NAMES = {
-    "blue": _("Blue"), "navy": _("Navy"), "sky": _("Sky"), "purple": _("Purple"), "amber": _("Amber"), "ink": _("Ink"),
+    "gold": _("Gold"), "blue": _("Blue"), "navy": _("Navy"), "sky": _("Sky"), "purple": _("Purple"), "amber": _("Amber"),
+    "ink": _("Ink"),
 }
 
 
 def accent_choices():
     """The preset colours as (hex, name) pairs, named in the visitor's language."""
     return [(value, ACCENT_NAMES[name]) for name, value in ACCENT_PRESETS.items()]
+
+
+def shop_accent(eff):
+    """A shop's colour. Gold is only what a contact card starts with, so a shop left on it keeps the blue."""
+    # shortcut: an owner who picks gold on purpose also gets a blue shop; store the choice if anyone asks for a gold one
+    left_on_gold = eff["accent"] == ACCENT_PRESETS["gold"] and not eff["card_colour"]
+    return ACCENT_PRESETS["blue"] if left_on_gold else eff["accent"]
 
 TEMPLATES = [
     ("classic", _("Classic")),
@@ -79,7 +88,7 @@ class Card(models.Model):
     hidden_fields = models.JSONField(default=list, blank=True)
 
     template = models.CharField(max_length=16, choices=TEMPLATES, default="classic")
-    accent = models.CharField(max_length=7, default=ACCENT_PRESETS["blue"])
+    accent = models.CharField(max_length=7, default=ACCENT_PRESETS["gold"])
     card_colour = models.CharField(max_length=7, blank=True)
     background = models.ImageField(upload_to=keep_name, blank=True)
     button_style = models.CharField(max_length=8, choices=BUTTON_STYLES, default="pill")
@@ -274,7 +283,7 @@ class Card(models.Model):
         plan = plan_for_card(self)
         accent = self.accent
         if not plan.custom_colours and accent not in ACCENT_PRESETS.values():
-            accent = ACCENT_PRESETS["blue"]
+            accent = ACCENT_PRESETS["gold"]
         return {
             "plan": plan,
             "accent": accent,

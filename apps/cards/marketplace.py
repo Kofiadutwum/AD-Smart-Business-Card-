@@ -25,7 +25,7 @@ from django.utils.translation import gettext as _
 from apps.core.utils import whatsapp_digits
 
 from .colors import on_colour, valid_hex
-from .models import BusinessEvent, BusinessPage, BusinessProduct, ProductCategory
+from .models import BusinessEvent, BusinessPage, BusinessProduct, ProductCategory, shop_accent
 
 CACHE_KEY = "marketplace:v2"  # v2: each shop also carries on_accent
 CACHE_SECONDS = 600
@@ -138,7 +138,8 @@ def _build():
         logo = eff["logo"] or card.avatar
         name = card.business_name or card.full_name
         page_path = reverse("cards:business", args=[card.slug])
-        accent = eff["accent"] if valid_hex(eff["accent"]) else "#8805a9"
+        accent = shop_accent(eff)
+        accent = accent if valid_hex(accent) else "#8805a9"
         shop = {
             "id": page.pk, "slug": card.slug, "name": name, "tagline": page.tagline, "url": page_path,
             "logo": logo.url if logo else "", "accent": accent, "on_accent": on_colour(accent),

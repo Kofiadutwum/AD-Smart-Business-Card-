@@ -364,6 +364,14 @@ class DashboardTests(BusinessBase):
 
 
 class PublicPageTests(BusinessBase):
+    def test_a_shop_page_keeps_its_blue_while_the_contact_card_starts_gold(self):
+        self.owner()
+        self.assertEqual(self.client.get(f"/c/{self.card.slug}").context["pal"]["accent"], "#9C7A35")
+        self.assertEqual(self.client.get(f"/b/{self.card.slug}").context["pal"]["accent"], "#0048A9")
+        self.card.accent = "#8805A9"  # a colour the owner picked shows on both
+        self.card.save()
+        self.assertEqual(self.client.get(f"/b/{self.card.slug}").context["pal"]["accent"], "#8805A9")
+
     def test_a_page_that_is_off_is_not_found_for_visitors_but_the_owner_can_preview_it(self):
         user = self.owner(on=False, tagline="Cloth from Cape Coast")
         self.assertEqual(self.client.get(f"/b/{self.card.slug}").status_code, 404)

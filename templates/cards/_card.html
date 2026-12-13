@@ -1,6 +1,6 @@
 {% load l10n %}{% load static %}
 {% with first=card.full_name.split.0 %}
-<article class="pcard pcard--{{ eff.template }} pcard--btn-{{ eff.button_style }}"
+<article class="pcard pcard--gilt pcard--{{ eff.template }} pcard--btn-{{ eff.button_style }}"
   style="--pc-accent:{{ pal.accent }};--pc-on-accent:{{ pal.on_accent }};--pc-accent-text:{{ pal.accent_text_light }};--pc-accent-text-dark:{{ pal.accent_text_dark }};--pc-band:{{ pal.band }};--pc-on-band:{{ pal.on_band }};"
   {% if not demo %}data-card="{{ card.slug }}" data-events-url="{% url 'cards:event' card.slug %}"{% endif %}>
 
@@ -17,6 +17,7 @@
       <p class="pcard__role">{{ card.job_title }}{% if card.job_title and card.business_name %}<span aria-hidden="true"> · </span>{% endif %}{% if card.business_name %}<span class="pcard__org">{{ card.business_name }}</span>{% endif %}</p>
     {% endif %}
   </header>
+  {% include "cards/_squiggle.html" %}
 
   <div class="pcard__primary">
     <a class="pcard__save" href="{{ vcf_url }}" data-track="save_contact" data-server-tracked>

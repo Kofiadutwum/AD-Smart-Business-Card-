@@ -8904,3 +8904,7 @@ msgstr ""
 #~ "Elle vous a donné un mot de passe temporaire par téléphone. Il est valable "
 #~ "%(hours)s heures, et on vous demandera de choisir votre propre mot de passe "
 #~ "dès votre première connexion."
+
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "Or"
