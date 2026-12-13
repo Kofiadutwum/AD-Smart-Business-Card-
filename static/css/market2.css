@@ -79,7 +79,8 @@ body.page-shops main { padding: 0; }
   background: var(--s-paper); color: var(--s-ink); font-size: 1.5rem;
   box-shadow: 0 0 0 1px var(--s-gilt-2), 0 0 0 4px var(--sec-bg), 0 0 0 5px var(--s-gilt-2);
 }
-.mk2-medal img { width: 100%; height: 100%; object-fit: contain; padding: 14%; }
+.mk2-medal img { width: 100%; height: 100%; object-fit: contain; padding: 12%; }
+.mk2-medal:has(img) { background: #fff; } /* as on the shop page: no white square on a cream disc */
 .mk2-name h2 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
 .mk2-name h2 a { color: inherit; text-decoration: none; }
 .mk2-name h2 a:hover { text-decoration: underline; text-decoration-color: var(--s-gilt); text-underline-offset: 0.2em; }
