@@ -175,6 +175,11 @@ def business_context(page, form=None, **extra):
     for product in products:
         link = f"{page_url}?p={product.pk}"
         product.buy_url = marketplace.buy_url(target, marketplace.buy_text(name, product.title, product.price, link))
+        product.options = []  # one button per size, each with its own price and order message
+        for size, price in product.size_options():
+            title = marketplace.sized(product.title, size)
+            buy_url = marketplace.buy_url(target, marketplace.buy_text(name, title, price, link))
+            product.options.append({"size": size, "price": price, "title": title, "buy_url": buy_url})
         category = product.category if product.category and product.category.is_active else None
         product.cat = category.slug if category else marketplace.OTHER
         product.search_text = f"{product.title} {product.description} {category.name if category else ''}"

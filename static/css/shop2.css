@@ -270,6 +270,19 @@
 .shop2 .biz-price { margin-top: 0.25rem; color: inherit; font-family: var(--font-sans); font-size: 1.1875rem; font-weight: 600; }
 .shop2 .biz-item .biz-text { color: color-mix(in srgb, var(--row-ink) 78%, transparent); }
 .shop2 .biz-item__actions { padding: 0.5rem 0.125rem 0; }
+.shop2 .biz-price:empty { display: none; }
+/* size buttons: small, one row that wraps; the radio itself is invisible but keeps the tap and the keyboard */
+.shop2 .biz-sizes { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0.25rem 0.125rem 0; border: 0; }
+.shop2 .biz-sizes[hidden] { display: none; }
+.shop2 .biz-sizes label { position: relative; }
+.shop2 .biz-sizes input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.shop2 .biz-sizes span {
+  display: grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 0.375rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: var(--pc-radius);
+  font-size: 0.8125rem; font-weight: 600;
+}
+.shop2 .biz-sizes input:checked + span { border-color: transparent; background: var(--s-gold); color: var(--s-on-gold); }
+.shop2 .biz-sizes input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
 .shop2 .biz-buy, .shop2 .biz-add { min-height: 2.75rem; border-radius: var(--pc-radius); }
 .shop2 .biz-buy, .shop2 .biz-buy:hover, .shop2 .biz-buy:focus-visible { background: var(--s-gold); color: var(--s-on-gold); }
 .shop2 .biz-buy { transition: filter 0.3s, transform 0.4s var(--s-ease); }

@@ -91,10 +91,16 @@
               <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" decoding="async">
               <div class="biz-item__body">
                 <h3>{{ product.title }}</h3>
-                {% if product.price %}<p class="biz-price">{{ product.price }}</p>{% endif %}
+                {% if product.price or product.options %}<p class="biz-price">{{ product.price }}</p>{% endif %}
                 {% if product.description %}<p class="biz-text biz-clamp">{{ product.description|linebreaksbr }}</p>{% endif %}
               </div>
             </a>
+            {% if product.options %}
+              <fieldset class="biz-sizes" data-sizes hidden>
+                <legend class="visually-hidden">{% trans "Size" %}</legend>
+                {% for o in product.options %}<label><input type="radio" name="size-{{ product.pk }}" value="{{ o.size }}" data-title="{{ o.title }}" data-price="{{ o.price }}" data-href="{{ o.buy_url }}"><span>{{ o.size }}</span></label>{% endfor %}
+              </fieldset>
+            {% endif %}
             {% if product.buy_url or cart_url %}
               <div class="biz-item__actions">
                 {% if product.buy_url %}<a class="biz-buy" href="{{ product.buy_url }}" target="_blank" rel="noopener" data-buy="{{ product.pk }}"><span>{% trans "Buy" %}</span></a>{% endif %}
@@ -119,6 +125,7 @@
         <h2 id="shop-dialog-title" data-d-title></h2>
         <p class="shop-dialog__price" data-d-price></p>
         <div class="biz-text" data-d-text></div>
+        <div data-d-sizes></div>
         <div class="biz-item__actions" data-d-actions></div>
       </div>
     </dialog>

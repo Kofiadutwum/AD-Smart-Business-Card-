@@ -77,6 +77,11 @@ def buy_text(shop_name, title, price, link):
     return _("Hi %(shop)s, I would like to buy %(product)s. %(link)s") % values
 
 
+def sized(title, size):
+    """A product's name in an order message once the buyer has picked a size."""
+    return _("%(product)s, size %(size)s") % {"product": title, "size": size}
+
+
 def cart_intro(shop_name):
     """The first line of a cart message. The page adds one line per product and the shop's link after it."""
     return _("Hi %(shop)s, I would like to order:") % {"shop": shop_name}

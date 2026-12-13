@@ -8908,3 +8908,20 @@ msgstr ""
 #: apps/cards/models.py:28
 msgid "Gold"
 msgstr "Or"
+
+#: apps/cards/marketplace.py
+#, python-format
+msgid "%(product)s, size %(size)s"
+msgstr "%(product)s, taille %(size)s"
+
+#: apps/dashboard/forms.py
+msgid "Sizes (optional)"
+msgstr "Tailles (facultatif)"
+
+#: apps/dashboard/forms.py
+msgid "For example S, M, L. If some sizes cost more, add a line for them such as 2XL, 3XL = GHS 160."
+msgstr "Par exemple S, M, L. Si certaines tailles coûtent plus cher, ajoutez une ligne pour elles, comme 2XL, 3XL = GHS 160."
+
+#: templates/cards/business_v2.html
+msgid "Size"
+msgstr "Taille"

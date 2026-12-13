@@ -3,6 +3,7 @@
 import io
 import os
 import tempfile
+from urllib.parse import quote
 
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -371,6 +372,19 @@ class PublicPageTests(BusinessBase):
         self.card.accent = "#8805A9"  # a colour the owner picked shows on both
         self.card.save()
         self.assertEqual(self.client.get(f"/b/{self.card.slug}").context["pal"]["accent"], "#8805A9")
+
+    def test_each_size_carries_its_own_price_and_order_message(self):
+        self.owner()
+        self.card.whatsapp = "+233542930933"
+        self.card.save()
+        product = BusinessProduct.objects.create(
+            page=self.page, image="products/a.webp", title="Wrap dress", price="GHS 140", sizes="M, L\n2XL = GHS 160",
+        )
+        self.assertEqual(product.size_options(), [("M", "GHS 140"), ("L", "GHS 140"), ("2XL", "GHS 160")])
+        response = self.client.get(f"/b/{self.card.slug}")
+        self.assertContains(response, 'value="2XL"')
+        bigger = response.context["products"][0].options[2]
+        self.assertIn(quote("Wrap dress, size 2XL (GHS 160)", safe=""), bigger["buy_url"])
 
     def test_a_page_that_is_off_is_not_found_for_visitors_but_the_owner_can_preview_it(self):
         user = self.owner(on=False, tagline="Cloth from Cape Coast")

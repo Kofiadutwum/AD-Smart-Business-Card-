@@ -651,6 +651,7 @@ class BusinessProduct(models.Model):
     title = models.CharField(max_length=120)
     description = models.TextField(max_length=500, blank=True)
     price = models.CharField(max_length=40, blank=True)  # free text, so any currency or "from" works
+    sizes = models.TextField(max_length=300, blank=True)  # one line per price: "S, M, L" or "2XL, 3XL = GHS 160"
     category = models.ForeignKey(ProductCategory, null=True, blank=True, on_delete=models.SET_NULL, related_name="products")
     is_hidden = models.BooleanField(default=False)  # hidden by staff: gone from the shop page and the marketplace
     position = models.PositiveSmallIntegerField(default=0)
@@ -660,6 +661,16 @@ class BusinessProduct(models.Model):
 
     def __str__(self):
         return self.title
+
+    def size_options(self):
+        """[(size, its price)] from the sizes box. A size with no price of its own costs the product's price."""
+        options = {}
+        for line in self.sizes.splitlines():
+            names, _equals, price = line.partition("=")
+            for name in names.split(","):
+                if name.strip():
+                    options[name.strip()] = price.strip() or self.price
+        return list(options.items())
 
 
 class ProductPhoto(models.Model):

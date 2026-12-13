@@ -397,16 +397,17 @@ class ProductForm(forms.ModelForm):
 
     class Meta:
         model = BusinessProduct
-        fields = ["image", "title", "price", "category", "description"]
+        fields = ["image", "title", "price", "sizes", "category", "description"]
         labels = {
-            "title": _("Name"), "price": _("Price (optional)"), "category": _("Category"),
-            "description": _("Description (optional)"),
+            "title": _("Name"), "price": _("Price (optional)"), "sizes": _("Sizes (optional)"),
+            "category": _("Category"), "description": _("Description (optional)"),
         }
         help_texts = {
             "price": _("Write it the way you want it shown, for example GHS 120 or From GHS 50."),
+            "sizes": _("For example S, M, L. If some sizes cost more, add a line for them such as 2XL, 3XL = GHS 160."),
             "category": _("Where shoppers find it in the marketplace."),
         }
-        widgets = {"description": forms.Textarea(attrs={"rows": 3})}
+        widgets = {"sizes": forms.Textarea(attrs={"rows": 2}), "description": forms.Textarea(attrs={"rows": 3})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

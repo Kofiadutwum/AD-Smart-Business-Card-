@@ -96,12 +96,55 @@
     try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch (e) { /* private mode: the cart just lasts this visit */ }
   }
 
+  // ---- sizes: the picked one sets the price, the Buy message and the order line -------------
+
+  function sizeInput(li, size) {
+    return Array.prototype.filter.call(li.querySelectorAll("[data-sizes] input"), function (input) { return input.value === size; })[0];
+  }
+
+  function keyOf(li) { // a cart line is a product, plus its size once one is picked
+    var size = li.getAttribute("data-size");
+    return li.getAttribute("data-product") + (size ? "|" + size : "");
+  }
+
+  function idOf(key) { return key.split("|")[0]; }
+
+  function pick(li, size) {
+    var input = sizeInput(li, size);
+    if (!input) return;
+    input.checked = true;
+    li.setAttribute("data-size", size);
+    var price = li.querySelector(".biz-price");
+    if (price) price.textContent = input.getAttribute("data-price");
+    var buy = li.querySelector(".biz-buy");
+    var href = input.getAttribute("data-href");
+    if (buy && href) buy.href = href;
+    var slot = li.querySelector("[data-cart-slot]");
+    if (slot && bar && base && send) {
+      slot.setAttribute("data-id", keyOf(li));
+      control(slot);
+    }
+  }
+
+  items.forEach(function (li) {
+    var box = li.querySelector("[data-sizes]");
+    if (box) box.hidden = false; // the buttons only work with this script, so they only show with it
+  });
+  grid.addEventListener("change", function (event) {
+    var box = event.target.closest("[data-sizes]");
+    if (box) pick(box.closest(".biz-item"), event.target.value);
+  });
+
   function message() {
     var lines = [shop.getAttribute("data-cart-intro")];
     items.forEach(function (li) {
-      var count = cart[li.getAttribute("data-product")];
-      var price = li.getAttribute("data-price");
-      if (count) lines.push(count + " × " + li.getAttribute("data-title") + (price ? " (" + price + ")" : ""));
+      Object.keys(cart).forEach(function (key) {
+        if (idOf(key) !== li.getAttribute("data-product")) return;
+        // a sized line takes its name and price from that size's button, which carries the same attributes
+        var from = key === idOf(key) ? li : sizeInput(li, key.slice(idOf(key).length + 1));
+        var price = from.getAttribute("data-price");
+        lines.push(cart[key] + " × " + from.getAttribute("data-title") + (price ? " (" + price + ")" : ""));
+      });
     });
     lines.push(shop.getAttribute("data-page-url"));
     return lines.join("\n");
@@ -159,13 +202,16 @@
       var saved = JSON.parse(localStorage.getItem(cartKey) || "{}");
       items.forEach(function (li) {
         var id = li.getAttribute("data-product");
-        var count = parseInt(saved[id], 10);
-        if (count > 0) cart[id] = Math.min(count, 99);
+        Object.keys(saved).forEach(function (key) {
+          if (idOf(key) !== id || (key !== id && !sizeInput(li, key.slice(id.length + 1)))) return;
+          var count = parseInt(saved[key], 10);
+          if (count > 0) cart[key] = Math.min(count, 99);
+        });
       });
     } catch (e) { cart = {}; }
     items.forEach(function (li) {
       var slot = li.querySelector("[data-cart-slot]");
-      if (slot) slot.setAttribute("data-id", li.getAttribute("data-product"));
+      if (slot) slot.setAttribute("data-id", keyOf(li));
     });
 
     shop.addEventListener("click", function (event) {
@@ -183,7 +229,8 @@
     });
     send.addEventListener("click", function () {
       var url = shop.getAttribute("data-events-url");
-      if (url && window.shopBeacon) Object.keys(cart).forEach(function (id) { window.shopBeacon(url, "buy", id); });
+      var ids = Object.keys(cart).map(idOf).filter(function (id, n, all) { return all.indexOf(id) === n; });
+      if (url && window.shopBeacon) ids.forEach(function (id) { window.shopBeacon(url, "buy", id); });
     });
     render();
   }
@@ -194,6 +241,7 @@
   if (!dialog || typeof dialog.showModal !== "function") return; // an old browser keeps the plain grid
 
   var pictures = [];
+  var opened = null; // the product the big view is showing
   var shown = 0;
   var prev = dialog.querySelector("[data-d-prev]");
   var next = dialog.querySelector("[data-d-next]");
@@ -228,8 +276,9 @@
 
   function openItem(li) {
     var picture = li.querySelector("img");
-    var id = li.getAttribute("data-product");
-    var price = li.getAttribute("data-price");
+    opened = li;
+    var size = li.getAttribute("data-size");
+    var price = (size ? sizeInput(li, size) : li).getAttribute("data-price");
     var text = li.querySelector(".biz-text");
     var body = dialog.querySelector("[data-d-text]");
     var actions = dialog.querySelector("[data-d-actions]");
@@ -249,19 +298,47 @@
     priceEl.hidden = !price;
     body.textContent = "";
     if (text) Array.prototype.forEach.call(text.childNodes, function (node) { body.appendChild(node.cloneNode(true)); });
+    var sizeBox = dialog.querySelector("[data-d-sizes]");
+    var sizes = li.querySelector("[data-sizes]");
+    if (sizeBox) {
+      sizeBox.textContent = "";
+      if (sizes) {
+        var sizeCopy = sizes.cloneNode(true);
+        // its own radio group, or ticking here would untick the one on the tile
+        Array.prototype.forEach.call(sizeCopy.querySelectorAll("input"), function (input) { input.name += "-view"; });
+        sizeBox.appendChild(sizeCopy);
+      }
+    }
     actions.textContent = "";
     if (buy) actions.appendChild(buy.cloneNode(true)); // the copy keeps data-buy, so shop.js counts its taps too
     if (slot && bar) {
       var copy = document.createElement("span");
       copy.className = "biz-cart";
       copy.setAttribute("data-cart-slot", "");
-      copy.setAttribute("data-id", id);
+      copy.setAttribute("data-id", keyOf(li));
       actions.appendChild(copy);
       control(copy);
     }
     document.documentElement.classList.add("shop-dialog-open");
     dialog.showModal();
   }
+
+  dialog.addEventListener("change", function (event) {
+    if (!opened || !event.target.closest("[data-sizes]")) return;
+    var size = event.target.value;
+    pick(opened, size);
+    var input = sizeInput(opened, size);
+    var priceEl = dialog.querySelector("[data-d-price]");
+    priceEl.textContent = input.getAttribute("data-price");
+    priceEl.hidden = !priceEl.textContent;
+    var buy = dialog.querySelector(".biz-buy");
+    if (buy && input.getAttribute("data-href")) buy.href = input.getAttribute("data-href");
+    var slot = dialog.querySelector("[data-cart-slot]");
+    if (slot && bar) {
+      slot.setAttribute("data-id", keyOf(opened));
+      control(slot);
+    }
+  });
 
   grid.addEventListener("click", function (event) {
     var link = event.target.closest("[data-open]");
