@@ -395,6 +395,30 @@
     update();
   });
 
+  /* --- pictures: start before they are scrolled to, and shimmer until they arrive ------- */
+  var lazy = document.querySelectorAll('img[loading="lazy"]');
+  // Heard on the way down, so copies made later by other scripts stop shimmering too.
+  var arrived = function (event) {
+    if (event.target.classList) event.target.classList.remove("pic-wait");
+  };
+  document.addEventListener("load", arrived, true);
+  document.addEventListener("error", arrived, true);
+  lazy.forEach(function (img) {
+    if (!img.complete) img.classList.add("pic-wait");
+  });
+  if ("IntersectionObserver" in window) {
+    // A row that moves sideways hides most of its pictures, so the whole row is watched instead.
+    var near = new IntersectionObserver(function (seen) {
+      seen.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        (el.tagName === "IMG" ? [el] : el.querySelectorAll("img")).forEach(function (img) { img.loading = "eager"; });
+        near.unobserve(el);
+      });
+    }, { rootMargin: "1200px 0px" });
+    lazy.forEach(function (img) { near.observe(img.closest(".s2-marquee, .slider, .mk2-track") || img); });
+  }
+
   /* --- cookie notice (PRV-05) ----------------------------------------------------------- */
   var notice = document.getElementById("cookie-notice");
   if (notice && !store("cookie-ok")) {

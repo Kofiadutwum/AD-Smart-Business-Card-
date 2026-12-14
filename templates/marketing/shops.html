@@ -60,7 +60,7 @@
                 {% for p in row %}
                   <li class="mk2-item">
                     <a class="mk2-link" href="{{ p.url }}">
-                      <img src="{{ p.image }}" alt="" width="200" height="250" loading="lazy" decoding="async">
+                      <img src="{{ p.image|small:400 }}" alt="" width="200" height="250" loading="lazy" decoding="async">
                       <span class="mk2-title">{{ p.title }}</span>
                       {% if p.price %}<span class="mk2-price">{{ p.price }}</span>{% endif %}
                     </a>

@@ -10,7 +10,7 @@ from django.forms import inlineformset_factory
 
 from apps.cards.colors import valid_hex
 from apps.cards.models import (
-    ACCENT_PRESETS, HIDEABLE_FIELDS, MAX_PRODUCT_PICTURES, PRODUCT_IMAGE_BYTES, BusinessPage, BusinessProduct,
+    ACCENT_PRESETS, HIDEABLE_FIELDS, MAX_PRODUCT_PICTURES, BusinessPage, BusinessProduct,
     BusinessPicture, BusinessReview, BusinessService, BusinessTeamMember, Card, CardPhone, ProductCategory, ProductPhoto,
     SocialLink, accent_choices,
 )
@@ -243,7 +243,6 @@ class NewCardForm(forms.Form):
 # picture the browser could not open, so every cover and portrait always fits its frame.
 COVER_SHAPE = (16, 9)
 PORTRAIT_SHAPE = (4, 5)  # the arch frame on the page
-COVER_BYTES, LEADER_BYTES, TEAM_BYTES, GALLERY_BYTES = 220 * 1024, 90 * 1024, 60 * 1024, 150 * 1024
 
 
 def _crop_input(shape):
@@ -304,13 +303,13 @@ class BusinessPageForm(forms.ModelForm):
     def clean_cover(self):
         upload = self.cleaned_data.get("cover")
         if isinstance(upload, UploadedFile):
-            return process_image(upload, folder="covers", max_px=1600, target_bytes=COVER_BYTES, ratio=COVER_SHAPE)
+            return process_image(upload, folder="covers", max_px=1600, ratio=COVER_SHAPE)
         return upload
 
     def clean_leader_photo(self):
         upload = self.cleaned_data.get("leader_photo")
         if isinstance(upload, UploadedFile):
-            return process_image(upload, folder="people", max_px=800, target_bytes=LEADER_BYTES, ratio=PORTRAIT_SHAPE)
+            return process_image(upload, folder="people", max_px=800, ratio=PORTRAIT_SHAPE)
         return upload
 
     def clean(self):
@@ -337,7 +336,7 @@ class TeamMemberForm(forms.ModelForm):
     def clean_photo(self):
         upload = self.cleaned_data.get("photo")
         if isinstance(upload, UploadedFile):
-            return process_image(upload, folder="people", max_px=600, target_bytes=TEAM_BYTES, ratio=PORTRAIT_SHAPE)
+            return process_image(upload, folder="people", max_px=600, ratio=PORTRAIT_SHAPE)
         return upload
 
     def clean(self):
@@ -366,7 +365,7 @@ class PictureForm(forms.ModelForm):
     def clean_image(self):
         upload = self.cleaned_data.get("image")
         if isinstance(upload, UploadedFile):
-            return process_image(upload, folder="gallery", max_px=1400, target_bytes=GALLERY_BYTES)
+            return process_image(upload, folder="gallery", max_px=1400)
         return upload
 
 
@@ -419,7 +418,7 @@ class ProductForm(forms.ModelForm):
     def clean_image(self):
         upload = self.cleaned_data.get("image")
         if isinstance(upload, UploadedFile):
-            return process_image(upload, folder="products", max_px=1000, target_bytes=PRODUCT_IMAGE_BYTES)
+            return process_image(upload, folder="products", max_px=1000)
         return upload
 
     def clean_more(self):
@@ -429,7 +428,7 @@ class ProductForm(forms.ModelForm):
             raise ValidationError(
                 _("A product can have %(max)d pictures. You can add %(room)d more here.") % {"max": MAX_PRODUCT_PICTURES, "room": max(room, 0)}
             )
-        return [process_image(upload, folder="products", max_px=1000, target_bytes=PRODUCT_IMAGE_BYTES) for upload in uploads]
+        return [process_image(upload, folder="products", max_px=1000) for upload in uploads]
 
     def save_more(self, product):
         """Keep the extra pictures chosen in this Save, after the ones the product already has."""

@@ -150,7 +150,7 @@
   if (box && pics) {
     var shots = Array.prototype.map.call(pics.querySelectorAll("[data-gal]"), function (b) {
       var img = b.querySelector("img");
-      return { src: img.currentSrc || img.src, cap: img.alt };
+      return { src: img.getAttribute("data-full") || img.currentSrc || img.src, cap: img.alt };
     });
     var big = box.querySelector("[data-lb-img]");
     var cap = box.querySelector("[data-lb-cap]");

@@ -244,7 +244,7 @@
       <li class="gg__item" data-focus="{{ image.focus }}">
         <button type="button" class="gg__btn" data-lightbox="{{ image.image.url }}" data-lightbox-alt="{{ image.alt_text|default:image.title }}" data-lightbox-title="{{ image.title }}">
           <span class="gg__frame">
-            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}" loading="lazy" decoding="async">
+            <img src="{{ image.image.url|small:600 }}" alt="{{ image.alt_text|default:image.title }}" loading="lazy" decoding="async">
             <span class="gg__cap" aria-hidden="true">{{ image.title }}</span>
           </span>
         </button>

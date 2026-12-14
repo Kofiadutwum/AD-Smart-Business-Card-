@@ -289,7 +289,7 @@
     img.alt = picture.alt;
     var more = [];
     try { more = JSON.parse(li.getAttribute("data-more") || "[]"); } catch (e) { /* one picture only */ }
-    pictures = [picture.getAttribute("src")].concat(more);
+    pictures = [picture.getAttribute("data-full") || picture.getAttribute("src")].concat(more);
     more.forEach(function (url) { new Image().src = url; }); // fetch the others now, so an arrow tap shows at once
     showPicture(0);
     dialog.querySelector("[data-d-title]").textContent = li.getAttribute("data-title");

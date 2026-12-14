@@ -7,7 +7,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext
 
 from apps.core import currency
-from apps.core.utils import display_phone, format_dollars, format_ghs, format_money, format_usd, whatsapp_digits
+from apps.core.utils import display_phone, format_dollars, format_ghs, format_money, format_usd, small_picture, whatsapp_digits
 
 register = template.Library()
 
@@ -22,6 +22,9 @@ def ldate(value, pattern):
     from django.template.defaultfilters import date
 
     return date(value, gettext(pattern))
+
+
+register.filter("small", small_picture)  # {{ picture.url|small:400 }}
 
 
 @register.simple_tag

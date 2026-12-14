@@ -168,6 +168,7 @@ RASTER_TYPES = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
 # Pictures are always saved again as WebP, so any type Pillow can read is fine. MPO is a phone's JPEG.
 PICTURE_FORMATS = {"JPEG", "MPO", "PNG", "WEBP", "HEIF", "AVIF", "GIF", "BMP", "TIFF"}
 PICTURE_ACCEPT = "image/*,.heic,.heif,.avif"  # what the file picker offers
+PICTURE_BYTES = 35 * 1024  # every saved picture is squeezed down to this, so pages open fast on mobile data
 
 
 def _webp_within(image, limit):
@@ -185,13 +186,20 @@ def _webp_within(image, limit):
         image = image.resize((max(1, int(image.width * scale)), max(1, int(image.height * scale))), Image.LANCZOS)
 
 
-def process_image(upload, *, folder, max_px=800, max_bytes=None, target_bytes=None, ratio=None):
-    """Validate an uploaded picture and return a resized WebP ContentFile.
+def small_picture(url, width):
+    """A narrower copy of a Cloudinary picture, made and kept by Cloudinary; any other URL is left alone."""
+    if not url.startswith("https://res.cloudinary.com/"):
+        return url
+    return url.replace("/image/upload/", f"/image/upload/c_limit,w_{int(width)},q_auto/", 1)
+
+
+def process_image(upload, *, folder, max_px=800, max_bytes=None, ratio=None):
+    """Validate an uploaded picture and return a resized WebP ContentFile of at most PICTURE_BYTES.
 
     Pillow must be able to decode it (JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP or TIFF); the file name and
-    the browser's content type are not trusted. ``max_bytes`` limits the upload;
-    ``target_bytes`` squeezes the saved picture down to that size. ``ratio`` is a (width, height) shape:
-    a picture of another shape is cropped to it from the middle (the browser's crop box normally did it already).
+    the browser's content type are not trusted. ``max_bytes`` limits the upload.
+    ``ratio`` is a (width, height) shape: a picture of another shape is cropped to it from the middle
+    (the browser's crop box normally did it already).
     """
     max_bytes = max_bytes or settings.MAX_IMAGE_UPLOAD_BYTES
     if upload.size > max_bytes:
@@ -220,14 +228,7 @@ def process_image(upload, *, folder, max_px=800, max_bytes=None, target_bytes=No
                 top = (image.height - height) // 2
                 image = image.crop((0, top, image.width, top + height))
     image.thumbnail((max_px, max_px), Image.LANCZOS)
-
-    if target_bytes:
-        data = _webp_within(image, target_bytes)
-    else:
-        out = io.BytesIO()
-        image.save(out, format="WEBP", quality=82, method=6)
-        data = out.getvalue()
-    return ContentFile(data, name=f"{folder}/{uuid.uuid4().hex}.webp")
+    return ContentFile(_webp_within(image, PICTURE_BYTES), name=f"{folder}/{uuid.uuid4().hex}.webp")
 
 
 SVG_ALLOWED_TAGS = {

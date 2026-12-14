@@ -55,7 +55,7 @@
       <div class="s2-marquee" data-marquee>
         <ul class="s2-marquee__track" data-track>
           {% for g in gallery %}
-            <li data-r="{% cycle '0' '1' '2' %}"><button type="button" class="s2-tile" data-gal="{{ forloop.counter0 }}" aria-label="{{ t_open }}: {{ g.caption }}"><img src="{{ g.url }}" alt="{{ g.caption }}" loading="lazy" decoding="async"></button></li>
+            <li data-r="{% cycle '0' '1' '2' %}"><button type="button" class="s2-tile" data-gal="{{ forloop.counter0 }}" aria-label="{{ t_open }}: {{ g.caption }}"><img src="{{ g.url|small:400 }}" data-full="{{ g.url }}" alt="{{ g.caption }}" loading="lazy" decoding="async"></button></li>
           {% endfor %}
         </ul>
       </div>
@@ -88,7 +88,7 @@
         {% for product in products %}
           <li class="biz-item{% if picked and product.pk == picked %} biz-item--picked{% endif %}" id="p-{{ product.pk }}" data-product="{{ product.pk }}" data-title="{{ product.title }}" data-price="{{ product.price }}" data-cat="{{ product.cat }}" data-search="{{ product.search_text }}"{% if product.more %} data-more="{{ product.more }}"{% endif %}>
             <a class="biz-item__link" href="#p-{{ product.pk }}" data-open>
-              <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" decoding="async">
+              <img src="{{ product.image.url|small:400 }}" data-full="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" decoding="async">
               <div class="biz-item__body">
                 <h3>{{ product.title }}</h3>
                 {% if product.price or product.options %}<p class="biz-price">{{ product.price }}</p>{% endif %}
@@ -255,7 +255,7 @@
       {% endif %}
       <ul class="s2-grid" data-gal-grid>
         {% for g in gallery %}
-          <li data-kind="{{ g.kind }}"><button type="button" class="s2-tile s2-tile--grid" data-gal="{{ forloop.counter0 }}" aria-label="{{ t_open }}: {{ g.caption }}"><img src="{{ g.url }}" alt="{{ g.caption }}" loading="lazy" decoding="async"><span class="s2-tile__cap">{{ g.caption }}</span></button></li>
+          <li data-kind="{{ g.kind }}"><button type="button" class="s2-tile s2-tile--grid" data-gal="{{ forloop.counter0 }}" aria-label="{{ t_open }}: {{ g.caption }}"><img src="{{ g.url|small:400 }}" data-full="{{ g.url }}" alt="{{ g.caption }}" loading="lazy" decoding="async"><span class="s2-tile__cap">{{ g.caption }}</span></button></li>
         {% endfor %}
       </ul>
     </section>

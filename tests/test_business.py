@@ -1,4 +1,4 @@
-"""The business page: product pictures squeezed to 30 KB, up to five per product, plan limits, the card button, enquiries."""
+"""The business page: every picture squeezed to 35 KB, up to five per product, plan limits, the card button, enquiries."""
 
 import io
 import os
@@ -6,18 +6,18 @@ import tempfile
 from urllib.parse import quote
 
 from django.core import mail
+from django.core.management import call_command
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from PIL import Image
 
 from apps.cards.models import (
-    MAX_PICTURES, MAX_REVIEWS, MAX_SERVICES, MAX_TEAM, PRODUCT_IMAGE_BYTES, BusinessPage, BusinessPicture, BusinessProduct,
+    MAX_PICTURES, MAX_REVIEWS, MAX_SERVICES, MAX_TEAM, BusinessPage, BusinessPicture, BusinessProduct,
     BusinessReview, BusinessService, BusinessTeamMember, Lead, ProductPhoto,
 )
 from apps.billing.models import Plan
 from apps.core.models import SiteSettings
-from apps.core.utils import process_image
-from apps.dashboard.forms import COVER_BYTES, GALLERY_BYTES
+from apps.core.utils import PICTURE_BYTES, process_image, small_picture
 from apps.marketing.models import GalleryImage
 
 from .helpers import BaseTest
@@ -84,12 +84,12 @@ class BusinessBase(BaseTest):
 
 
 class ImageSquashTests(BusinessBase):
-    def test_a_big_noisy_picture_ends_up_at_30_kb_or_less(self):
+    def test_a_big_noisy_picture_ends_up_at_35_kb_or_less(self):
         upload = picture((1400, 1000))
         self.assertGreater(upload.size, 500_000)
-        result = process_image(upload, folder="products", max_px=1000, target_bytes=PRODUCT_IMAGE_BYTES)
-        self.assertEqual(PRODUCT_IMAGE_BYTES, 30 * 1024)
-        self.assertLessEqual(result.size, 30 * 1024)
+        result = process_image(upload, folder="products", max_px=1000)
+        self.assertEqual(PICTURE_BYTES, 35 * 1024)
+        self.assertLessEqual(result.size, PICTURE_BYTES)
         image = Image.open(io.BytesIO(result.read()))
         self.assertEqual(image.format, "WEBP")
         self.assertLessEqual(max(image.size), 1000)
@@ -97,30 +97,46 @@ class ImageSquashTests(BusinessBase):
     def test_a_small_plain_picture_is_left_sharp(self):
         out = io.BytesIO()
         Image.new("RGB", (400, 300), "#0048A9").save(out, format="PNG")
-        result = process_image(
-            SimpleUploadedFile("p.png", out.getvalue(), "image/png"), folder="products", max_px=1000, target_bytes=PRODUCT_IMAGE_BYTES
-        )
-        self.assertLessEqual(result.size, 30 * 1024)
+        result = process_image(SimpleUploadedFile("p.png", out.getvalue(), "image/png"), folder="products", max_px=1000)
+        self.assertLessEqual(result.size, PICTURE_BYTES)
         self.assertEqual(Image.open(io.BytesIO(result.read())).size, (400, 300))
 
-    def test_other_uploads_are_not_squeezed(self):
-        result = process_image(picture((900, 700)), folder="avatars", max_px=640)
-        self.assertGreater(result.size, 50 * 1024)
+    def test_every_kind_of_upload_is_squeezed(self):
+        for folder, max_px in (("avatars", 640), ("gallery", 1600), ("covers", 1600)):
+            with self.subTest(folder):
+                self.assertLessEqual(process_image(picture((1600, 900)), folder=folder, max_px=max_px).size, PICTURE_BYTES)
+
+    def test_small_copies_are_asked_of_cloudinary_only(self):
+        url = "https://res.cloudinary.com/x/image/upload/v1/products/a.webp"
+        self.assertEqual(small_picture(url, 400), "https://res.cloudinary.com/x/image/upload/c_limit,w_400,q_auto/v1/products/a.webp")
+        for other in ("", "/media/products/a.webp", "https://example.com/image/upload/a.webp"):
+            self.assertEqual(small_picture(other, 400), other)
+
+    def test_old_big_pictures_are_reported_and_only_shrunk_when_asked(self):
+        item = GalleryImage(title="Old")
+        item.image.save("gallery/old.png", picture((900, 700)))
+        old = item.image.name
+        call_command("shrink_pictures", stdout=io.StringIO())
+        item.refresh_from_db()
+        self.assertEqual(item.image.name, old)
+        call_command("shrink_pictures", apply=True, stdout=io.StringIO())
+        item.refresh_from_db()
+        self.assertNotEqual(item.image.name, old)
+        self.assertLessEqual(item.image.size, PICTURE_BYTES)
+        self.assertTrue(item.image.storage.exists(old))  # the old file is kept
 
     def test_something_that_is_not_a_picture_is_refused(self):
         from django.core.exceptions import ValidationError
 
         fake = SimpleUploadedFile("evil.png", b"<script>alert(1)</script>", "image/png")
         with self.assertRaises(ValidationError):
-            process_image(fake, folder="products", target_bytes=PRODUCT_IMAGE_BYTES)
+            process_image(fake, folder="products")
 
     def test_every_common_picture_type_is_accepted_and_saved_as_webp_within_the_limit(self):
         for fmt, name, content_type in PICTURE_TYPES:
             with self.subTest(fmt):
-                result = process_image(
-                    picture_as(fmt, name, content_type), folder="products", max_px=1000, target_bytes=PRODUCT_IMAGE_BYTES
-                )
-                self.assertLessEqual(result.size, 30 * 1024)
+                result = process_image(picture_as(fmt, name, content_type), folder="products", max_px=1000)
+                self.assertLessEqual(result.size, PICTURE_BYTES)
                 self.assertEqual(Image.open(io.BytesIO(result.read())).format, "WEBP")
 
     def test_a_picture_is_judged_by_what_is_in_it_not_by_its_name(self):
@@ -184,12 +200,12 @@ class DashboardTests(BusinessBase):
         fields.update(data)
         return self.client.post("/dashboard/business/products/add/", fields)
 
-    def test_a_product_picture_is_saved_at_30_kb_or_less(self):
+    def test_a_product_picture_is_saved_at_35_kb_or_less(self):
         response = self.add_product()
         self.assertRedirects(response, "/dashboard/business/", fetch_redirect_response=False)
         product = BusinessProduct.objects.get()
         self.assertEqual((product.title, product.price), ("Kente stole", "GHS 120"))
-        self.assertLessEqual(product.image.size, 30 * 1024)
+        self.assertLessEqual(product.image.size, PICTURE_BYTES)
         self.assertTrue(product.image.name.endswith(".webp"))
 
     def test_an_iphone_photo_and_other_types_are_accepted_for_the_cover_and_the_extra_pictures(self):
@@ -199,7 +215,7 @@ class DashboardTests(BusinessBase):
         )
         product = BusinessProduct.objects.get()
         self.assertTrue(product.image.name.endswith(".webp"))
-        self.assertLessEqual(product.image.size, 30 * 1024)
+        self.assertLessEqual(product.image.size, PICTURE_BYTES)
         self.assertEqual(product.photos.count(), 2)
 
     def test_a_phone_sized_photo_over_5_mb_is_accepted_and_one_over_10_mb_is_refused(self):
@@ -265,7 +281,7 @@ class DashboardTests(BusinessBase):
         product.refresh_from_db()
         self.assertNotEqual(product.image.name, old)
         self.assertFalse(product.image.storage.exists(old))
-        self.assertLessEqual(product.image.size, 30 * 1024)
+        self.assertLessEqual(product.image.size, PICTURE_BYTES)
 
     def test_removing_a_product_deletes_all_its_pictures(self):
         self.add_product(more=[picture((300, 300))])
@@ -277,12 +293,12 @@ class DashboardTests(BusinessBase):
         for name in names:
             self.assertFalse(product.image.storage.exists(name))
 
-    def test_a_product_takes_more_pictures_each_at_30_kb_or_less(self):
+    def test_a_product_takes_more_pictures_each_at_35_kb_or_less(self):
         self.add_product(more=[picture((400, 400)), picture((400, 400)), picture((400, 400))])
         product = BusinessProduct.objects.get()
         self.assertEqual(product.photos.count(), 3)
         for photo in product.photos.all():
-            self.assertLessEqual(photo.image.size, 30 * 1024)
+            self.assertLessEqual(photo.image.size, PICTURE_BYTES)
             self.assertTrue(photo.image.name.endswith(".webp"))
 
     def test_five_pictures_is_the_most_a_product_can_have(self):
@@ -662,14 +678,14 @@ class OwnerEditorTests(BusinessBase):
         self.assertEqual(size_of(process_image(picture((800, 200)), folder="x", ratio=(1, 1))), (200, 200))
         self.assertEqual(size_of(process_image(picture((200, 800)), folder="x", ratio=(16, 9))), (200, 112))
         self.assertEqual(size_of(process_image(picture((320, 180)), folder="x", ratio=(16, 9))), (320, 180))
-        self.assertEqual(size_of(process_image(picture((300, 700)), folder="x")), (300, 700))  # no shape asked: untouched
+        self.assertEqual(size_of(process_image(picture((150, 350)), folder="x")), (150, 350))  # no shape asked: untouched
 
     def test_a_cover_is_cut_to_the_wide_shape_and_replacing_or_removing_it_deletes_the_old_file(self):
         self.assertRedirects(self.save_page(cover=picture((450, 900))), "/dashboard/business/", fetch_redirect_response=False)
         self.page.refresh_from_db()
         width, height = size_of(self.page.cover)
         self.assertAlmostEqual(width / height, 16 / 9, delta=0.03)
-        self.assertLessEqual(self.page.cover.size, COVER_BYTES)
+        self.assertLessEqual(self.page.cover.size, PICTURE_BYTES)
         first = self.page.cover.name
         self.save_page(tagline="Changed")  # no file posted: the cover stays
         self.page.refresh_from_db()
@@ -702,7 +718,7 @@ class OwnerEditorTests(BusinessBase):
         self.assertEqual((item.caption, item.kind), ("Opening day", "event"))
         width, height = size_of(item.image)
         self.assertAlmostEqual(width / height, 3, delta=0.05)  # the gallery is free-shaped: nothing is cut
-        self.assertLessEqual(item.image.size, GALLERY_BYTES)
+        self.assertLessEqual(item.image.size, PICTURE_BYTES)
         self.client.post(f"/dashboard/business/gallery/{item.pk}/edit/", {"caption": "Renamed", "kind": "product"})
         item.refresh_from_db()
         self.assertEqual((item.caption, item.kind), ("Renamed", "product"))

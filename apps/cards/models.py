@@ -575,7 +575,6 @@ class CardUpdate(models.Model):
 # Business page: a landing page for the owner's business, linked from the card
 # --------------------------------------------------------------------------
 
-PRODUCT_IMAGE_BYTES = 30 * 1024  # every product picture is squeezed down to this
 MAX_PRODUCT_PICTURES = 5  # the cover (BusinessProduct.image) plus up to four more (ProductPhoto)
 MAX_SERVICES = 12
 MAX_REVIEWS = 20
