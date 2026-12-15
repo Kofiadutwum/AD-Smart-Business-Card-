@@ -402,6 +402,25 @@ class PublicPageTests(BusinessBase):
         bigger = response.context["products"][0].options[2]
         self.assertIn(quote("Wrap dress, size 2XL (GHS 160)", safe=""), bigger["buy_url"])
 
+    def test_a_colour_name_stays_with_its_picture_and_the_shop_page_offers_it(self):
+        user = self.owner()
+        product = BusinessProduct.objects.create(page=self.page, image="products/a.webp", title="Wrap dress")
+        ProductPhoto.objects.create(product=product, image="products/b.webp")
+        self.client.force_login(user)
+        self.client.post(f"/dashboard/business/products/{product.pk}/edit/", {"title": "Wrap dress", "colours": "Pink, Red"})
+        product.refresh_from_db()
+        self.assertEqual(
+            [(c["name"], c["url"]) for c in product.colour_choices()],
+            [("Pink", "/media/products/a.webp"), ("Red", "/media/products/b.webp")],
+        )
+        page = self.client.get(f"/b/{self.card.slug}")
+        self.assertContains(page, 'value="Red"')
+        self.assertContains(page, 'data-note="Colour: Red"')
+        self.client.post(f"/dashboard/business/products/{product.pk}/pictures/{product.photos.get().pk}/cover/")
+        product.refresh_from_db()
+        self.assertEqual((product.image.name, product.colour), ("products/b.webp", "Red"))
+        self.assertEqual(product.photos.get().colour, "Pink")
+
     def test_a_page_that_is_off_is_not_found_for_visitors_but_the_owner_can_preview_it(self):
         user = self.owner(on=False, tagline="Cloth from Cape Coast")
         self.assertEqual(self.client.get(f"/b/{self.card.slug}").status_code, 404)

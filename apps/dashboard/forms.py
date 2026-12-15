@@ -393,6 +393,10 @@ class ProductForm(forms.ModelForm):
         label=_("More pictures (optional)"), required=False,
         help_text=_("A product can have up to 5 pictures. Shoppers see the others with arrows when they open the product."),
     )
+    colours = forms.CharField(
+        label=_("Colours (optional)"), required=False, max_length=200,
+        help_text=_("One name for each picture, in the same order, such as Pink, Red, Blue. Shoppers pick a colour and see that picture."),
+    )
 
     class Meta:
         model = BusinessProduct
@@ -414,12 +418,18 @@ class ProductForm(forms.ModelForm):
         self.fields["category"].empty_label = _("Other")
         if self.instance.pk:
             self.fields["image"].required = False  # keep the current picture unless a new one is chosen
+            pictures = [self.instance, *self.instance.photos.all()]
+            self.initial["colours"] = ", ".join(p.colour for p in pictures).rstrip(", ")
 
     def clean_image(self):
         upload = self.cleaned_data.get("image")
         if isinstance(upload, UploadedFile):
             return process_image(upload, folder="products", max_px=1000)
         return upload
+
+    def clean_colours(self):
+        """One name per picture, in picture order; a gap keeps its place."""
+        return [name.strip()[:30] for name in self.cleaned_data["colours"].split(",")]
 
     def clean_more(self):
         uploads = self.cleaned_data.get("more") or []
@@ -431,10 +441,16 @@ class ProductForm(forms.ModelForm):
         return [process_image(upload, folder="products", max_px=1000) for upload in uploads]
 
     def save_more(self, product):
-        """Keep the extra pictures chosen in this Save, after the ones the product already has."""
+        """Keep the extra pictures chosen in this Save, after the ones the product already has, then name the colours."""
         start = product.photos.count()
         for place, picture in enumerate(self.cleaned_data.get("more") or [], start):
             ProductPhoto.objects.create(product=product, image=picture, position=place)
+        names = self.cleaned_data.get("colours") or []
+        for n, picture in enumerate([product, *product.photos.all()]):
+            name = names[n] if n < len(names) else ""
+            if picture.colour != name:
+                picture.colour = name
+                picture.save(update_fields=["colour"])
 
 
 class ServiceForm(forms.ModelForm):

@@ -6413,3 +6413,20 @@ msgstr ""
 #: templates/cards/business_v2.html
 msgid "Size"
 msgstr ""
+
+#: templates/cards/business_v2.html
+msgid "Colour"
+msgstr ""
+
+#: apps/dashboard/forms.py
+msgid "Colours (optional)"
+msgstr ""
+
+#: apps/dashboard/forms.py
+msgid "One name for each picture, in the same order, such as Pink, Red, Blue. Shoppers pick a colour and see that picture."
+msgstr ""
+
+#: apps/cards/views.py
+#, python-format
+msgid "Colour: %(colour)s"
+msgstr ""

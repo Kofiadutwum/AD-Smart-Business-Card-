@@ -7290,6 +7290,48 @@ msgid ""
 "in</a> to write a review."
 msgstr "有 AD Smart 卡片吗？<a href=\"%(login_url)s?next=/%%23reviews\">登录</a>后即可撰写评价。"
 
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "金色"
+
+#: apps/cards/marketplace.py
+#, python-format
+msgid "%(product)s, size %(size)s"
+msgstr "%(product)s，尺码 %(size)s"
+
+#: apps/dashboard/forms.py
+msgid "Sizes (optional)"
+msgstr "尺码（选填）"
+
+#: apps/dashboard/forms.py
+msgid ""
+"For example S, M, L. If some sizes cost more, add a line for them such as "
+"2XL, 3XL = GHS 160."
+msgstr "例如 S, M, L。如果某些尺码价格更高，请为它们另起一行，例如 2XL, 3XL = GHS 160。"
+
+#: templates/cards/business_v2.html
+msgid "Size"
+msgstr "尺码"
+
+#: templates/cards/business_v2.html
+msgid "Colour"
+msgstr "颜色"
+
+#: apps/dashboard/forms.py
+msgid "Colours (optional)"
+msgstr "颜色（选填）"
+
+#: apps/dashboard/forms.py
+msgid ""
+"One name for each picture, in the same order, such as Pink, Red, Blue. "
+"Shoppers pick a colour and see that picture."
+msgstr "按图片顺序为每张图片填写一个名称，用英文逗号分隔，例如：粉色, 红色, 蓝色。顾客选择颜色即可看到对应图片。"
+
+#: apps/cards/views.py
+#, python-format
+msgid "Colour: %(colour)s"
+msgstr "颜色：%(colour)s"
+
 #~ msgid "A hand holding Kofi Adutwum’s printed AD Graphics business card"
 #~ msgstr "一只手拿着 Kofi Adutwum 的 AD Graphics 印刷名片"
 
@@ -7925,24 +7967,3 @@ msgstr "有 AD Smart 卡片吗？<a href=\"%(login_url)s?next=/%%23reviews\">登
 #~ "and you will be asked to choose your own password the first time you sign "
 #~ "in."
 #~ msgstr "他们通过电话给了您一个临时密码。该密码在 %(hours)s 小时内有效，您首次登录时需要设置自己的密码。"
-
-#: apps/cards/models.py:28
-msgid "Gold"
-msgstr "金色"
-
-#: apps/cards/marketplace.py
-#, python-format
-msgid "%(product)s, size %(size)s"
-msgstr "%(product)s，尺码 %(size)s"
-
-#: apps/dashboard/forms.py
-msgid "Sizes (optional)"
-msgstr "尺码（选填）"
-
-#: apps/dashboard/forms.py
-msgid "For example S, M, L. If some sizes cost more, add a line for them such as 2XL, 3XL = GHS 160."
-msgstr "例如 S, M, L。如果某些尺码价格更高，请为它们另起一行，例如 2XL, 3XL = GHS 160。"
-
-#: templates/cards/business_v2.html
-msgid "Size"
-msgstr "尺码"

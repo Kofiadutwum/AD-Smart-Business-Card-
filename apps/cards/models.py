@@ -651,6 +651,7 @@ class BusinessProduct(models.Model):
     description = models.TextField(max_length=500, blank=True)
     price = models.CharField(max_length=40, blank=True)  # free text, so any currency or "from" works
     sizes = models.TextField(max_length=300, blank=True)  # one line per price: "S, M, L" or "2XL, 3XL = GHS 160"
+    colour = models.CharField(max_length=30, blank=True)  # the cover picture's colour, such as "Red"
     category = models.ForeignKey(ProductCategory, null=True, blank=True, on_delete=models.SET_NULL, related_name="products")
     is_hidden = models.BooleanField(default=False)  # hidden by staff: gone from the shop page and the marketplace
     position = models.PositiveSmallIntegerField(default=0)
@@ -671,12 +672,18 @@ class BusinessProduct(models.Model):
                     options[name.strip()] = price.strip() or self.price
         return list(options.items())
 
+    def colour_choices(self):
+        """The pictures that have a colour name, cover first. ``n`` is the picture's place in the big view."""
+        pictures = [self, *self.photos.all()]
+        return [{"n": n, "name": p.colour, "url": p.image.url} for n, p in enumerate(pictures) if p.colour]
+
 
 class ProductPhoto(models.Model):
     """The pictures of a product after its cover. Shoppers see them with the arrows in the big view."""
 
     product = models.ForeignKey(BusinessProduct, on_delete=models.CASCADE, related_name="photos")
     image = models.ImageField(upload_to=keep_name)
+    colour = models.CharField(max_length=30, blank=True)
     position = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

@@ -95,6 +95,12 @@
                 {% if product.description %}<p class="biz-text biz-clamp">{{ product.description|linebreaksbr }}</p>{% endif %}
               </div>
             </a>
+            {% if product.colours %}
+              <fieldset class="biz-sizes" data-colours hidden>
+                <legend class="visually-hidden">{% trans "Colour" %}</legend>
+                {% for c in product.colours %}<label><input type="radio" name="colour-{{ product.pk }}" value="{{ c.name }}" data-n="{{ c.n }}" data-src="{{ c.url|small:400 }}" data-note="{{ c.note }}"><span>{{ c.name }}</span></label>{% endfor %}
+              </fieldset>
+            {% endif %}
             {% if product.options %}
               <fieldset class="biz-sizes" data-sizes hidden>
                 <legend class="visually-hidden">{% trans "Size" %}</legend>

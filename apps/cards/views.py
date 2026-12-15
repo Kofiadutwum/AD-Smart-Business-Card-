@@ -180,8 +180,10 @@ def business_context(page, form=None, **extra):
             title = marketplace.sized(product.title, size)
             buy_url = marketplace.buy_url(target, marketplace.buy_text(name, title, price, link))
             product.options.append({"size": size, "price": price, "title": title, "buy_url": buy_url})
+        colours = product.colour_choices()  # one named colour alone is nothing to choose between
+        product.colours = [{**c, "note": _("Colour: %(colour)s") % {"colour": c["name"]}} for c in colours] if len(colours) > 1 else []
         category = product.category if product.category and product.category.is_active else None
-        product.cat = category.slug if category else marketplace.OTHER
+        product.cat =category.slug if category else marketplace.OTHER
         product.search_text = f"{product.title} {product.description} {category.name if category else ''}"
         # The other pictures, for the arrows in the big view; empty (so no attribute) for a one-picture product.
         product.more = json.dumps([photo.image.url for photo in product.photos.all()]) if product.photos.all() else ""

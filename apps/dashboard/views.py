@@ -617,7 +617,8 @@ def product_picture(request, pk, which, action):
             raise Http404
         product.image.delete(save=False)  # the first extra picture steps up to be the cover
         product.image = photo.image.name
-        product.save(update_fields=["image"])
+        product.colour = photo.colour  # a colour name stays with its picture
+        product.save(update_fields=["image", "colour"])
         photo.delete()  # the row only: its file is the cover now
     else:
         photo = get_object_or_404(product.photos, pk=which if which.isdigit() else 0)
@@ -626,8 +627,9 @@ def product_picture(request, pk, which, action):
             photo.delete()
         elif action == "cover":
             product.image.name, photo.image.name = photo.image.name, product.image.name
-            product.save(update_fields=["image"])
-            photo.save(update_fields=["image"])
+            product.colour, photo.colour = photo.colour, product.colour
+            product.save(update_fields=["image", "colour"])
+            photo.save(update_fields=["image", "colour"])
         else:
             raise Http404
     messages.success(request, _("Saved."))

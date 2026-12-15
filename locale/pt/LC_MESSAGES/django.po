@@ -8010,6 +8010,52 @@ msgstr ""
 "Tem um cartão AD Smart? <a href=\"%(login_url)s?next=/%%23reviews\">Inicie "
 "sessão</a> para escrever uma avaliação."
 
+#: apps/cards/models.py:28
+msgid "Gold"
+msgstr "Dourado"
+
+#: apps/cards/marketplace.py
+#, python-format
+msgid "%(product)s, size %(size)s"
+msgstr "%(product)s, tamanho %(size)s"
+
+#: apps/dashboard/forms.py
+msgid "Sizes (optional)"
+msgstr "Tamanhos (opcional)"
+
+#: apps/dashboard/forms.py
+msgid ""
+"For example S, M, L. If some sizes cost more, add a line for them such as "
+"2XL, 3XL = GHS 160."
+msgstr ""
+"Por exemplo S, M, L. Se alguns tamanhos custarem mais, adicione uma linha "
+"para eles, como 2XL, 3XL = GHS 160."
+
+#: templates/cards/business_v2.html
+msgid "Size"
+msgstr "Tamanho"
+
+#: templates/cards/business_v2.html
+msgid "Colour"
+msgstr "Cor"
+
+#: apps/dashboard/forms.py
+msgid "Colours (optional)"
+msgstr "Cores (opcional)"
+
+#: apps/dashboard/forms.py
+msgid ""
+"One name for each picture, in the same order, such as Pink, Red, Blue. "
+"Shoppers pick a colour and see that picture."
+msgstr ""
+"Um nome para cada foto, pela mesma ordem, por exemplo Rosa, Vermelho, Azul. "
+"Os clientes escolhem uma cor e veem essa foto."
+
+#: apps/cards/views.py
+#, python-format
+msgid "Colour: %(colour)s"
+msgstr "Cor: %(colour)s"
+
 #~ msgid "A hand holding Kofi Adutwum’s printed AD Graphics business card"
 #~ msgstr ""
 #~ "Uma mão a segurar o cartão de visita impresso AD Graphics de Kofi Adutwum"
@@ -8790,24 +8836,3 @@ msgstr ""
 #~ "Deram-lhe uma palavra-passe temporária por telefone. Funciona durante "
 #~ "%(hours)s horas e ser-lhe-á pedido que escolha a sua própria palavra-passe "
 #~ "no primeiro início de sessão."
-
-#: apps/cards/models.py:28
-msgid "Gold"
-msgstr "Dourado"
-
-#: apps/cards/marketplace.py
-#, python-format
-msgid "%(product)s, size %(size)s"
-msgstr "%(product)s, tamanho %(size)s"
-
-#: apps/dashboard/forms.py
-msgid "Sizes (optional)"
-msgstr "Tamanhos (opcional)"
-
-#: apps/dashboard/forms.py
-msgid "For example S, M, L. If some sizes cost more, add a line for them such as 2XL, 3XL = GHS 160."
-msgstr "Por exemplo S, M, L. Se alguns tamanhos custarem mais, adicione uma linha para eles, como 2XL, 3XL = GHS 160."
-
-#: templates/cards/business_v2.html
-msgid "Size"
-msgstr "Tamanho"

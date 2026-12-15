@@ -96,29 +96,52 @@
     try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch (e) { /* private mode: the cart just lasts this visit */ }
   }
 
-  // ---- sizes: the picked one sets the price, the Buy message and the order line -------------
+  // ---- sizes and colours: the size sets the price, the colour the picture; both go into Buy and the order line ----
 
-  function sizeInput(li, size) {
-    return Array.prototype.filter.call(li.querySelectorAll("[data-sizes] input"), function (input) { return input.value === size; })[0];
+  var BOXES = "[data-colours], [data-sizes]";
+
+  function kindOf(box) { return box.hasAttribute("data-colours") ? "colours" : "sizes"; }
+
+  function choice(li, kind, value) {
+    return Array.prototype.filter.call(li.querySelectorAll("[data-" + kind + "] input"), function (input) { return input.value === value; })[0];
   }
 
-  function keyOf(li) { // a cart line is a product, plus its size once one is picked
+  // A cart line is a product, plus "|size" and "\ncolour" once picked; neither name can hold a line break.
+  function keyOf(li) {
     var size = li.getAttribute("data-size");
-    return li.getAttribute("data-product") + (size ? "|" + size : "");
+    var colour = li.getAttribute("data-colour");
+    return li.getAttribute("data-product") + (size ? "|" + size : "") + (colour ? "\n" + colour : "");
   }
 
-  function idOf(key) { return key.split("|")[0]; }
+  function idOf(key) { return key.split("\n")[0].split("|")[0]; }
+  function sizeOf(key) { return key.split("\n")[0].slice(idOf(key).length + 1); }
+  function colourOf(key) { return key.split("\n")[1] || ""; }
 
-  function pick(li, size) {
-    var input = sizeInput(li, size);
+  function buyHref(li) {
+    var buy = li.querySelector(".biz-buy");
+    if (!buy.hasAttribute("data-plain")) buy.setAttribute("data-plain", buy.getAttribute("href"));
+    var size = li.getAttribute("data-size");
+    var colour = li.getAttribute("data-colour");
+    var href = (size && choice(li, "sizes", size).getAttribute("data-href")) || buy.getAttribute("data-plain");
+    // a group invite takes no typed message, so only a link that has one gets the colour added
+    if (colour && href.indexOf("text=") !== -1) href += encodeURIComponent("\n" + choice(li, "colours", colour).getAttribute("data-note"));
+    return href;
+  }
+
+  function pick(li, kind, value) {
+    var input = choice(li, kind, value);
     if (!input) return;
     input.checked = true;
-    li.setAttribute("data-size", size);
-    var price = li.querySelector(".biz-price");
-    if (price) price.textContent = input.getAttribute("data-price");
+    if (kind === "colours") {
+      li.setAttribute("data-colour", value);
+      li.querySelector("img").src = input.getAttribute("data-src"); // data-full stays the cover, for the big view
+    } else {
+      li.setAttribute("data-size", value);
+      var price = li.querySelector(".biz-price");
+      if (price) price.textContent = input.getAttribute("data-price");
+    }
     var buy = li.querySelector(".biz-buy");
-    var href = input.getAttribute("data-href");
-    if (buy && href) buy.href = href;
+    if (buy) buy.href = buyHref(li);
     var slot = li.querySelector("[data-cart-slot]");
     if (slot && bar && base && send) {
       slot.setAttribute("data-id", keyOf(li));
@@ -127,12 +150,12 @@
   }
 
   items.forEach(function (li) {
-    var box = li.querySelector("[data-sizes]");
-    if (box) box.hidden = false; // the buttons only work with this script, so they only show with it
+    // the buttons only work with this script, so they only show with it
+    Array.prototype.forEach.call(li.querySelectorAll(BOXES), function (box) { box.hidden = false; });
   });
   grid.addEventListener("change", function (event) {
-    var box = event.target.closest("[data-sizes]");
-    if (box) pick(box.closest(".biz-item"), event.target.value);
+    var box = event.target.closest(BOXES);
+    if (box) pick(box.closest(".biz-item"), kindOf(box), event.target.value);
   });
 
   function message() {
@@ -141,9 +164,11 @@
       Object.keys(cart).forEach(function (key) {
         if (idOf(key) !== li.getAttribute("data-product")) return;
         // a sized line takes its name and price from that size's button, which carries the same attributes
-        var from = key === idOf(key) ? li : sizeInput(li, key.slice(idOf(key).length + 1));
+        var from = sizeOf(key) ? choice(li, "sizes", sizeOf(key)) : li;
+        var colour = colourOf(key);
+        var name = from.getAttribute("data-title") + (colour ? ", " + choice(li, "colours", colour).getAttribute("data-note") : "");
         var price = from.getAttribute("data-price");
-        lines.push(cart[key] + " × " + from.getAttribute("data-title") + (price ? " (" + price + ")" : ""));
+        lines.push(cart[key] + " × " + name + (price ? " (" + price + ")" : ""));
       });
     });
     lines.push(shop.getAttribute("data-page-url"));
@@ -203,7 +228,8 @@
       items.forEach(function (li) {
         var id = li.getAttribute("data-product");
         Object.keys(saved).forEach(function (key) {
-          if (idOf(key) !== id || (key !== id && !sizeInput(li, key.slice(id.length + 1)))) return;
+          if (idOf(key) !== id || (sizeOf(key) && !choice(li, "sizes", sizeOf(key)))) return;
+          if (colourOf(key) && !choice(li, "colours", colourOf(key))) return;
           var count = parseInt(saved[key], 10);
           if (count > 0) cart[key] = Math.min(count, 99);
         });
@@ -258,7 +284,8 @@
   prev.addEventListener("click", function () { showPicture(shown - 1); });
   next.addEventListener("click", function () { showPicture(shown + 1); });
   dialog.addEventListener("keydown", function (event) {
-    if (pictures.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+    // on a size or colour button the arrow keys change the choice, as radio buttons do
+    if (pictures.length < 2 || event.target.type === "radio" || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
     event.preventDefault();
     showPicture(shown + (event.key === "ArrowRight" ? 1 : -1));
   });
@@ -278,7 +305,7 @@
     var picture = li.querySelector("img");
     opened = li;
     var size = li.getAttribute("data-size");
-    var price = (size ? sizeInput(li, size) : li).getAttribute("data-price");
+    var price = (size ? choice(li, "sizes", size) : li).getAttribute("data-price");
     var text = li.querySelector(".biz-text");
     var body = dialog.querySelector("[data-d-text]");
     var actions = dialog.querySelector("[data-d-actions]");
@@ -291,23 +318,23 @@
     try { more = JSON.parse(li.getAttribute("data-more") || "[]"); } catch (e) { /* one picture only */ }
     pictures = [picture.getAttribute("data-full") || picture.getAttribute("src")].concat(more);
     more.forEach(function (url) { new Image().src = url; }); // fetch the others now, so an arrow tap shows at once
-    showPicture(0);
+    var colour = li.getAttribute("data-colour");
+    showPicture(colour ? +choice(li, "colours", colour).getAttribute("data-n") : 0);
     dialog.querySelector("[data-d-title]").textContent = li.getAttribute("data-title");
     var priceEl = dialog.querySelector("[data-d-price]");
     priceEl.textContent = price;
     priceEl.hidden = !price;
     body.textContent = "";
     if (text) Array.prototype.forEach.call(text.childNodes, function (node) { body.appendChild(node.cloneNode(true)); });
-    var sizeBox = dialog.querySelector("[data-d-sizes]");
-    var sizes = li.querySelector("[data-sizes]");
-    if (sizeBox) {
-      sizeBox.textContent = "";
-      if (sizes) {
-        var sizeCopy = sizes.cloneNode(true);
+    var choiceBox = dialog.querySelector("[data-d-sizes]");
+    if (choiceBox) {
+      choiceBox.textContent = "";
+      Array.prototype.forEach.call(li.querySelectorAll(BOXES), function (box) {
+        var boxCopy = box.cloneNode(true);
         // its own radio group, or ticking here would untick the one on the tile
-        Array.prototype.forEach.call(sizeCopy.querySelectorAll("input"), function (input) { input.name += "-view"; });
-        sizeBox.appendChild(sizeCopy);
-      }
+        Array.prototype.forEach.call(boxCopy.querySelectorAll("input"), function (input) { input.name += "-view"; });
+        choiceBox.appendChild(boxCopy);
+      });
     }
     actions.textContent = "";
     if (buy) actions.appendChild(buy.cloneNode(true)); // the copy keeps data-buy, so shop.js counts its taps too
@@ -324,15 +351,20 @@
   }
 
   dialog.addEventListener("change", function (event) {
-    if (!opened || !event.target.closest("[data-sizes]")) return;
-    var size = event.target.value;
-    pick(opened, size);
-    var input = sizeInput(opened, size);
-    var priceEl = dialog.querySelector("[data-d-price]");
-    priceEl.textContent = input.getAttribute("data-price");
-    priceEl.hidden = !priceEl.textContent;
+    var box = event.target.closest(BOXES);
+    if (!opened || !box) return;
+    var kind = kindOf(box);
+    pick(opened, kind, event.target.value);
+    var input = choice(opened, kind, event.target.value);
+    if (kind === "colours") {
+      showPicture(+input.getAttribute("data-n"));
+    } else {
+      var priceEl = dialog.querySelector("[data-d-price]");
+      priceEl.textContent = input.getAttribute("data-price");
+      priceEl.hidden = !priceEl.textContent;
+    }
     var buy = dialog.querySelector(".biz-buy");
-    if (buy && input.getAttribute("data-href")) buy.href = input.getAttribute("data-href");
+    if (buy) buy.href = buyHref(opened);
     var slot = dialog.querySelector("[data-cart-slot]");
     if (slot && bar) {
       slot.setAttribute("data-id", keyOf(opened));
