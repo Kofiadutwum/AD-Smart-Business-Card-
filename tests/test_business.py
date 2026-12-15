@@ -638,6 +638,17 @@ class LandingPageTests(BusinessBase):
             self.assertNotContains(page, gone)
         self.assertContains(page, "Share by link, QR code or NFC tap. Update your details any time.")
 
+    def test_the_home_page_tells_about_the_shop_page(self):
+        page = self.client.get("/")
+        self.assertContains(page, "Add a shop page and take orders on WhatsApp.")
+        self.assertContains(page, 'id="services"')
+        self.assertContains(page, "From sign-up to shared in five steps.")
+        self.assertContains(page, 'class="step"', count=5)  # the shop page is the fourth step
+        self.assertContains(page, "How do customers order from my shop page?")
+        self.assertContains(self.client.get("/faq"), "Can shoppers find my shop without my card?")
+        self.assertNotContains(self.client.get("/nfc-cards"), "How do customers order from my shop page?")
+        self.assertContains(self.client.get("/", HTTP_ACCEPT_LANGUAGE="fr"), "Ajoutez une page boutique et recevez vos commandes sur WhatsApp.")
+
     def test_the_landing_gallery_drifts_on_its_own_one_design_every_six_seconds(self):
         GalleryImage.objects.create(image="gallery/flyer.jpg", title="Flyer design", description="A flyer", is_published=True)
         page = self.client.get("/")

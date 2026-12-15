@@ -6430,3 +6430,105 @@ msgstr ""
 #, python-format
 msgid "Colour: %(colour)s"
 msgstr ""
+
+#: templates/marketing/home.html
+msgid "Digital + NFC business cards and shop pages, made in Ghana"
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "Add a shop page and take orders on WhatsApp."
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "From sign-up to shared in five steps."
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "What you get"
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "Your card, your shop and your customers in one place."
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "Digital business card"
+msgstr ""
+
+#: templates/marketing/home.html
+msgid ""
+"One link, QR code and save-contact button that always show your latest "
+"details."
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "NFC card"
+msgstr ""
+
+#: templates/marketing/home.html
+msgid ""
+"A printed card with a chip. Tap it on a phone and your digital card opens."
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "Shop page"
+msgstr ""
+
+#: templates/marketing/home.html
+msgid ""
+"Show your products with pictures, prices, sizes and colours. Customers tap "
+"Buy and message you on WhatsApp."
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "Shops page"
+msgstr ""
+
+#: templates/marketing/home.html
+msgid "Be found by people who search and browse every shop on AD Smart."
+msgstr ""
+
+#: apps/marketing/content.py
+msgid "Open your shop page"
+msgstr ""
+
+#: apps/marketing/content.py
+msgid ""
+"If your plan has a business page, add products with pictures, prices, sizes "
+"and colours, then switch it on."
+msgstr ""
+
+#: apps/marketing/content.py
+msgid ""
+"A page of your own for your business, linked from your card. It is your shop"
+" page: it shows your products with pictures, prices, sizes and colours, as "
+"well as your services, your opening hours and what your customers say. "
+"Visitors can send you an enquiry. You switch it on or off from your "
+"dashboard."
+msgstr ""
+
+#: apps/marketing/content.py
+msgid "How do customers order from my shop page?"
+msgstr ""
+
+#: apps/marketing/content.py
+msgid ""
+"Each product has a Buy button and an Add button. Buy opens WhatsApp with a "
+"message to you that names the product, its price and the size or colour "
+"chosen. Add collects several products and sends them as one message. "
+"Customers press Send themselves, and you agree payment and delivery with "
+"them directly, because AD Smart does not take payment for your products. Add"
+" your WhatsApp number to your card to turn the buttons on."
+msgstr ""
+
+#: apps/marketing/content.py
+msgid "Can shoppers find my shop without my card?"
+msgstr ""
+
+#: apps/marketing/content.py
+msgid ""
+"Yes, if you leave your shop listed. Listed shops appear on the shops page, "
+"where visitors search and browse by category, and popular products show in "
+"the shop window on the home page. You can switch the listing off from your "
+"dashboard."
+msgstr ""

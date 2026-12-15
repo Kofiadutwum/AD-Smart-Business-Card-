@@ -31,6 +31,11 @@ HOW_IT_WORKS = [
         "text_once": gettext_lazy("Pay once by Mobile Money or card."),
     },
     {
+        "icon": "store",
+        "title": gettext_lazy("Open your shop page"),
+        "text": gettext_lazy("If your plan has a business page, add products with pictures, prices, sizes and colours, then switch it on."),
+    },
+    {
         "icon": "share-2",
         "title": gettext_lazy("Share it everywhere"),
         "text": gettext_lazy("Link, QR code or NFC card. Update it any time."),
@@ -152,9 +157,26 @@ def faq(site, plans=None, tiers=None, ghana=False):
         },
         {
             "q": _("What is a business page?"),
-            "a": _("A page of your own for your business, linked from your card. It shows your products with pictures "
-                   "and prices, your services, your opening hours and what your customers say, and visitors can send "
-                   "you an enquiry. You switch it on or off from your dashboard."),
+            "a": _("A page of your own for your business, linked from your card. It is your shop page: it shows your "
+                   "products with pictures, prices, sizes and colours, as well as your services, your opening hours and "
+                   "what your customers say. Visitors can send you an enquiry. You switch it on or off from your "
+                   "dashboard."),
+        },
+        {
+            "q": _("How do customers order from my shop page?"),
+            "a": _("Each product has a Buy button and an Add button. Buy opens WhatsApp with a message to you that "
+                   "names the product, its price and the size or colour chosen. Add collects several products and "
+                   "sends them as one message. Customers press Send themselves, and you agree payment and delivery "
+                   "with them directly, because AD Smart does not take payment for your products. Add your WhatsApp "
+                   "number to your card to turn the buttons on."),
+            "home": True,  # also shown on the landing page, after its first four
+        },
+        {
+            "q": _("Can shoppers find my shop without my card?"),
+            "a": _("Yes, if you leave your shop listed. Listed shops appear on the shops page, where visitors search "
+                   "and browse by category, and popular products show in the shop window on the home page. You can "
+                   "switch the listing off from your dashboard."),
+            "home": True,
         },
     ]
     with_page = ", ".join(

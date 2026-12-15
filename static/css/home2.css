@@ -70,6 +70,12 @@ body.page-home { --cut-shadow: drop-shadow(0 12px 16px rgb(10 12 20 / 0.2)) drop
 .page-home .share-list .icon-tile { background: transparent; border: 1px solid var(--s-gilt-2); color: var(--s-gilt-text); box-shadow: none; }
 .page-home .step p,
 .page-home .share-list p { color: var(--s-soft); }
+/* five steps in one row on wide screens; the services strip is four across, with a gold link under each */
+@media (min-width: 64rem) {
+  .page-home .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .page-home .services .share-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.page-home .services .share-list a { margin-top: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--s-gilt-text); }
 .page-home .share-showcase { border-top: 1px solid var(--s-line); }
 .page-home .share-list li { border-bottom: 1px solid var(--s-line); }
 /* the live sample card keeps its own design; the drawn phone shell goes quiet */

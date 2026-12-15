@@ -7967,3 +7967,110 @@ msgstr "颜色：%(colour)s"
 #~ "and you will be asked to choose your own password the first time you sign "
 #~ "in."
 #~ msgstr "他们通过电话给了您一个临时密码。该密码在 %(hours)s 小时内有效，您首次登录时需要设置自己的密码。"
+
+#: templates/marketing/home.html
+msgid "Digital + NFC business cards and shop pages, made in Ghana"
+msgstr "加纳制造的电子名片 + NFC 名片和店铺页面"
+
+#: templates/marketing/home.html
+msgid "Add a shop page and take orders on WhatsApp."
+msgstr "添加店铺页面，通过 WhatsApp 接收订单。"
+
+#: templates/marketing/home.html
+msgid "From sign-up to shared in five steps."
+msgstr "从注册到分享，只需五步。"
+
+#: templates/marketing/home.html
+msgid "What you get"
+msgstr "您将获得"
+
+#: templates/marketing/home.html
+msgid "Your card, your shop and your customers in one place."
+msgstr "名片、店铺和客户，尽在一处。"
+
+#: templates/marketing/home.html
+msgid "Digital business card"
+msgstr "电子名片"
+
+#: templates/marketing/home.html
+msgid ""
+"One link, QR code and save-contact button that always show your latest "
+"details."
+msgstr "一个链接、二维码和保存联系人按钮，始终显示您最新的信息。"
+
+#: templates/marketing/home.html
+msgid "NFC card"
+msgstr "NFC 卡片"
+
+#: templates/marketing/home.html
+msgid ""
+"A printed card with a chip. Tap it on a phone and your digital card opens."
+msgstr "带芯片的印刷卡片。在手机上轻触，即可打开您的电子名片。"
+
+#: templates/marketing/home.html
+msgid "Shop page"
+msgstr "店铺页面"
+
+#: templates/marketing/home.html
+msgid ""
+"Show your products with pictures, prices, sizes and colours. Customers tap "
+"Buy and message you on WhatsApp."
+msgstr "展示带有图片、价格、尺码和颜色的商品。顾客点击“购买”，即可通过 WhatsApp 给您发消息。"
+
+#: templates/marketing/home.html
+msgid "Shops page"
+msgstr "商店列表页"
+
+#: templates/marketing/home.html
+msgid "Be found by people who search and browse every shop on AD Smart."
+msgstr "让搜索和浏览 AD Smart 所有店铺的人找到您。"
+
+#: apps/marketing/content.py
+msgid "Open your shop page"
+msgstr "开设您的店铺页面"
+
+#: apps/marketing/content.py
+msgid ""
+"If your plan has a business page, add products with pictures, prices, sizes "
+"and colours, then switch it on."
+msgstr "如果您的套餐包含商家主页，请添加带有图片、价格、尺码和颜色的商品，然后开启主页。"
+
+#: apps/marketing/content.py
+msgid ""
+"A page of your own for your business, linked from your card. It is your shop"
+" page: it shows your products with pictures, prices, sizes and colours, as "
+"well as your services, your opening hours and what your customers say. "
+"Visitors can send you an enquiry. You switch it on or off from your "
+"dashboard."
+msgstr ""
+"一个属于您企业的专属页面，与您的名片相连。它就是您的店铺页面：展示您的产品（含图片、价格、尺码和颜色），以及服务、营业时间和客户评价。访客还可以向您发送咨询。您可以在控制面板中开启或关闭它。"
+
+#: apps/marketing/content.py
+msgid "How do customers order from my shop page?"
+msgstr "顾客如何在我的店铺页面下单？"
+
+#: apps/marketing/content.py
+msgid ""
+"Each product has a Buy button and an Add button. Buy opens WhatsApp with a "
+"message to you that names the product, its price and the size or colour "
+"chosen. Add collects several products and sends them as one message. "
+"Customers press Send themselves, and you agree payment and delivery with "
+"them directly, because AD Smart does not take payment for your products. Add"
+" your WhatsApp number to your card to turn the buttons on."
+msgstr ""
+"每件商品都有“购买”和“添加”按钮。点击“购买”会打开 "
+"WhatsApp，并带上写给您的消息，其中包含商品名称、价格以及所选的尺码或颜色。“添加”可把多件商品合并成一条消息发送。顾客需自行点击发送，付款和送货由您直接与顾客商定，因为"
+" AD Smart 不代收商品款项。请在名片中添加您的 WhatsApp 号码，以启用这些按钮。"
+
+#: apps/marketing/content.py
+msgid "Can shoppers find my shop without my card?"
+msgstr "顾客不用名片也能找到我的店铺吗？"
+
+#: apps/marketing/content.py
+msgid ""
+"Yes, if you leave your shop listed. Listed shops appear on the shops page, "
+"where visitors search and browse by category, and popular products show in "
+"the shop window on the home page. You can switch the listing off from your "
+"dashboard."
+msgstr ""
+"可以，只要您保留店铺的公开展示。已展示的店铺会出现在商店页面，访客可以搜索并按类别浏览，热门商品也会出现在首页的橱窗中。您可以在控制面板中关闭展示。"

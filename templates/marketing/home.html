@@ -20,9 +20,9 @@
   </picture>
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="hero__eyebrow"><span class="pulse" aria-hidden="true"></span>{% trans "Digital + NFC business cards, made in Ghana" %}</p>
+      <p class="hero__eyebrow"><span class="pulse" aria-hidden="true"></span>{% trans "Digital + NFC business cards and shop pages, made in Ghana" %}</p>
       <h1 id="hero-title">{% blocktrans trimmed %}Your business card, <span class="glow">one tap away.</span>{% endblocktrans %}</h1>
-      <p class="hero__lead">{% if in_ghana %}{% trans "Share by link, QR code or NFC tap." %}{% else %}{% trans "Share by link, QR code or NFC tap. Update your details any time." %}{% endif %}</p>
+      <p class="hero__lead">{% if in_ghana %}{% trans "Share by link, QR code or NFC tap." %}{% else %}{% trans "Share by link, QR code or NFC tap. Update your details any time." %}{% endif %} {% trans "Add a shop page and take orders on WhatsApp." %}</p>
       <div class="cluster hero__ctas">
         {% url 'accounts:register' as register_url %}{% hover_button _("Create my card") href=register_url variant="light" %}
         <a class="btn btn--on-dark" href="#pricing">{% trans "See plans and prices" %}</a>
@@ -73,6 +73,42 @@
   </div>
 </section>
 
+{# ============================= SERVICES ============================== #}
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{% trans "What you get" %}</p>
+      <h2 id="services-title">{% trans "Your card, your shop and your customers in one place." %}</h2>
+    </div>
+    <ul class="share-list">
+      <li>
+        <span class="icon-tile">{% icon "id-card" 20 %}</span>
+        <h3>{% trans "Digital business card" %}</h3>
+        <p>{% trans "One link, QR code and save-contact button that always show your latest details." %}</p>
+        <a href="{% url 'accounts:register' %}">{% trans "Create my card" %}</a>
+      </li>
+      <li>
+        <span class="icon-tile">{% icon "nfc" 20 %}</span>
+        <h3>{% trans "NFC card" %}</h3>
+        <p>{% trans "A printed card with a chip. Tap it on a phone and your digital card opens." %}</p>
+        <a href="#nfc">{% trans "Order NFC cards" %}</a>
+      </li>
+      <li>
+        <span class="icon-tile">{% icon "store" 20 %}</span>
+        <h3>{% trans "Shop page" %}</h3>
+        <p>{% trans "Show your products with pictures, prices, sizes and colours. Customers tap Buy and message you on WhatsApp." %}</p>
+        <a href="{% url 'marketing:demo_business' %}">{% trans "See a sample" %}</a>
+      </li>
+      <li>
+        <span class="icon-tile">{% icon "search" 20 %}</span>
+        <h3>{% trans "Shops page" %}</h3>
+        <p>{% trans "Be found by people who search and browse every shop on AD Smart." %}</p>
+        <a href="{% url 'marketing:shops' %}">{% trans "View businesses" %}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
 {# ========================== SHOP WINDOW ========================== #}
 {% if market_slides %}
 <section class="section" id="shop-window" aria-labelledby="shop-window-title">
@@ -100,7 +136,7 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">{% trans "How it works" %}</p>
-      <h2 id="how-title">{% trans "From sign-up to shared in four steps." %}</h2>
+      <h2 id="how-title">{% trans "From sign-up to shared in five steps." %}</h2>
       <p class="lead">{% trans "Build and preview for free. Pay only when you are happy." %}</p>
     </div>
     <ol class="steps" data-slider>

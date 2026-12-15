@@ -83,6 +83,7 @@ def home(request):
     site = SiteSettings.load()
     company = _company()
     context = _pricing_context(request)
+    questions = faq(site, ghana=geo.in_ghana(request))
     gallery = list(GalleryImage.objects.filter(is_published=True))
     reviews = list(SiteReview.objects.filter(is_published=True)[:40])
     owner = request.user.is_authenticated and not request.user.is_staff
@@ -107,7 +108,7 @@ def home(request):
             ],
             "how_it_works": HOW_IT_WORKS,
             "sharing": SHARING,
-            "faq": faq(site, ghana=geo.in_ghana(request))[:4],
+            "faq": questions[:4] + [q for q in questions[4:] if q.get("home")],
             "demo": company_demo(company) if company else demo_card(site),
             "market_slides": marketplace.slider(),
             "over_hero": True,

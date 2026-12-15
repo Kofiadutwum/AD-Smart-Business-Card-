@@ -8831,3 +8831,130 @@ msgstr "Kleur: %(colour)s"
 #~ "Ze hebben je telefonisch een tijdelijk wachtwoord gegeven. Het werkt "
 #~ "%(hours)s uur en je wordt gevraagd een eigen wachtwoord te kiezen bij je "
 #~ "eerste keer inloggen."
+
+#: templates/marketing/home.html
+msgid "Digital + NFC business cards and shop pages, made in Ghana"
+msgstr "Digitale + NFC-visitekaartjes en winkelpagina’s, gemaakt in Ghana"
+
+#: templates/marketing/home.html
+msgid "Add a shop page and take orders on WhatsApp."
+msgstr "Voeg een winkelpagina toe en ontvang bestellingen via WhatsApp."
+
+#: templates/marketing/home.html
+msgid "From sign-up to shared in five steps."
+msgstr "Van aanmelden tot delen in vijf stappen."
+
+#: templates/marketing/home.html
+msgid "What you get"
+msgstr "Wat je krijgt"
+
+#: templates/marketing/home.html
+msgid "Your card, your shop and your customers in one place."
+msgstr "Je kaartje, je winkel en je klanten op één plek."
+
+#: templates/marketing/home.html
+msgid "Digital business card"
+msgstr "Digitaal visitekaartje"
+
+#: templates/marketing/home.html
+msgid ""
+"One link, QR code and save-contact button that always show your latest "
+"details."
+msgstr ""
+"Eén link, QR-code en knop om het contact op te slaan, altijd met je nieuwste"
+" gegevens."
+
+#: templates/marketing/home.html
+msgid "NFC card"
+msgstr "NFC-kaart"
+
+#: templates/marketing/home.html
+msgid ""
+"A printed card with a chip. Tap it on a phone and your digital card opens."
+msgstr ""
+"Een bedrukte kaart met een chip. Tik hem tegen een telefoon en je digitale "
+"kaartje opent."
+
+#: templates/marketing/home.html
+msgid "Shop page"
+msgstr "Winkelpagina"
+
+#: templates/marketing/home.html
+msgid ""
+"Show your products with pictures, prices, sizes and colours. Customers tap "
+"Buy and message you on WhatsApp."
+msgstr ""
+"Toon je producten met foto’s, prijzen, maten en kleuren. Klanten tikken op "
+"Kopen en sturen je een bericht via WhatsApp."
+
+#: templates/marketing/home.html
+msgid "Shops page"
+msgstr "Winkeloverzicht"
+
+#: templates/marketing/home.html
+msgid "Be found by people who search and browse every shop on AD Smart."
+msgstr ""
+"Word gevonden door mensen die zoeken en bladeren door alle winkels op AD "
+"Smart."
+
+#: apps/marketing/content.py
+msgid "Open your shop page"
+msgstr "Open je winkelpagina"
+
+#: apps/marketing/content.py
+msgid ""
+"If your plan has a business page, add products with pictures, prices, sizes "
+"and colours, then switch it on."
+msgstr ""
+"Heeft je abonnement een bedrijfspagina, voeg dan producten toe met foto’s, "
+"prijzen, maten en kleuren en zet haar aan."
+
+#: apps/marketing/content.py
+msgid ""
+"A page of your own for your business, linked from your card. It is your shop"
+" page: it shows your products with pictures, prices, sizes and colours, as "
+"well as your services, your opening hours and what your customers say. "
+"Visitors can send you an enquiry. You switch it on or off from your "
+"dashboard."
+msgstr ""
+"Een eigen pagina voor je bedrijf, gekoppeld aan je kaart. Het is je "
+"winkelpagina: ze toont je producten met foto’s, prijzen, maten en kleuren, "
+"en ook je diensten, je openingstijden en wat je klanten zeggen. Bezoekers "
+"kunnen je een vraag sturen. Je zet haar aan of uit via je dashboard."
+
+#: apps/marketing/content.py
+msgid "How do customers order from my shop page?"
+msgstr "Hoe bestellen klanten op mijn winkelpagina?"
+
+#: apps/marketing/content.py
+msgid ""
+"Each product has a Buy button and an Add button. Buy opens WhatsApp with a "
+"message to you that names the product, its price and the size or colour "
+"chosen. Add collects several products and sends them as one message. "
+"Customers press Send themselves, and you agree payment and delivery with "
+"them directly, because AD Smart does not take payment for your products. Add"
+" your WhatsApp number to your card to turn the buttons on."
+msgstr ""
+"Elk product heeft een knop Kopen en een knop Toevoegen. Kopen opent WhatsApp"
+" met een bericht aan jou waarin het product, de prijs en de gekozen maat of "
+"kleur staan. Toevoegen verzamelt meerdere producten en stuurt ze als één "
+"bericht. Klanten drukken zelf op Verzenden en jij spreekt betaling en "
+"bezorging rechtstreeks met hen af, want AD Smart int geen betalingen voor je"
+" producten. Voeg je WhatsApp-nummer toe aan je kaart om de knoppen aan te "
+"zetten."
+
+#: apps/marketing/content.py
+msgid "Can shoppers find my shop without my card?"
+msgstr "Kunnen kopers mijn winkel vinden zonder mijn kaart?"
+
+#: apps/marketing/content.py
+msgid ""
+"Yes, if you leave your shop listed. Listed shops appear on the shops page, "
+"where visitors search and browse by category, and popular products show in "
+"the shop window on the home page. You can switch the listing off from your "
+"dashboard."
+msgstr ""
+"Ja, als je je winkel in de lijst laat staan. Winkels in de lijst staan op de"
+" winkelpagina, waar bezoekers zoeken en per categorie bladeren, en populaire"
+" producten staan in de etalage op de startpagina. Je kunt de vermelding "
+"uitzetten via je dashboard."

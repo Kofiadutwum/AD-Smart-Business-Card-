@@ -8950,3 +8950,132 @@ msgstr "Couleur : %(colour)s"
 #~ "Elle vous a donné un mot de passe temporaire par téléphone. Il est valable "
 #~ "%(hours)s heures, et on vous demandera de choisir votre propre mot de passe "
 #~ "dès votre première connexion."
+
+#: templates/marketing/home.html
+msgid "Digital + NFC business cards and shop pages, made in Ghana"
+msgstr "Cartes de visite numériques + NFC et pages boutique, conçues au Ghana"
+
+#: templates/marketing/home.html
+msgid "Add a shop page and take orders on WhatsApp."
+msgstr "Ajoutez une page boutique et recevez vos commandes sur WhatsApp."
+
+#: templates/marketing/home.html
+msgid "From sign-up to shared in five steps."
+msgstr "De l’inscription au partage en cinq étapes."
+
+#: templates/marketing/home.html
+msgid "What you get"
+msgstr "Ce que vous obtenez"
+
+#: templates/marketing/home.html
+msgid "Your card, your shop and your customers in one place."
+msgstr "Votre carte, votre boutique et vos clients au même endroit."
+
+#: templates/marketing/home.html
+msgid "Digital business card"
+msgstr "Carte de visite numérique"
+
+#: templates/marketing/home.html
+msgid ""
+"One link, QR code and save-contact button that always show your latest "
+"details."
+msgstr ""
+"Un lien, un QR code et un bouton d’enregistrement du contact qui affichent "
+"toujours vos dernières informations."
+
+#: templates/marketing/home.html
+msgid "NFC card"
+msgstr "Carte NFC"
+
+#: templates/marketing/home.html
+msgid ""
+"A printed card with a chip. Tap it on a phone and your digital card opens."
+msgstr ""
+"Une carte imprimée avec une puce. Approchez-la d’un téléphone et votre carte"
+" numérique s’ouvre."
+
+#: templates/marketing/home.html
+msgid "Shop page"
+msgstr "Page boutique"
+
+#: templates/marketing/home.html
+msgid ""
+"Show your products with pictures, prices, sizes and colours. Customers tap "
+"Buy and message you on WhatsApp."
+msgstr ""
+"Présentez vos produits avec photos, prix, tailles et couleurs. Vos clients "
+"touchent Acheter et vous écrivent sur WhatsApp."
+
+#: templates/marketing/home.html
+msgid "Shops page"
+msgstr "Page des boutiques"
+
+#: templates/marketing/home.html
+msgid "Be found by people who search and browse every shop on AD Smart."
+msgstr ""
+"Soyez trouvé par ceux qui cherchent et parcourent toutes les boutiques d’AD "
+"Smart."
+
+#: apps/marketing/content.py
+msgid "Open your shop page"
+msgstr "Ouvrez votre page boutique"
+
+#: apps/marketing/content.py
+msgid ""
+"If your plan has a business page, add products with pictures, prices, sizes "
+"and colours, then switch it on."
+msgstr ""
+"Si votre formule inclut une page entreprise, ajoutez des produits avec "
+"photos, prix, tailles et couleurs, puis activez-la."
+
+#: apps/marketing/content.py
+msgid ""
+"A page of your own for your business, linked from your card. It is your shop"
+" page: it shows your products with pictures, prices, sizes and colours, as "
+"well as your services, your opening hours and what your customers say. "
+"Visitors can send you an enquiry. You switch it on or off from your "
+"dashboard."
+msgstr ""
+"Une page à vous pour votre entreprise, reliée à votre carte. C’est votre "
+"page boutique : elle présente vos produits avec photos, prix, tailles et "
+"couleurs, ainsi que vos services, vos horaires d’ouverture et l’avis de vos "
+"clients. Les visiteurs peuvent vous envoyer une demande. Vous l’activez ou "
+"la désactivez depuis votre tableau de bord."
+
+#: apps/marketing/content.py
+msgid "How do customers order from my shop page?"
+msgstr "Comment mes clients commandent-ils sur ma page boutique ?"
+
+#: apps/marketing/content.py
+msgid ""
+"Each product has a Buy button and an Add button. Buy opens WhatsApp with a "
+"message to you that names the product, its price and the size or colour "
+"chosen. Add collects several products and sends them as one message. "
+"Customers press Send themselves, and you agree payment and delivery with "
+"them directly, because AD Smart does not take payment for your products. Add"
+" your WhatsApp number to your card to turn the buttons on."
+msgstr ""
+"Chaque produit a un bouton Acheter et un bouton Ajouter. Acheter ouvre "
+"WhatsApp avec un message pour vous qui indique le produit, son prix et la "
+"taille ou la couleur choisie. Ajouter regroupe plusieurs produits et les "
+"envoie dans un seul message. Le client appuie lui-même sur Envoyer, et vous "
+"convenez du paiement et de la livraison directement avec lui, car AD Smart "
+"ne prend aucun paiement pour vos produits. Ajoutez votre numéro WhatsApp à "
+"votre carte pour activer les boutons."
+
+#: apps/marketing/content.py
+msgid "Can shoppers find my shop without my card?"
+msgstr "Les clients peuvent-ils trouver ma boutique sans ma carte ?"
+
+#: apps/marketing/content.py
+msgid ""
+"Yes, if you leave your shop listed. Listed shops appear on the shops page, "
+"where visitors search and browse by category, and popular products show in "
+"the shop window on the home page. You can switch the listing off from your "
+"dashboard."
+msgstr ""
+"Oui, si vous laissez votre boutique listée. Les boutiques listées "
+"apparaissent sur la page des boutiques, où les visiteurs cherchent et "
+"parcourent par catégorie, et les produits populaires s’affichent dans la "
+"vitrine de la page d’accueil. Vous pouvez désactiver cette inscription "
+"depuis votre tableau de bord."
