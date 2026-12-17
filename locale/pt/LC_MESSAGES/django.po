@@ -8963,3 +8963,7 @@ msgstr ""
 "lojas, onde os visitantes pesquisam e exploram por categoria, e os produtos "
 "populares surgem na montra da página inicial. Pode desativar a listagem no "
 "seu painel."
+
+#: templates/marketing/home.html
+msgid "Merry Christmas from AD Smart, and a happy new year."
+msgstr "Feliz Natal da AD Smart e um próspero ano novo."

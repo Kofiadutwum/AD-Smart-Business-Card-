@@ -18,8 +18,11 @@
     {% trans "A phone showing Kofi Adutwum’s AD Smart contact card, with his printed NFC card and QR code card on a cord beside it" as t_1 %}<img src="{% static 'brand/hero-phone-908.webp' %}" srcset="{% static 'brand/hero-phone-640.webp' %} 640w, {% static 'brand/hero-phone-908.webp' %} 908w" sizes="(min-width: 60rem) 50vw, 100vw" width="908" height="861" fetchpriority="high"
       alt="{{ t_1 }}">
   </picture>
+  {% if christmas %}<img class="xmas-garland" src="{% static 'brand/xmas/garland.webp' %}" alt="" width="280" height="225" aria-hidden="true" decoding="async">
+  <img class="xmas-garland xmas-garland--r" src="{% static 'brand/xmas/garland.webp' %}" alt="" width="280" height="225" aria-hidden="true" decoding="async">{% endif %}
   <div class="container hero__inner">
     <div class="hero__copy">
+      {% if christmas %}<p class="xmas-greeting">{% trans "Merry Christmas from AD Smart, and a happy new year." %}</p>{% endif %}
       <p class="hero__eyebrow"><span class="pulse" aria-hidden="true"></span>{% trans "Digital + NFC business cards and shop pages, made in Ghana" %}</p>
       <h1 id="hero-title">{% blocktrans trimmed %}Your business card, <span class="glow">one tap away.</span>{% endblocktrans %}</h1>
       <p class="hero__lead">{% if in_ghana %}{% trans "Share by link, QR code or NFC tap." %}{% else %}{% trans "Share by link, QR code or NFC tap. Update your details any time." %}{% endif %} {% trans "Add a shop page and take orders on WhatsApp." %}</p>
@@ -256,6 +259,10 @@
 {# ============================ FINAL CTA ============================= #}
 <section class="section section--tight">
   <div class="container">
+    {% if christmas %}<div class="xmas-perch" aria-hidden="true">
+      <span class="xmas-tree"><img src="{% static 'brand/xmas/tree.webp' %}" alt="" width="200" height="297" loading="lazy" decoding="async"><i class="xmas-star"></i></span>
+      <span class="xmas-snowman"><img src="{% static 'brand/xmas/snowman.webp' %}" alt="" width="300" height="170" loading="lazy" decoding="async"></span>
+    </div>{% endif %}
     <div class="cta-band">
       <h2>{% trans "Your next introduction deserves better than paper." %}</h2>
       <div class="cluster">
@@ -299,4 +306,5 @@
 {% block scripts %}
   <script src="{% static 'js/carousel-squeeze.js' %}{{ ASSET_Q }}" defer></script>
   <script src="{% static 'js/loop.js' %}{{ ASSET_Q }}" defer></script>
+  {% if christmas %}<script src="{% static 'js/xmas.js' %}{{ ASSET_Q }}" defer></script>{% endif %}
 {% endblock %}

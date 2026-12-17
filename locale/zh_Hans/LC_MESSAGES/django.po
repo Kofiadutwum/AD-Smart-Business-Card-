@@ -8074,3 +8074,7 @@ msgid ""
 "dashboard."
 msgstr ""
 "可以，只要您保留店铺的公开展示。已展示的店铺会出现在商店页面，访客可以搜索并按类别浏览，热门商品也会出现在首页的橱窗中。您可以在控制面板中关闭展示。"
+
+#: templates/marketing/home.html
+msgid "Merry Christmas from AD Smart, and a happy new year."
+msgstr "AD Smart 祝您圣诞快乐，新年快乐。"

@@ -24,7 +24,8 @@
   {% block css %}{% endblock %}
   {# The ivory and gold look every page shares (the owner's coloured card pages switch it off). #}
   {% block look_css %}<link rel="stylesheet" href="{% static 'css/shop2.css' %}{{ ASSET_Q }}">
-  <link rel="stylesheet" href="{% static 'css/site2.css' %}{{ ASSET_Q }}">{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/site2.css' %}{{ ASSET_Q }}">{% if christmas %}
+  <link rel="stylesheet" href="{% static 'css/xmas.css' %}{{ ASSET_Q }}">{% endif %}{% endblock %}
   {% block css_late %}{% endblock %}
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'brand/favicon-32.png' %}">
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/apple-touch-icon.png' %}">
@@ -48,7 +49,7 @@
 </head>
 <body class="{% block look %}ivory shop2{% endblock %} {% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main">{% trans "Skip to main content" %}</a>
-  {% block header %}{% include "partials/site_header.html" %}{% endblock %}
+  {% block header %}{% if christmas %}<div class="xmas-pine" aria-hidden="true"></div>{% endif %}{% include "partials/site_header.html" %}{% endblock %}
   {% include "partials/messages.html" %}
   <main id="main" tabindex="-1">
     {% block content %}{% endblock %}

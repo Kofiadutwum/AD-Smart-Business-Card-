@@ -6532,3 +6532,7 @@ msgid ""
 "the shop window on the home page. You can switch the listing off from your "
 "dashboard."
 msgstr ""
+
+#: templates/marketing/home.html
+msgid "Merry Christmas from AD Smart, and a happy new year."
+msgstr ""

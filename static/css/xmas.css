@@ -1,0 +1,104 @@
+/* xmas.css — the Christmas look on AD Smart's own pages, 1 to 31 December 2026 (see apps/core/context_processors.py).
+ * base.html links it only while the look is on, so on 1 January pages simply stop asking for it.
+ * The customer's own card and shop pages never load it. Pictures: static/brand/xmas/.
+ * Motion is slow and small on purpose (transform and opacity only) and is switched off under reduced motion. */
+
+:root { --xmas-top: 2.5rem; }
+@media (max-width: 39.99rem) { :root { --xmas-top: 2rem; } }
+
+/* ---------- pine and gold baubles along the top of the page; it scrolls away with the page ---------- */
+.xmas-pine {
+  position: relative; overflow: hidden; height: var(--xmas-top); pointer-events: none;
+  background: url("../brand/xmas/pine-top.webp") repeat-x left top / auto 100%;
+}
+/* one soft band of light crosses the baubles every so often */
+.xmas-pine:not(.xmas-pine--foot)::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 30%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 246 220 / 0.5) 50%, transparent 100%);
+  translate: -120% 0; animation: xmas-glint 16s var(--ease-in-out) 3s infinite;
+}
+@keyframes xmas-glint {
+  0% { translate: -120% 0; }
+  14%, 100% { translate: 440% 0; }
+}
+/* the landing page's header floats over the hero: keep it under the pine until the page scrolls */
+.site-header--hero { transition: background var(--dur), border-color var(--dur), backdrop-filter var(--dur), top var(--dur); }
+.site-header--hero:not(.is-scrolled) { top: var(--xmas-top); }
+
+/* ---------- pines growing up from the top edge of the footer ---------- */
+.site-footer { position: relative; }
+.xmas-pine--foot {
+  position: absolute; inset: auto 0 100% 0; z-index: 1; height: 2.25rem; overflow: visible;
+  background: url("../brand/xmas/pine-bottom.webp") repeat-x left bottom / auto 100%;
+}
+
+/* ---------- landing page: garland in the two top corners of the hero, under the header; each hangs and drifts ---------- */
+.xmas-garland {
+  position: absolute; z-index: 1; top: 4.25rem; left: 0; height: auto; pointer-events: none;
+  width: clamp(5.5rem, 3rem + 8vw, 9rem);
+  transform-origin: 0 0; animation: xmas-drift 12s var(--ease-in-out) infinite alternate;
+}
+.xmas-garland--r { left: auto; right: 0; transform: scaleX(-1); transform-origin: 100% 0; animation-direction: alternate-reverse; }
+@keyframes xmas-drift {
+  from { rotate: -1.4deg; }
+  to { rotate: 1.4deg; }
+}
+.xmas-greeting {
+  display: inline-block; margin: 0 0 var(--space-4); padding: 0.3rem 0.9rem;
+  border: 1px solid var(--s-gilt-2); border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--s-paper-2) 80%, transparent); color: var(--s-gilt-text);
+  font-size: var(--text-sm); font-weight: 600;
+  animation: xmas-fade 1.1s ease-out 0.3s both;
+}
+@keyframes xmas-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- landing page: the tree stands on the closing band, the snowman rises over its edge once ---------- */
+.xmas-perch {
+  display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: -2px;
+  padding-inline: clamp(1rem, 6vw, 4rem); pointer-events: none;
+}
+.xmas-perch img { display: block; width: 100%; height: auto; }
+
+.xmas-tree {
+  position: relative; width: clamp(3.75rem, 2.5rem + 4vw, 5.5rem);
+  transform-origin: 50% 100%; animation: xmas-sway 14s var(--ease-in-out) infinite alternate;
+}
+@keyframes xmas-sway {
+  from { rotate: -0.8deg; }
+  to { rotate: 0.8deg; }
+}
+/* a slow glow on the star at the top of the tree */
+.xmas-star {
+  position: absolute; left: 50%; top: 7%; width: 40%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 244 200 / 0.95) 0%, rgb(255 214 120 / 0.4) 38%, transparent 70%);
+  opacity: 0; animation: xmas-twinkle 5s var(--ease-in-out) 1s infinite;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0; scale: 0.8; }
+  50% { opacity: 0.85; scale: 1.15; }
+}
+
+.xmas-snowman {
+  width: clamp(5.5rem, 4rem + 6vw, 8.5rem);
+}
+.xmas-snowman img {
+  transform-origin: 50% 100%; translate: 0 0; transition: translate 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+  animation: xmas-bob 11s var(--ease-in-out) 2s infinite alternate;
+}
+/* before it scrolls into view the snowman waits behind the band (xmas.js sets and clears is-wait) */
+.xmas-perch.is-wait .xmas-snowman img { translate: 0 78%; animation-play-state: paused; }
+@keyframes xmas-bob {
+  from { rotate: -1.6deg; }
+  to { rotate: 1.6deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-pine::after { display: none; }
+  .xmas-garland, .xmas-greeting, .xmas-tree, .xmas-snowman img { animation: none; transition: none; }
+  .xmas-star { animation: none; opacity: 0.45; }
+  .xmas-perch.is-wait .xmas-snowman img { translate: 0 0; }
+}
+@media print { .xmas-pine, .xmas-garland, .xmas-perch { display: none; } }

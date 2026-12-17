@@ -9079,3 +9079,7 @@ msgstr ""
 "parcourent par catégorie, et les produits populaires s’affichent dans la "
 "vitrine de la page d’accueil. Vous pouvez désactiver cette inscription "
 "depuis votre tableau de bord."
+
+#: templates/marketing/home.html
+msgid "Merry Christmas from AD Smart, and a happy new year."
+msgstr "Joyeux Noël de la part d’AD Smart, et bonne année."

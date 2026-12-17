@@ -8958,3 +8958,7 @@ msgstr ""
 " winkelpagina, waar bezoekers zoeken en per categorie bladeren, en populaire"
 " producten staan in de etalage op de startpagina. Je kunt de vermelding "
 "uitzetten via je dashboard."
+
+#: templates/marketing/home.html
+msgid "Merry Christmas from AD Smart, and a happy new year."
+msgstr "Vrolijk kerstfeest van AD Smart, en een gelukkig nieuwjaar."
