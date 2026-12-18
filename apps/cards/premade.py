@@ -225,9 +225,7 @@ def pack_csv(rows):
 
 
 def _qr_svg_file(url):
-    out = io.BytesIO()
-    segno.make(url, error="h").save(out, kind="svg", scale=10, dark="#000000", border=2, xmldecl=True, svgns=True)
-    return out.getvalue()
+    return services.qr_svg(url, scale=10, dark="#000000").encode("utf-8")
 
 
 def _qr_png_file(url):

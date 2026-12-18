@@ -353,11 +353,14 @@ def vcard_filename(card):
 
 def qr_svg(data, scale=6, dark="#14161a", light=None, css_class="qr"):
     out = io.BytesIO()
-    segno.make(data, error="h").save(
+    code = segno.make(data, error="h")
+    code.save(
         out, kind="svg", scale=scale, dark=dark, light=light, border=2,
         xmldecl=False, svgns=True, svgclass=css_class, lineclass="qr-line",
     )
-    return out.getvalue().decode("utf-8")
+    # segno writes width and height only; without a viewBox, CSS that shrinks the picture crops it instead
+    width, height = code.symbol_size(scale=scale, border=2)
+    return out.getvalue().decode("utf-8").replace("<svg ", f'<svg viewBox="0 0 {width} {height}" ', 1)
 
 
 def qr_png(data, scale=12):
